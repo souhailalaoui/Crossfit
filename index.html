@@ -74,7 +74,7 @@ header{border-bottom:1px solid var(--line);background:var(--bg)}
 
 /* ===== COLLAPSIBLE PANELS (glossaire + filtres) ===== */
 .panel-drop{max-width:1500px;margin:0 auto;overflow:hidden;max-height:0;transition:max-height .28s ease}
-.panel-drop.open{max-height:720px;transition:max-height .35s ease}
+.panel-drop.open{max-height:min(78vh,1000px);overflow-y:auto;overscroll-behavior:contain;transition:max-height .35s ease}
 .panel-inner{padding:16px 22px;border-bottom:1px solid var(--line);background:var(--bg2)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);align-items:center}
 .legend b{color:var(--ink)}
@@ -119,10 +119,10 @@ header{border-bottom:1px solid var(--line);background:var(--bg)}
 .card-title{font-size:12.5px;color:var(--ink2);font-weight:500;line-height:1.35}
 .disc-tags{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
 .dtag{font-size:9px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:5px;text-transform:uppercase}
-.dtag.Haltéro{background:rgba(90,200,250,.16);color:var(--w)}
-.dtag.Gym{background:rgba(255,209,90,.16);color:var(--g)}
-.dtag.Metcon{background:rgba(255,122,107,.16);color:var(--m)}
-.dtag.Open{background:rgba(197,139,255,.16);color:var(--open)}
+.dtag.d-halt{background:rgba(90,200,250,.16);color:var(--w)}
+.dtag.d-gym{background:rgba(255,209,90,.16);color:var(--g)}
+.dtag.d-met{background:rgba(255,122,107,.16);color:var(--m)}
+.dtag.d-open{background:rgba(197,139,255,.16);color:var(--open)}
 .named{display:inline-block;font-family:'Oswald';font-weight:600;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-dim);padding:2px 7px;border-radius:5px;margin-top:9px}
 .card-body{padding:0 14px;flex:1}
 .sec{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -256,6 +256,7 @@ footer b{color:var(--ink2)}
 /* Modale de saisie */
 .log-overlay{position:fixed;inset:0;z-index:200;background:rgba(6,7,9,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 16px}
 .log-overlay.open{display:flex}
+body.no-scroll{overflow:hidden}
 .log-modal{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;animation:logpop .18s ease}
 @keyframes logpop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
 .log-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);position:relative}
@@ -355,6 +356,99 @@ footer b{color:var(--ink2)}
   .jr{padding:18px 14px 50px}
 }
 
+
+/* ===== PERFS / BENCHMARKS ===== */
+.pv{max-width:1500px;margin:0 auto;padding:22px 22px 90px}
+.pv-intro{color:var(--ink2);font-size:13px;line-height:1.6;margin-bottom:18px;max-width:760px}
+.pv-intro b{color:var(--ink)}
+.pv-stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pv-stat .s{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 16px;min-width:130px}
+.pv-stat .n{font-family:'Oswald';font-weight:700;font-size:24px;color:var(--accent);line-height:1}
+.pv-stat .l{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.2px;margin-top:5px}
+.pv-tools{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:22px;display:flex;flex-direction:column;gap:12px}
+.pv-search{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-family:inherit;font-size:14px;padding:11px 13px;border-radius:9px}
+.pv-search:focus{outline:none;border-color:var(--accent)}
+.pv-cats{display:flex;flex-wrap:wrap;gap:6px}
+.pv-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pv-btn{background:transparent;border:1px solid var(--line2);color:var(--ink2);font-family:'Oswald';font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;border-radius:8px;cursor:pointer}
+.pv-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.pv-count{font-family:'JetBrains Mono';font-size:12px;color:var(--ink3);margin-left:auto}
+.pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1100px){.pv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pv-grid{grid-template-columns:1fr}}
+
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;overflow:hidden}
+.pcard.untested{border-style:dashed;opacity:.72}
+.pc-top{display:flex;align-items:flex-start;gap:8px;padding:14px 15px 0}
+.pc-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.25;flex:1}
+.pc-cat{font-size:9px;font-weight:800;letter-spacing:.8px;padding:3px 7px;border-radius:5px;text-transform:uppercase;white-space:nowrap}
+.pc-cat.haltero{background:rgba(90,200,250,.16);color:var(--w)}
+.pc-cat.gym{background:rgba(255,209,90,.16);color:var(--g)}
+.pc-cat.cardio{background:rgba(255,122,107,.16);color:var(--m)}
+.pc-cat.wod{background:rgba(232,255,90,.16);color:var(--accent-dim)}
+.pc-def{padding:7px 15px 0;font-size:11px;color:var(--ink3);line-height:1.45}
+.pc-hero{padding:11px 15px 13px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pc-hero .v{font-family:'Oswald';font-weight:700;font-size:30px;color:var(--accent);line-height:.95}
+.pc-hero .v.none{color:var(--ink3);font-size:22px}
+.pc-hero .k{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink3);line-height:1.3}
+.pc-rows{padding:0 15px;border-top:1px solid var(--line)}
+.pc-row{display:flex;align-items:baseline;gap:9px;padding:7px 0;font-size:12px;border-bottom:1px solid var(--line)}
+.pc-row:last-child{border-bottom:none}
+.pc-row .l{font-family:'JetBrains Mono';font-size:10px;color:var(--ink3);min-width:62px;flex-shrink:0}
+.pc-row .v{color:var(--ink);font-weight:600}
+.pc-row .d{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;color:var(--ink3);white-space:nowrap}
+.pc-row.arch{opacity:.55}
+.pc-row.arch .v{text-decoration:line-through;text-decoration-thickness:1px}
+.pc-delta{padding:10px 15px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pc-delta .from{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink3)}
+.pc-delta .gain{font-weight:700;color:#7bd89a}
+.pc-delta .gain.neg{color:var(--m)}
+.pc-tg{padding:9px 15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.pc-tgi{font-family:'JetBrains Mono';font-size:10px;padding:3px 7px;border-radius:5px;background:var(--panel2);color:var(--ink3);border:1px solid var(--line)}
+.pc-tgi.hit{background:rgba(120,220,150,.14);color:#7bd89a;border-color:transparent}
+.pc-note{padding:9px 15px;background:rgba(255,209,90,.07);border-top:1px solid var(--line);font-size:11px;color:var(--g);line-height:1.45}
+.pc-foot{margin-top:auto;padding:11px 15px;background:var(--bg2);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.pc-btn{background:var(--accent);color:#000;border:none;font-family:'Oswald';font-weight:600;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;padding:8px 13px;border-radius:8px;cursor:pointer}
+.pc-btn:hover{background:#f2ff7d}
+.pc-btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
+.pc-n{margin-left:auto;font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink3)}
+
+/* modale perfs : reprend la charte de la modale de saisie */
+.pm-hist{display:flex;flex-direction:column;gap:7px;margin-bottom:6px}
+.pm-e{display:flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.pm-e .v{font-family:'Oswald';font-weight:700;font-size:16px;color:var(--ink);min-width:78px}
+.pm-e .meta{font-size:11px;color:var(--ink2);line-height:1.4;flex:1;min-width:0}
+.pm-e .meta em{font-style:normal;color:var(--ink3);font-family:'JetBrains Mono';font-size:10px}
+.pm-e .pr{font-size:9px;font-weight:800;letter-spacing:.8px;background:var(--accent);color:#000;padding:2px 6px;border-radius:4px}
+.pm-e .del{background:transparent;border:1px solid var(--line2);color:var(--ink3);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;flex-shrink:0}
+.pm-e .del:hover{border-color:var(--m);color:var(--m)}
+.pm-e.arch{opacity:.6}
+.pm-empty{color:var(--ink3);font-size:12.5px;padding:14px 0}
+.pm-row2{display:flex;gap:10px;flex-wrap:wrap}
+.pm-row2>*{flex:1;min-width:120px}
+.pm-rm{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pm-rm button{background:var(--panel2);border:1px solid var(--line2);color:var(--ink2);font-size:11px;font-weight:600;padding:5px 10px;border-radius:7px;cursor:pointer}
+.pm-rm button.on{background:var(--accent);color:#000;border-color:var(--accent)}
+
+/* ===== ONGLET DU JOUR ===== */
+.card.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card.today .card-day .dn::after{content:"aujourd'hui";margin-left:7px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.5px;text-transform:none;color:#000;background:var(--accent);padding:2px 6px;border-radius:4px;vertical-align:middle}
+.btn-today{flex-shrink:0;height:38px;padding:0 13px;border-radius:9px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-family:'Oswald';font-weight:600;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.btn-today:hover{background:var(--accent);color:#000}
+
+/* ===== ACCESSIBILITE / CONFORT ===== */
+:where(button,select,input,a,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+/* libelles d'onglets courts sur petit ecran */
+.tab .t-short{display:none}
+@media(max-width:700px){
+  .tab .t-long{display:none}
+  .tab .t-short{display:inline}
+}
+
 </style>
 </head>
 <body>
@@ -370,10 +464,11 @@ footer b{color:var(--ink2)}
       <div class="metric"><div class="n" id="m-days">143</div><div class="l">Séances</div></div>
     </div>
   </div>
-  <div class="tabbar">
-    <button class="tab on" id="tab-prog" data-view="prog">Programmation</button>
-    <button class="tab" id="tab-recov" data-view="recov">Séances récupérées</button>
-    <button class="tab" id="tab-journal" data-view="journal">Mon journal</button>
+  <div class="tabbar" role="tablist">
+    <button class="tab on" id="tab-prog" data-view="prog" role="tab" aria-selected="true"><span class="t-long">Programmation</span><span class="t-short">Prog</span></button>
+    <button class="tab" id="tab-recov" data-view="recov" role="tab" aria-selected="false"><span class="t-long">Séances récupérées</span><span class="t-short">Archive</span></button>
+    <button class="tab" id="tab-journal" data-view="journal" role="tab" aria-selected="false"><span class="t-long">Mon journal</span><span class="t-short">Journal</span></button>
+    <button class="tab" id="tab-perf" data-view="perf" role="tab" aria-selected="false"><span class="t-long">Mes perfs</span><span class="t-short">Perfs</span></button>
   </div>
 </header>
 
@@ -383,6 +478,7 @@ footer b{color:var(--ink2)}
     <button class="nav-arrow" id="prev" aria-label="Semaine précédente">&#8249;</button>
     <div class="nav-center">
       <select class="wk-jump" id="jump"></select>
+      <button class="btn-today" id="btn-today" style="display:none">Aujourd'hui</button>
       <div class="nav-title" id="nav-title"></div>
     </div>
     <button class="nav-arrow" id="next" aria-label="Semaine suivante">&#8250;</button>
@@ -478,7 +574,7 @@ footer b{color:var(--ink2)}
 <div id="view-journal" style="display:none">
   <div class="jr">
     <div class="jr-intro">
-      Ton carnet de bord. Chaque WOD que tu lances et enregistres apparaît ici, trié par dernière séance. Le <b>PR</b> est ton meilleur résultat (temps le plus court, ou rounds/reps/charge les plus élevés selon le format). Les données restent sur cet appareil&nbsp;: pense à <b>exporter</b> régulièrement pour garder une sauvegarde.
+      Ton carnet de bord. Chaque WOD que tu lances et enregistres apparaît ici, trié par dernière séance. Le <b>PR</b> est ton meilleur résultat (temps le plus court, ou rounds/reps/charge les plus élevés selon le format). Les données restent sur cet appareil&nbsp;: pense à <b>exporter</b> régulièrement. L'export contient le journal <b>et</b> tes perfs, en un seul fichier.
     </div>
     <div class="jr-stat" id="jr-stats"></div>
     <div class="jr-tools">
@@ -490,6 +586,30 @@ footer b{color:var(--ink2)}
     <div class="jr-list" id="jr-list"></div>
   </div>
 </div><!-- /view-journal -->
+
+
+<div id="view-perf" style="display:none">
+  <div class="pv">
+    <div class="pv-intro">
+      Tes repères chiffrés, mouvement par mouvement. Les perfs 2017&ndash;2020 reprises de tes tableaux sont déjà là&nbsp;; tu ajoutes les nouvelles au fil des tests. Un <b>PR est calculé par rep-max et par variante</b>, jamais entre les deux&nbsp;: un 3RM ne se compare pas à un 1RM, un pull-up strict ne se compare pas à un butterfly. Les <b>cibles</b> affichées sont les objectifs que tu t'étais fixés en 2018 et 2019, pas des résultats.
+    </div>
+    <div class="pv-stat" id="pv-stats"></div>
+    <div class="pv-tools">
+      <input class="pv-search" id="pv-search" placeholder="Chercher un mouvement ou un benchmark…">
+      <div class="pv-cats" id="pv-cats"></div>
+      <div class="pv-actions">
+        <button class="pv-btn" id="pv-export">Exporter la sauvegarde</button>
+        <button class="pv-btn" id="pv-import">Importer</button>
+        <span class="pv-count" id="pv-count"></span>
+      </div>
+    </div>
+    <div class="pv-grid" id="pv-grid"></div>
+    <div class="no-results" id="pv-nores" style="display:none">
+      <div class="big">Aucun mouvement ne correspond</div>
+      <div>Change de catégorie ou vide la recherche.</div>
+    </div>
+  </div>
+</div><!-- /view-perf -->
 
 <div class="tooltip" id="tt"></div>
 
@@ -640,6 +760,7 @@ function toast(msg){
   el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1900);
 }
+window.CFToast=toast;
 
 /* ==================== rendu du "best" sur une carte ==================== */
 /* renvoie le HTML du bloc CTA à insérer dans une carte */
@@ -674,7 +795,7 @@ let modal=null, curId=null, curType='free', curMood='', editingTs=null;
 
 function buildModalShell(){
   modal=document.createElement('div');
-  modal.className='log-overlay';
+  modal.className='log-overlay cf-overlay';
   modal.id='log-overlay';
   modal.innerHTML=''
    +'<div class="log-modal" role="dialog" aria-modal="true">'
@@ -808,11 +929,13 @@ function openModal(id){
   renderHist(id);
   modal.querySelector('#lm-save').textContent='Enregistrer';
   modal.classList.add('open');
+  document.body.classList.add('no-scroll');
   document.body.style.overflow='hidden';
 }
 function closeModal(){
   if(!modal) return;
   modal.classList.remove('open');
+  document.body.classList.remove('no-scroll');
   document.body.style.overflow='';
   curId=null; editingTs=null;
 }
@@ -982,20 +1105,27 @@ window.CFLog.openModal=openModal;
 /* ==================== EXPORT / IMPORT ==================== */
 function exportJSON(){
   const data=loadAll();
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  /* la sauvegarde contient le journal ET les perfs, en un seul fichier */
+  const payload=(window.CFPerf&&window.CFPerf.wrapExport)?window.CFPerf.wrapExport(data):data;
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url; a.download='crossfit-journal-'+todayISO()+'.json';
+  a.href=url; a.download='crossfit-sauvegarde-'+todayISO()+'.json';
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  toast('Journal exporté');
+  toast('Sauvegarde exportée');
 }
 function importJSON(file){
   const r=new FileReader();
   r.onload=()=>{
     try{
-      const incoming=JSON.parse(r.result);
+      let incoming=JSON.parse(r.result);
       if(typeof incoming!=='object'||incoming===null) throw new Error('format');
+      let nPerf=0;
+      if(incoming.__cf==='backup'){                      // sauvegarde complete
+        if(window.CFPerf&&window.CFPerf.importPerfs) nPerf=window.CFPerf.importPerfs(incoming.perfs);
+        incoming=incoming.journal||{};
+      }
       const all=loadAll();
       // fusion : par id, on ajoute les entrées dont le ts n'existe pas déjà
       let added=0;
@@ -1009,7 +1139,9 @@ function importJSON(file){
       saveAll(all);
       refreshVisibleCTAs();
       if(window.renderJournalIfActive) window.renderJournalIfActive();
-      toast(added+' séance'+(added>1?'s':'')+' importée'+(added>1?'s':''));
+      const bits=[]; if(added) bits.push(added+' séance'+(added>1?'s':''));
+      if(nPerf) bits.push(nPerf+' perf'+(nPerf>1?'s':''));
+      toast(bits.length?bits.join(' et ')+' importée'+((added+nPerf)>1?'s':''):'Rien de nouveau à importer');
     }catch(err){ alert('Fichier invalide. Attendu : un export JSON de ce journal.'); }
   };
   r.readAsText(file);
@@ -1095,6 +1227,492 @@ window.initJournalControls=initJournalControls;
 })();
 
 /* =================== FIN LOGBOOK MODULE =================== */
+
+const PERF_SEED=[{"id":"deadlift","name":"Deadlift","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":40,"entries":[{"d":"2017","p":"year","v":75,"rm":1},{"d":"2018","p":"year","v":140,"rm":2},{"d":"2020-01-16","p":"day","v":150,"rm":1}],"targets":[{"d":"2018-01-15","v":100},{"d":"2019-01-15","v":140}]},{"id":"back_squat","name":"Back Squat","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":50,"entries":[{"d":"2017","p":"year","v":90,"rm":2},{"d":"2018","p":"year","v":100,"rm":2}],"targets":[{"d":"2018-01-15","v":90},{"d":"2019-01-15","v":110}]},{"id":"front_squat","name":"Front Squat","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":50,"entries":[{"d":"2017","p":"year","v":55,"rm":13},{"d":"2018","p":"year","v":85,"rm":3},{"d":"2018","p":"year","v":87.5,"rm":2}],"targets":[{"d":"2018-01-15","v":80},{"d":"2019-01-15","v":90}]},{"id":"squat_clean","name":"Squat Clean","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":35,"entries":[{"d":"2017","p":"year","v":65,"rm":1},{"d":"2018","p":"year","v":80,"rm":1},{"d":"2020-01-16","p":"day","v":82,"rm":1}],"targets":[{"d":"2018-01-15","v":70},{"d":"2019-01-15","v":80}]},{"id":"clean_jerk","name":"Clean & Jerk","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":20,"entries":[{"d":"2017","p":"year","v":60,"rm":1},{"d":"2018","p":"year","v":70,"rm":1},{"d":"2020-01-16","p":"day","v":72.5,"rm":1}],"targets":[{"d":"2018-01-15","v":70},{"d":"2019-01-15","v":70}]},{"id":"snatch","name":"Snatch","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":25,"entries":[{"d":"2017","p":"year","v":45,"rm":1},{"d":"2018","p":"year","v":50,"rm":1},{"d":"2020-01-16","p":"day","v":52.5,"rm":1}],"targets":[{"d":"2018-01-15","v":42.5,"n":"Cible inférieure au réalisé précédent, incohérence du tableau d'origine"},{"d":"2019-01-15","v":55}]},{"id":"ohs","name":"Overhead Squat","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":20,"entries":[{"d":"2017","p":"year","v":45,"rm":3},{"d":"2018","p":"year","v":50,"rm":3}],"targets":[{"d":"2018-01-15","v":42.5,"n":"Cible inférieure au réalisé précédent, incohérence du tableau d'origine"},{"d":"2019-01-15","v":60}]},{"id":"shoulder_press","name":"Shoulder Press","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":25,"entries":[{"d":"2017","p":"year","v":40,"rm":1}],"targets":[{"d":"2018-01-15","v":50},{"d":"2019-01-15","v":60}]},{"id":"push_press","name":"Push Press","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":30,"entries":[{"d":"2017","p":"year","v":55,"rm":3}],"targets":[{"d":"2018-01-15","v":60},{"d":"2019-01-15","v":70}]},{"id":"push_jerk","name":"Push Jerk","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":40,"entries":[{"d":"2017","p":"year","v":60,"rm":1}],"targets":[{"d":"2018-01-15","v":70},{"d":"2019-01-15","v":80}]},{"id":"thruster","name":"Thruster","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":15,"entries":[{"d":"2017","p":"year","v":55,"rm":1},{"d":"2018","p":"year","v":65,"rm":1}],"targets":[{"d":"2018-01-15","v":42.5,"n":"Cible inférieure au réalisé précédent, incohérence du tableau d'origine"},{"d":"2019-01-15","v":60}]},{"id":"atlas_stone","name":"Atlas Stone","cat":"haltero","kind":"load","unit":"kg","better":"higher","start":45,"entries":[{"d":"2017","p":"year","v":60,"rm":1}],"targets":[{"d":"2018-01-15","v":80},{"d":"2019-01-15","v":80}]},{"id":"pull_up","name":"Pull-up","cat":"gym","kind":"count","unit":"reps","better":"higher","start":6,"entries":[{"d":"2017","p":"year","v":11,"var":"non précisé"},{"d":"2018","p":"year","v":5,"var":"butterfly","n":"Butterfly écarté depuis, priorité épaule droite"}],"targets":[{"d":"2018-01-15","v":30},{"d":"2019-01-15","v":30,"n":"Cible fixée en butterfly"}],"note":"Retour de blessure épaule droite. Strict uniquement, kipping visé à moyen terme, butterfly écarté.","retired":["butterfly"],"planned":["kipping"]},{"id":"c2b","name":"Chest to Bar","cat":"gym","kind":"count","unit":"reps","better":"higher","start":1,"entries":[{"d":"2017","p":"year","v":7},{"d":"2018","p":"year","v":10}],"targets":[{"d":"2018-01-15","v":20}]},{"id":"push_up","name":"Push-up","cat":"gym","kind":"count","unit":"reps","better":"higher","start":10,"entries":[{"d":"2017","p":"year","v":20},{"d":"2018","p":"year","v":35}],"targets":[{"d":"2018-01-15","v":40}]},{"id":"hspu","name":"Handstand Push-up","cat":"gym","kind":"count","unit":"reps","better":"higher","start":1,"entries":[{"d":"2017","p":"year","v":6}],"targets":[{"d":"2018-01-15","v":20}]},{"id":"hs_walk","name":"Handstand Walk","cat":"gym","kind":"dist","unit":"m","better":"higher","start":0,"entries":[{"d":"2017","p":"year","v":0},{"d":"2018","p":"year","v":2.5}],"targets":[{"d":"2018-01-15","v":10},{"d":"2019-01-15","v":10}]},{"id":"dips","name":"Dips","cat":"gym","kind":"count","unit":"reps","better":"higher","start":4,"entries":[{"d":"2017","p":"year","v":10}],"targets":[{"d":"2018-01-15","v":20}]},{"id":"mu_rings","name":"Muscle-up anneaux","cat":"gym","kind":"count","unit":"reps","better":"higher","start":1,"entries":[{"d":"2017","p":"year","v":4},{"d":"2018","p":"year","v":5},{"d":"2020-01-16","p":"day","v":8}],"targets":[{"d":"2018-01-15","v":10},{"d":"2019-01-15","v":10}]},{"id":"mu_bar","name":"Muscle-up barre","cat":"gym","kind":"count","unit":"reps","better":"higher","start":1,"entries":[{"d":"2017","p":"year","v":3},{"d":"2018","p":"year","v":7}],"targets":[]},{"id":"t2b","name":"Toes to Bar","cat":"gym","kind":"count","unit":"reps","better":"higher","start":3,"entries":[{"d":"2017","p":"year","v":5},{"d":"2018","p":"year","v":12}],"targets":[{"d":"2018-01-15","v":10},{"d":"2019-01-15","v":20}]},{"id":"k2e","name":"Knees to Elbows","cat":"gym","kind":"count","unit":"reps","better":"higher","start":8,"entries":[{"d":"2018","p":"year","v":15}],"targets":[{"d":"2018-01-15","v":20},{"d":"2019-01-15","v":20}]},{"id":"broad_jump","name":"Broad Jump","cat":"gym","kind":"dist","unit":"cm","better":"higher","start":251,"entries":[{"d":"2017","p":"year","v":290}],"targets":[{"d":"2018-01-15","v":300},{"d":"2019-01-15","v":300}]},{"id":"box_jump","name":"Box Jump (hauteur)","cat":"gym","kind":"dist","unit":"cm","better":"higher","start":105,"entries":[{"d":"2017","p":"year","v":123},{"d":"2018","p":"year","v":125}],"targets":[{"d":"2018-01-15","v":130},{"d":"2019-01-15","v":130}]},{"id":"pistol","name":"Pistol","cat":"gym","kind":"count","unit":"reps","better":"higher","start":null,"entries":[],"targets":[],"note":"Jamais testé."},{"id":"double_under","name":"Double Under","cat":"gym","kind":"count","unit":"reps","better":"higher","start":2,"entries":[{"d":"2018","p":"year","v":55}],"targets":[{"d":"2018-01-15","v":70},{"d":"2019-01-15","v":70}],"note":"Une valeur de 20 en alterné simple/double figure au tableau d'origine, écartée car non comparable."},{"id":"row_500","name":"500m Rameur","cat":"cardio","kind":"time","unit":"time","better":"lower","start":110,"entries":[{"d":"2018","p":"year","v":93.2}],"targets":[{"d":"2018-01-15","v":95},{"d":"2019-01-15","v":95}]},{"id":"row_2k","name":"2km Rameur","cat":"cardio","kind":"time","unit":"time","better":"lower","start":486,"entries":[],"targets":[{"d":"2018-01-15","v":460},{"d":"2019-01-15","v":460}],"note":"Stratégie de référence : 0-1km à 2'10\"/500m, 1-1,5km à 2'00\"/500m, 1,5-2km à 1'46\"/500m."},{"id":"row_intervals","name":"Rameur 1'ON / 1'OFF x8","cat":"cardio","kind":"dist","unit":"m","better":"higher","start":2241,"entries":[],"targets":[],"note":"Référence de départ : 2241m, split moyen 1'47\", 28 coups/min."},{"id":"abike_2010","name":"Assault Bike 20/10 x8","cat":"cardio","kind":"count","unit":"cal","better":"higher","start":45,"entries":[{"d":"2018","p":"year","v":50}],"targets":[{"d":"2018-01-15","v":60},{"d":"2019-01-15","v":60}]},{"id":"echo_1min","name":"Echo Bike 1 min","cat":"cardio","kind":"count","unit":"cal","better":"higher","start":33,"entries":[],"targets":[]},{"id":"bm_fran","name":"Fran","cat":"wod","kind":"time","unit":"time","better":"lower","start":null,"entries":[{"d":null,"p":"unknown","v":390,"var":"Thruster 30kg","sc":true}],"targets":[],"def":"21-15-9 : Thruster 43kg + Pull-up. For time."},{"id":"bm_eva","name":"Eva","cat":"wod","kind":"time","unit":"time","better":"lower","start":null,"entries":[{"d":null,"p":"unknown","v":2160,"var":"800m / 20 KBS 20kg / 20 Pull-ups","n":"Nombre de rounds non confirmé, 5 supposé (format Rx)","sc":true}],"targets":[],"def":"5 rounds : 800m run + 30 KB Swings 32kg + 30 Pull-ups. For time."},{"id":"bm_nicole","name":"Nicole","cat":"wod","kind":"count","unit":"reps","better":"higher","start":null,"entries":[{"d":null,"p":"unknown","v":70}],"targets":[],"def":"AMRAP 20 min : 400m run + max Pull-ups unbroken. Score = total pull-ups."},{"id":"bm_murph","name":"Murph","cat":"wod","kind":"time","unit":"time","better":"lower","start":null,"entries":[{"d":null,"p":"unknown","v":3960,"var":"Sans gilet","sc":true}],"targets":[],"def":"1600m run, 100 Pull-ups, 200 Push-ups, 300 Air Squats, 1600m run. Gilet 9kg. For time."},{"id":"bm_isabelle","name":"Isabelle","cat":"wod","kind":"time","unit":"time","better":"lower","start":null,"entries":[],"targets":[],"note":"Jamais tenté.","def":"30 Snatch à 61kg. For time."},{"id":"bm_80_thrusters","name":"80 Thrusters","cat":"wod","kind":"time","unit":"time","better":"lower","start":null,"entries":[{"d":null,"p":"unknown","v":750,"var":"Charge 25kg"}],"targets":[],"def":"80 Thrusters for time."},{"id":"bm_30_squat_clean","name":"30 Squat Clean","cat":"wod","kind":"count","unit":"reps","better":"higher","start":null,"entries":[{"d":null,"p":"unknown","v":18,"var":"Charge 65kg","n":"Coupé au time cap de 12 min","cap":true}],"targets":[],"def":"30 Squat Clean for time. Time cap 12 min, cadence 5 reps / 2 min."}];
+/* ===================== MODULE PERFS / BENCHMARKS =====================
+   Repères chiffrés par mouvement. Les perfs historiques viennent de
+   PERF_SEED (lecture seule, supprimables via pierre tombale). Les perfs
+   ajoutées par Souhail vivent dans localStorage et priment à l'affichage.
+   Un PR est calculé par (rep-max, variante) : jamais de comparaison croisée.
+===================================================================== */
+(function(){
+"use strict";
+
+const LS_PERF = 'souhail_cf_perf_v1';
+const CATS = [
+  {k:'haltero', l:'Haltéro'},
+  {k:'gym',     l:'Gym'},
+  {k:'cardio',  l:'Cardio'},
+  {k:'wod',     l:'Benchmarks WOD'}
+];
+const MOIS=['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
+const SEED_BY_ID = {}; PERF_SEED.forEach(m=>SEED_BY_ID[m.id]=m);
+
+/* ---------------- stockage ---------------- */
+function loadP(){
+  try{ const r=localStorage.getItem(LS_PERF); const o=r?JSON.parse(r):null;
+       return (o&&typeof o==='object')?{add:o.add||{},del:o.del||[]}:{add:{},del:[]}; }
+  catch(e){ console.warn('perf read fail',e); return {add:{},del:[]}; }
+}
+function saveP(o){
+  try{ localStorage.setItem(LS_PERF,JSON.stringify(o)); return true; }
+  catch(e){ alert('Sauvegarde impossible (stockage plein ou navigation privée).'); return false; }
+}
+
+/* ---------------- entrées ---------------- */
+/* clé stable : seed = "movId#index", ajout = "u<timestamp><rand>" */
+function entriesOf(mov){
+  const st=loadP(), dead=new Set(st.del), out=[];
+  (mov.entries||[]).forEach((e,i)=>{
+    const k=mov.id+'#'+i;
+    if(!dead.has(k)) out.push(Object.assign({},e,{_k:k,_seed:true}));
+  });
+  (st.add[mov.id]||[]).forEach(e=>out.push(Object.assign({},e,{_k:e.eid,_seed:false})));
+  return out;
+}
+function eTs(e){
+  if(e.p==='unknown'||!e.d) return null;
+  if(e.p==='year') return Date.UTC(Number(e.d),6,1);
+  const p=e.d.split('-').map(Number);
+  return Date.UTC(p[0],p[1]-1,p[2]);
+}
+function sortEntries(list){
+  return list.slice().sort((a,b)=>{
+    const ta=eTs(a), tb=eTs(b);
+    if(ta==null&&tb==null) return 0;
+    if(ta==null) return 1;            // date inconnue en dernier
+    if(tb==null) return -1;
+    return tb-ta;                     // plus récent d'abord
+  });
+}
+
+/* ---------------- formatage ---------------- */
+function fmtNum(n){ return String(Math.round(n*100)/100).replace('.',','); }
+function fmtTime(s){
+  if(s==null) return '—';
+  if(s>=3600){ const hh=Math.floor(s/3600); return hh+'h'+String(Math.round((s-hh*3600)/60)).padStart(2,'0'); }
+  const m=Math.floor(s/60), sec=s-m*60, w=Math.floor(sec), d=Math.round((sec-w)*10);
+  return m+"'"+String(w).padStart(2,'0')+'"'+(d?String(d):'');
+}
+function fmtVal(mov,v){
+  if(v==null||v==='') return '—';
+  return mov.kind==='time' ? fmtTime(v) : fmtNum(v)+' '+mov.unit;
+}
+function fmtEDate(e){
+  if(e.p==='unknown'||!e.d) return 'date inconnue';
+  if(e.p==='year') return 'courant '+e.d;
+  const p=e.d.split('-').map(Number);
+  return p[2]+' '+MOIS[p[1]-1]+' '+p[0];
+}
+function fmtTDate(d){
+  const p=d.split('-').map(Number);
+  return MOIS[p[1]-1]+' '+p[0];
+}
+function gLabel(mov,e){
+  const b=[];
+  if(e.rm) b.push(e.rm+'RM');
+  else if(mov.cat==='haltero') b.push('rep-max ?');
+  if(e.var) b.push(e.var);
+  if(e.sc && !e.var) b.push('scalé');
+  return b.join(' · ') || 'standard';
+}
+function gKey(e){ return (e.rm||'')+'|'+(e.var||''); }
+
+/* ---------------- PR ---------------- */
+function bestOf(mov,list){
+  const s=list.filter(e=>e.v!=null&&e.v!=='');
+  if(!s.length) return null;
+  return s.slice().sort((a,b)=>mov.better==='lower'?a.v-b.v:b.v-a.v)[0];
+}
+function groupsOf(mov,list){
+  const retired=new Set(mov.retired||[]), by={};
+  list.forEach(e=>{ const k=gKey(e); (by[k]=by[k]||[]).push(e); });
+  return Object.keys(by).map(k=>{
+    const g=by[k], b=bestOf(mov,g);
+    return {key:k, best:b, n:g.length, label:gLabel(mov,g[0]),
+            archived:!!(g[0].var && retired.has(g[0].var))};
+  }).filter(g=>g.best).sort((a,b)=>{
+    if(a.archived!==b.archived) return a.archived?1:-1;
+    return mov.better==='lower' ? a.best.v-b.best.v : b.best.v-a.best.v;
+  });
+}
+function heroOf(mov,groups){
+  const live=groups.filter(g=>!g.archived);
+  if(!live.length) return null;
+  if(mov.cat!=='haltero') return live[0];
+  /* en haltero le repere canonique est le rep-max le plus bas (1RM avant 2RM...) */
+  return live.slice().sort((a,b)=>{
+    const ra=a.best.rm||99, rb=b.best.rm||99;
+    if(ra!==rb) return ra-rb;
+    return mov.better==='lower' ? a.best.v-b.best.v : b.best.v-a.best.v;
+  })[0];
+}
+
+/* ---------------- carte ---------------- */
+function catLabel(k){ const c=CATS.find(x=>x.k===k); return c?c.l:k; }
+
+function cardHTML(mov){
+  const list=entriesOf(mov);
+  const groups=groupsOf(mov,list);
+  const hero=heroOf(mov,groups);
+  const E=window.CFPerfEsc;
+
+  const def=mov.def?'<div class="pc-def">'+E(mov.def)+'</div>':'';
+
+  let heroHTML;
+  if(hero){
+    const bits=[];
+    if(hero.label!=='standard') bits.push(hero.label);
+    if(hero.best.cap) bits.push('coupé au time cap');
+    heroHTML='<div class="pc-hero"><span class="v">'+fmtVal(mov,hero.best.v)+'</span>'
+      +'<span class="k">'+(bits.length?E(bits.join(' · '))+'<br>':'')+E(fmtEDate(hero.best))+'</span></div>';
+  }else{
+    heroHTML='<div class="pc-hero"><span class="v none">Jamais testé</span></div>';
+  }
+
+  const rows=groups.filter(g=>g!==hero).map(g=>
+    '<div class="pc-row'+(g.archived?' arch':'')+'">'
+    +'<span class="l">'+E(g.label)+'</span>'
+    +'<span class="v">'+fmtVal(mov,g.best.v)+'</span>'
+    +'<span class="d">'+E(fmtEDate(g.best))+'</span></div>').join('');
+  const rowsHTML=rows?'<div class="pc-rows">'+rows+'</div>':'';
+
+  let delta='';
+  if(mov.start!=null && hero){
+    let gain='';
+    if(mov.start>0){
+      const p=mov.better==='lower'
+        ? (mov.start-hero.best.v)/mov.start
+        : (hero.best.v-mov.start)/mov.start;
+      const pct=Math.round(p*100);
+      gain='<span class="gain'+(pct<0?' neg':'')+'">'+(pct>0?'+':'')+pct+'%</span>';
+    }
+    delta='<div class="pc-delta"><span class="from">départ '+fmtVal(mov,mov.start)+'</span>'
+      +'<span class="from">&rarr;</span>'+fmtVal(mov,hero.best.v)+' '+gain+'</div>';
+  }
+
+  let tg='';
+  if((mov.targets||[]).length){
+    const anyBest=bestOf(mov,list);
+    tg='<div class="pc-tg">'+mov.targets.map(t=>{
+      const hit=anyBest && (mov.better==='lower'?anyBest.v<=t.v:anyBest.v>=t.v);
+      const tip=t.n?t.n:(hit?'Objectif fixé à l\'époque, dépassé depuis (pas forcément à cette date)'
+                            :'Objectif fixé à l\'époque, jamais atteint');
+      return '<span class="pc-tgi'+(hit?' hit':'')+'" title="'+E(tip)+'">'
+        +'cible '+fmtTDate(t.d)+' : '+fmtVal(mov,t.v)+(hit?' · dépassée depuis':'')+'</span>';
+    }).join('')+'</div>';
+  }
+
+  const note=mov.note?'<div class="pc-note">'+E(mov.note)+'</div>':'';
+  const n=list.length;
+
+  return '<div class="pcard'+(n?'':' untested')+'">'
+    +'<div class="pc-top"><div class="pc-name">'+E(mov.name)+'</div>'
+    +'<span class="pc-cat '+mov.cat+'">'+E(catLabel(mov.cat))+'</span></div>'
+    +def+heroHTML+rowsHTML+delta+tg+note
+    +'<div class="pc-foot">'
+      +'<button class="pc-btn'+(n?' ghost':'')+'" data-perf-open="'+mov.id+'">'
+        +(n?'Historique / ajouter':'Enregistrer une perf')+'</button>'
+      +'<span class="pc-n">'+(n?n+' perf'+(n>1?'s':''):'aucune perf')+'</span>'
+    +'</div></div>';
+}
+
+/* ---------------- rendu de la vue ---------------- */
+const pState={q:'',cat:'haltero'};
+
+function renderPerf(){
+  const grid=document.getElementById('pv-grid'); if(!grid) return;
+  const E=window.CFPerfEsc;
+
+  let list=PERF_SEED.filter(m=>m.cat===pState.cat);
+  if(pState.q){
+    const q=pState.q.toLowerCase();
+    list=PERF_SEED.filter(m=>(m.name+' '+(m.def||'')+' '+catLabel(m.cat)).toLowerCase().includes(q));
+  }
+  grid.innerHTML=list.map(cardHTML).join('');
+  document.getElementById('pv-nores').style.display=list.length?'none':'block';
+  document.getElementById('pv-count').textContent=list.length+' mouvement'+(list.length>1?'s':'');
+
+  // stats globales
+  let nEntries=0, nTracked=0, last=null;
+  PERF_SEED.forEach(m=>{
+    const e=entriesOf(m);
+    if(e.length){ nTracked++; nEntries+=e.length; }
+    e.forEach(x=>{ const t=eTs(x); if(t!=null && (last==null||t>last)) last=t; });
+  });
+  const lastTxt = last==null ? '—' : (function(){
+    const d=new Date(last);
+    return d.getUTCDate()+' '+MOIS[d.getUTCMonth()]+' '+d.getUTCFullYear();
+  })();
+  document.getElementById('pv-stats').innerHTML=
+     '<div class="s"><div class="n">'+nTracked+'</div><div class="l">Mouvements suivis</div></div>'
+    +'<div class="s"><div class="n">'+nEntries+'</div><div class="l">Perfs enregistrées</div></div>'
+    +'<div class="s"><div class="n" style="font-size:17px">'+E(lastTxt)+'</div><div class="l">Dernière perf datée</div></div>';
+}
+
+function buildPerfControls(){
+  const box=document.getElementById('pv-cats'); if(!box) return;
+  box.innerHTML='';
+  CATS.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='chip'+(c.k===pState.cat?' on':'');
+    b.textContent=c.l;
+    b.onclick=()=>{
+      pState.cat=c.k; pState.q='';
+      const s=document.getElementById('pv-search'); if(s) s.value='';
+      box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); renderPerf();
+    };
+    box.appendChild(b);
+  });
+  const s=document.getElementById('pv-search');
+  if(s) s.addEventListener('input',e=>{
+    pState.q=e.target.value;
+    if(pState.q) box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    else { box.querySelectorAll('.chip').forEach((x,i)=>x.classList.toggle('on',CATS[i].k===pState.cat)); }
+    renderPerf();
+  });
+  const ex=document.getElementById('pv-export');
+  if(ex) ex.onclick=()=>{ if(window.CFLog&&window.CFLog.exportJSON) window.CFLog.exportJSON(); };
+  const im=document.getElementById('pv-import');
+  const jf=document.getElementById('jr-import-file');
+  if(im&&jf) im.onclick=()=>jf.click();
+}
+
+/* ---------------- modale ---------------- */
+let pModal=null, pMov=null, pRm=1;
+
+function buildPerfModal(){
+  pModal=document.createElement('div');
+  pModal.className='log-overlay cf-overlay';
+  pModal.id='perf-overlay';
+  pModal.innerHTML=
+   '<div class="log-modal" role="dialog" aria-modal="true">'
+   +'<div class="log-head">'
+     +'<div class="kick" id="pm-kick"></div>'
+     +'<div class="ttl" id="pm-ttl"></div>'
+     +'<div class="meta" id="pm-meta"></div>'
+     +'<button class="log-x" id="pm-x" aria-label="Fermer">&times;</button>'
+   +'</div>'
+   +'<div class="log-body">'
+     +'<div class="log-field"><label>Historique</label><div class="pm-hist" id="pm-hist"></div></div>'
+     +'<div class="log-field"><label>Nouvelle perf</label>'
+       +'<div class="pm-row2">'
+         +'<select class="log-in" id="pm-prec">'
+           +'<option value="day">Date exacte</option>'
+           +'<option value="year">Année seulement</option>'
+           +'<option value="unknown">Date inconnue</option>'
+         +'</select>'
+         +'<input type="date" class="log-in" id="pm-date">'
+         +'<input type="number" class="log-in" id="pm-year" placeholder="Année" min="2000" max="2100" step="1" style="display:none">'
+       +'</div>'
+     +'</div>'
+     +'<div class="log-field" id="pm-fval"></div>'
+     +'<div class="log-field" id="pm-frm" style="display:none">'
+       +'<label>Rep-max testé</label>'
+       +'<div class="pm-rm" id="pm-rmbtns"></div>'
+     +'</div>'
+     +'<div class="log-field" id="pm-fvar">'
+       +'<label id="pm-varlab">Variante</label>'
+       +'<input class="log-in" id="pm-var" list="pm-varlist" placeholder="ex. strict">'
+       +'<datalist id="pm-varlist"></datalist>'
+     +'</div>'
+     +'<div class="log-field"><label>Note</label>'
+       +'<input class="log-in" id="pm-note" placeholder="Contexte, ressenti, conditions…"></div>'
+   +'</div>'
+   +'<div class="log-foot">'
+     +'<button class="log-del" id="pm-cancel">Annuler</button>'
+     +'<button class="log-save" id="pm-save">Enregistrer</button>'
+   +'</div>'
+   +'</div>';
+  document.body.appendChild(pModal);
+
+  pModal.addEventListener('click',e=>{ if(e.target===pModal) closePerf(); });
+  document.getElementById('pm-x').onclick=closePerf;
+  document.getElementById('pm-cancel').onclick=closePerf;
+  document.getElementById('pm-save').onclick=savePerf;
+  document.getElementById('pm-prec').onchange=syncPrec;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&pModal.classList.contains('open')) closePerf();
+  });
+}
+
+function syncPrec(){
+  const p=document.getElementById('pm-prec').value;
+  document.getElementById('pm-date').style.display = p==='day'?'':'none';
+  document.getElementById('pm-year').style.display = p==='year'?'':'none';
+}
+
+function todayISO(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+
+function valFieldHTML(mov){
+  if(mov.kind==='time'){
+    return '<label>Temps réalisé</label><div class="pm-row2">'
+      +'<input type="number" class="log-in" id="pm-min" placeholder="min" min="0" step="1" inputmode="numeric">'
+      +'<input type="number" class="log-in" id="pm-sec" placeholder="sec" min="0" max="59.9" step="0.1" inputmode="decimal">'
+      +'</div>';
+  }
+  const lab = mov.kind==='load' ? 'Charge (kg)'
+            : mov.unit==='cal'  ? 'Calories'
+            : mov.unit==='reps' ? 'Répétitions'
+            : 'Distance ('+mov.unit+')';
+  const step = mov.kind==='load' ? '0.5' : (mov.unit==='reps'||mov.unit==='cal' ? '1' : '0.5');
+  return '<label>'+lab+'</label><input type="number" class="log-in" id="pm-val" min="0" step="'+step+'" inputmode="decimal">';
+}
+
+function histHTML(mov){
+  const E=window.CFPerfEsc;
+  const list=sortEntries(entriesOf(mov));
+  if(!list.length) return '<div class="pm-empty">Aucune perf enregistrée pour ce mouvement.</div>';
+  const groups=groupsOf(mov,list);
+  const prKeys=new Set(groups.map(g=>g.best._k));
+  const retired=new Set(mov.retired||[]);
+  return list.map(e=>{
+    const arch=e.var&&retired.has(e.var);
+    const bits=[gLabel(mov,e), fmtEDate(e)];
+    if(e.cap) bits.push('coupé au time cap');
+    return '<div class="pm-e'+(arch?' arch':'')+'">'
+      +'<span class="v">'+fmtVal(mov,e.v)+'</span>'
+      +'<span class="meta">'+E(bits.join(' · '))
+        +(e.n?'<br><em>'+E(e.n)+'</em>':'')+'</span>'
+      +(prKeys.has(e._k)&&!arch?'<span class="pr">PR</span>':'')
+      +'<button class="del" data-perf-del="'+E(e._k)+'" aria-label="Supprimer">&times;</button>'
+    +'</div>';
+  }).join('');
+}
+
+function openPerf(id){
+  pMov=SEED_BY_ID[id]; if(!pMov) return;
+  if(!pModal) buildPerfModal();
+  const E=window.CFPerfEsc;
+
+  document.getElementById('pm-kick').textContent=catLabel(pMov.cat);
+  document.getElementById('pm-ttl').textContent=pMov.name;
+  document.getElementById('pm-meta').textContent=pMov.def||(pMov.note||'');
+
+  document.getElementById('pm-hist').innerHTML=histHTML(pMov);
+  document.getElementById('pm-fval').innerHTML=valFieldHTML(pMov);
+
+  // rep-max : haltéro uniquement
+  const frm=document.getElementById('pm-frm');
+  if(pMov.cat==='haltero'){
+    frm.style.display='';
+    pRm=1;
+    const box=document.getElementById('pm-rmbtns'); box.innerHTML='';
+    [1,2,3,5,10].forEach(n=>{
+      const b=document.createElement('button'); b.textContent=n+'RM';
+      b.className=(n===1?'on':'');
+      b.onclick=()=>{ pRm=n; box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); };
+      box.appendChild(b);
+    });
+  } else frm.style.display='none';
+
+  // variante
+  const known=[].concat(pMov.retired||[],pMov.planned||[]);
+  if(pMov.cat==='gym') known.unshift('strict','kipping');
+  const uniq=[...new Set(known)];
+  document.getElementById('pm-varlist').innerHTML=uniq.map(v=>'<option value="'+E(v)+'">').join('');
+  document.getElementById('pm-varlab').textContent = pMov.cat==='wod' ? 'Version / scaling' : 'Variante';
+  document.getElementById('pm-var').placeholder = pMov.cat==='wod' ? 'ex. Thruster 30kg, sans gilet' : (uniq[0]?'ex. '+uniq[0]:'ex. strict');
+  document.getElementById('pm-var').value='';
+  document.getElementById('pm-note').value='';
+  document.getElementById('pm-prec').value='day';
+  document.getElementById('pm-date').value=todayISO();
+  document.getElementById('pm-year').value=new Date().getFullYear();
+  syncPrec();
+
+  pModal.classList.add('open');
+  document.body.classList.add('no-scroll');
+}
+
+function closePerf(){
+  if(!pModal) return;
+  pModal.classList.remove('open');
+  document.body.classList.remove('no-scroll');
+}
+
+function savePerf(){
+  if(!pMov) return;
+  let v=null;
+  if(pMov.kind==='time'){
+    const m=parseFloat(document.getElementById('pm-min').value||'0');
+    const s=parseFloat(document.getElementById('pm-sec').value||'0');
+    if(!m&&!s){ alert('Renseigne un temps.'); return; }
+    v=Math.round((m*60+s)*10)/10;
+  }else{
+    const raw=document.getElementById('pm-val').value;
+    if(raw===''){ alert('Renseigne une valeur.'); return; }
+    v=parseFloat(raw);
+    if(isNaN(v)){ alert('Valeur invalide.'); return; }
+  }
+  const prec=document.getElementById('pm-prec').value;
+  let d=null;
+  if(prec==='day') d=document.getElementById('pm-date').value||todayISO();
+  if(prec==='year') d=String(parseInt(document.getElementById('pm-year').value,10)||new Date().getFullYear());
+
+  const e={eid:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+           d:d, p:prec, v:v};
+  if(pMov.cat==='haltero') e.rm=pRm;
+  const vr=document.getElementById('pm-var').value.trim(); if(vr) e.var=vr;
+  const nt=document.getElementById('pm-note').value.trim(); if(nt) e.n=nt;
+
+  const st=loadP();
+  (st.add[pMov.id]=st.add[pMov.id]||[]).push(e);
+  if(!saveP(st)) return;
+
+  document.getElementById('pm-hist').innerHTML=histHTML(pMov);
+  document.getElementById('pm-note').value='';
+  if(pMov.kind==='time'){ document.getElementById('pm-min').value=''; document.getElementById('pm-sec').value=''; }
+  else document.getElementById('pm-val').value='';
+  renderPerf();
+  if(window.CFToast) window.CFToast('Perf enregistrée');
+}
+
+function deletePerf(key){
+  if(!pMov) return;
+  if(!confirm('Supprimer cette perf ?')) return;
+  const st=loadP();
+  if(key.indexOf('#')>-1){ if(st.del.indexOf(key)<0) st.del.push(key); }   // perf d'origine : pierre tombale
+  else { const a=st.add[pMov.id]||[]; st.add[pMov.id]=a.filter(x=>x.eid!==key); }
+  if(!saveP(st)) return;
+  document.getElementById('pm-hist').innerHTML=histHTML(pMov);
+  renderPerf();
+  if(window.CFToast) window.CFToast('Perf supprimée');
+}
+
+/* ---------------- délégation de clics ---------------- */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-perf-open]');
+  if(o){ openPerf(o.getAttribute('data-perf-open')); return; }
+  const d=e.target.closest('[data-perf-del]');
+  if(d){ deletePerf(d.getAttribute('data-perf-del')); return; }
+});
+
+/* ---------------- export / import ---------------- */
+window.CFPerf={
+  wrapExport:function(journal){
+    return {__cf:'backup', v:1, exported:new Date().toISOString(), journal:journal, perfs:loadP()};
+  },
+  importPerfs:function(p){
+    if(!p||typeof p!=='object') return 0;
+    const st=loadP(); let added=0;
+    Object.keys(p.add||{}).forEach(id=>{
+      const known=new Set((st.add[id]||[]).map(x=>x.eid));
+      (p.add[id]||[]).forEach(e=>{ if(e.eid&&!known.has(e.eid)){ (st.add[id]=st.add[id]||[]).push(e); added++; } });
+    });
+    (p.del||[]).forEach(k=>{ if(st.del.indexOf(k)<0) st.del.push(k); });
+    saveP(st); renderPerf();
+    return added;
+  },
+  render:renderPerf,
+  init:function(){ buildPerfControls(); renderPerf(); }
+};
+
+})();
+
 const DATA = {"start": "2026-08-31", "weeks": [{"week_name": "Semaine 1", "date": "3/06/19", "days": [{"day": "Lundi", "title": "WM-weightlifting + Benchmark (22')", "warmup": "", "skills": "(15')\nSnatch\nE90''O90'' 10 Rounds (15')\n2 Rounds: 2 High Hang Squat Snatch + 1 OHS\n2 Rounds: 2 Hang squat Squat Snatch + 1 OHS\n3 Rounds: 1 Low hang Squat Snatch + 1 OHS\n3 Rounds: 1 Squat Snatch + 1 OHS", "rx": "(22')\nNancy\n5 Rounds :\n400m Run\n15 Overhead Squat (42.5/30)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["EMOM"], "movements": ["OHS", "Run", "Snatch"], "named": ["Nancy"]}, "real_date": "Lundi 31 août", "iso": "2026-08-31"}, {"day": "Mardi", "title": "GM-Gymnastique + 5 Rounds (15')", "warmup": "", "skills": "(24')\n(22')\nNovice: installation et TT MU bar (emom de 10' possible)\n\nConfirmé: installation (4')\nE2'O2' 9 Rounds goat gym\n(2 mouvements combinés, on commence par le plus dur des deux)\noption 1: 10 à 20 cal ergo + X  rope climb\noption 2: X m Handstand walk + X Rope climb leg less \n(attention marche sur les mains, si épaules fatiguées privilégier le tirage)\n\n+\n(2')\ninstallation : skierg/v ups", "rx": "(15')\n\nAMRAP 15'\nTeam wod 3\n\nBloc A) \n100 cal Skierg \n30 MU bar \n\nBloc B)\n100 cal skierg\n100 V ups\n\n(2 qui travaillent sur un exo différent, 1 qui récupére)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "EMOM", "Team WOD"], "movements": ["Clean", "Handstand Walk", "Muscle-up", "Rope Climb", "Ski Erg"], "named": []}, "real_date": "Mardi 1 septembre", "iso": "2026-09-01"}, {"day": "Mercredi", "title": "MW-Weightlifting + For time (14')", "warmup": "", "skills": "(21')\nC& split Jerk\nE90''O90'' 14 rounds\n3 Rounds: 3 Split jerk\n4 Rounds: 2 Split jerk\n6 Rounds: 1 Split jerk\n+\n1 Round: mise au poid du wod", "rx": "(14')\n\n5 C& split Jerk (100/70)\n15 Burpees over bar\n10 C&J (80/50)\n10 Burpees over bar\n15 C&J (60/40)\n5 Burpees over bar", "scale0": "(80/50)\n(60/40)\n(40/30)", "scale1": "(60/40)\n(45/30)\n(35/20)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["Burpees", "Double Unders", "Jerk"], "named": []}, "real_date": "Mercredi 2 septembre", "iso": "2026-09-02"}, {"day": "Jeudi", "title": "GM-gymnastique+ For time (7')", "warmup": "", "skills": "(17')\nNovice: installation C2B + force 5 reps strictes (2'30 rest) dans le temps qui reste\n\nConfirmé:\n(2') installation +\n E90''O90'' 10 Rounds (15')\n1 peg board + 1 à 5 C2B strict prise supination\n(ou juste C2B stricte prise supination)", "rx": "(7')\n\n21-15-9 \n\nC2B \nentre chaque tour :\n75  DU", "scale0": "18-12-6", "scale1": "15-10-5", "scale2": "9-6-3", "midline": "(17')\n(2'rest)\nE3'O3' 5 Rounds\n 10 Rowing BAR \n(l'idéal serait de le faire au même poids sur  4 séries, maisn si pas de repéres on monte un peu le poids à chaque fois)", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["C2B", "Double Unders", "Peg Board", "Row"], "named": []}, "real_date": "Jeudi 3 septembre", "iso": "2026-09-03"}, {"day": "Vendredi", "title": "WG-Weightlifting + For time (15')", "warmup": "", "skills": "(25')\nNovice: TT Mu Ring (20') +(5')\nmontée en gamme : 1 thruster\n1 front squat \n1 push press\net installation dips\n\nConfirmé: E90''O90''10 Rounds (15') \ncomplex\n 1 thruster\n1 front squat \n1 push press\n+\n(3' installation mu)\nEmom MU ring (5') 2 à 8 reps/1'\n+\n(2') rangement et installation dips", "rx": "(15')\n10 Dips strict\n10 Push press (50/35)\n10 Dips strict\n20 Front squat (50/35)\n10 Dips strict\n40 Thrusters (50/35)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["Dips", "Front Squat", "Muscle-up", "Thruster"], "named": []}, "real_date": "Vendredi 4 septembre", "iso": "2026-09-04"}, {"day": "Samedi", "title": "GWM- Gymnastique + AMRAP 18'", "warmup": "", "skills": "(6')\ninstallation T2B\n row (tt efficience row) /box jump et box step with DB", "rx": "(18')\n\nteam wod 2 \n\nAMRAP 18':\n40 Box step 1 DB (22.5/15)\n10 T2B\n40 cal Row\n\n toutes les 3': 16 Box jump", "scale0": "", "scale1": "", "scale2": "", "midline": "(5')\n(1'rest)\nTabata L-sit ou high knees on box", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Tabata", "Team WOD"], "movements": ["Box Jump", "Row", "T2B"], "named": []}, "real_date": "Samedi 5 septembre", "iso": "2026-09-05"}], "global_week": 1, "cycle": "CFO 41", "week_start_label": "31 août 2026"}, {"week_name": "Semaine 2", "date": "10/06/19", "days": [{"day": "Lundi", "title": "MG- For time (25')", "warmup": "", "skills": "(7') installation row, pull ups  et jump over row", "rx": "(25')\n\nTeam wod 2\n\n(time cap 12')\nBloc 1:\n10 Rounds en relais\nA) 20 Jump over row\n200/150 m Row\nPuis \nB) idem\n(5 rounds chacun)\n\n(1' rest)\n\nBloc 2:\n\nAMRAP12'\nA) 50 Pull ups\nB) 50 cal Row", "scale0": "", "scale1": "", "scale2": "", "midline": "(6')\n(1' rest)\n\nFinisher:\n(5')\nTeam de 5 maxi\n\nAMRAP 5'\nMax cal assault bike \n12/8 cal minimum avant de tourner", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "For Time", "Team WOD"], "movements": ["Assault Bike", "Pull-ups", "Row"], "named": []}, "real_date": "Lundi 7 septembre", "iso": "2026-09-07"}, {"day": "Mardi", "title": "WG-Weightlifting+ Ladder (9')", "warmup": "", "skills": "(26')\nNovice: installation Handstand walk (5') puis TT Snatch (on rejoint l'emom)\n\nConfirmé: TT Snatch E90''O90'' 16 rounds (24')\n3 Rounds: 1 High hang tirage haut + 1 High Hang power Snatch\n3 Rounds: 1 hang tirage Haut + 1 Hang Power Snatch\n4 Rounds:1 low hang tirage haut + 1 Low Hang Power Snatch\n6 Rounds: 1 Power Snatch\n+\n(2') installation DB Snatch et rangement", "rx": "(9')\nLadder \n1-2-3-4-5-6\n\nHandstand walk\n1/1 Snatch DB", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["EMOM", "Ladder"], "movements": ["DB Snatch", "Handstand Walk", "Snatch"], "named": []}, "real_date": "Mardi 8 septembre", "iso": "2026-09-08"}, {"day": "Mercredi", "title": "MG-gymnastique + For time (10')", "warmup": "", "skills": "(22')\nNovice: installation T2B (5') puis TT mu bar (17')\n\nConfirmé: Complex gymnastique\n1 T2B \n1 C2B\n1 MU bar puis 211/221/222 etc\nou\n(2') installation\nE90''O90'' 12 Rounds (4 tours de chaque exo) (18')\nRound1  : 1 à 2 peg board\nRound 2: 10 à 20 cal ergo (environ 1' d'effort)\nRound 3: Stone carry 40m (30/40 kg) on marche doucement avec la stone dans les bras aller retour (si trop lourd on prend les dball (25kg) ou des kb si jamais fait de stone (2kb sur les épaules qu'on monte en swing)\n+\n(2') rangement", "rx": "(10')\n\n3 Rounds\n14 T2B\n25 DU\n7 Mu bar\n25 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "(6')\n(2' rest)\n(4')\nTabata \n8x 20'' On -10'' Off\nHollow Rock", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM", "Tabata", "Intervalles"], "movements": ["C2B", "Clean", "Double Unders", "KB Swing", "Muscle-up", "Peg Board", "Stone", "T2B"], "named": []}, "real_date": "Mercredi 9 septembre", "iso": "2026-09-09"}, {"day": "Jeudi", "title": "GM-Force ou gymnastique + for time (12')", "warmup": "", "skills": "(24')\nNovice: Installation HSPU (6') + (15') TT Handstand walk dans le temps qui reste.\n\nConfirmé: E90''O90'' 14 Rounds\n2 Rounds pour s'installer\n Force  Strict press  (depart rack)  /HSPU déficit\n12 Rounds: 3 RM puis 2 RM \npuis 1 RM (on change de nombre quand on fait un echec )\n\nou \n\nTT parcours Handstand walk\n+\n(3') rangement et installation Burpees over box", "rx": "(10')\n\n6  Rounds\n5 HSPU\n10 Burpees over box", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["Burpees", "HSPU", "Handstand Walk"], "named": []}, "real_date": "Jeudi 10 septembre", "iso": "2026-09-10"}, {"day": "Vendredi", "title": "MWG-Force + 8 rounds (24')", "warmup": "", "skills": "(19')\n(15')\n\nE3'O3' 5 rounds\n5 c2B/pull ups strictes lesté si facile\n+\n(4')\ninstallation skierg et sled", "rx": "(20'+2')\n10 Rounds\n30'' Sled (50/35) -10'' transition\n30'' Shuttle run  navette (2m-4m-6m-8m-10m) - 10'' Transition\n40'' rest\n\n(faire partir en décalé groupe 1 2 et 3)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["EMOM"], "movements": ["C2B", "Pull-ups", "Run", "Ski Erg", "Sled"], "named": []}, "real_date": "Vendredi 11 septembre", "iso": "2026-09-11"}, {"day": "Samedi", "title": "GW-Force + AMRAP (15')", "warmup": "", "skills": "(23')\nNovice: installation Push ups/rope climb (13') + montée en gamme et TT (10') Thruster/front squat db (si installé  rapidement on peut faire un peu de front squat 5 reps montantes départ des racks).\n\nConfirmé: \nE2'30O2'30 8 Rounds\n3 Front squat montant (départ des racks)\n+(3') installation wod", "rx": "(15')\nTeam wod 2\n\nAMRAP 7'\n20 Thruster  2 DB (22.5/15)\n20 Push ups\n\n1' rest\n\nAMRAP 7'\n20 DB Front squat 2 DB (22.5/15)\n2 Rope climb", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP", "EMOM", "Team WOD"], "movements": ["Front Squat", "Push-ups", "Rope Climb", "Thruster"], "named": []}, "real_date": "Samedi 12 septembre", "iso": "2026-09-12"}], "global_week": 2, "cycle": "CFO 41", "week_start_label": "7 septembre 2026"}, {"week_name": "Semaine 3", "date": "17/06/19", "days": [{"day": "Lundi", "title": "WMG- Heros (24')", "warmup": "", "skills": "(10')\ninstallation pull ups (5')\n+\nmontée en gamme Thruster (5')", "rx": "(24')\n\nDaniel WORKOUT\n\n50 Pull ups\n400m Run\n21 Thruster (42.5/30)\n800m Run\n21 Thruster\n400m Run\n50 Pull ups", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["Hero WOD"], "movements": ["Pull-ups", "Run", "Thruster"], "named": ["Daniel"]}, "real_date": "Lundi 14 septembre", "iso": "2026-09-14"}, {"day": "Mardi", "title": "M-gymnastique + for time (19')", "warmup": "", "skills": "(22')\n(20')\nNovice: Mu ring TT\n\nConfirmé: \n1 Rounds (2'30): installation +\nE2'30O2'30  7 rounds\n\n1 muscle strict \n3 à 5 strict ring dips\n3 à 5 mu kipping\n(on peut augmenter le nombre de mu strict/dips et kipping au fur et à mesure)\n+\ninstallation burpees et row (2')", "rx": "(19')\nTeam wod 2\n\n3 Rounds\n\n50 burpees\n1000m Row", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Metcon"], "formats": ["For Time", "EMOM", "Team WOD"], "movements": ["Burpees", "Dips", "Muscle-up", "Row"], "named": []}, "real_date": "Mardi 15 septembre", "iso": "2026-09-15"}, {"day": "Mercredi", "title": "G-Gymnastic + LADDER (9')", "warmup": "", "skills": "(16')\n\nNovice: installation Pistol (4') + TT rope climb (11')\n\n\nConfirmé: installation 4'+\nEMOM 10-12'\nTT butterfly ou kipping C2B ou pull ups\n3 à 12 reps /minute", "rx": "(9')\nLADDER 9'\n4-8-12-16-20-22 etc\n\nPistol\n\nentre chaque round:\n\n1 Rope climb (6/4 brassées legg less puis avec jambes si confirmé)", "scale0": "", "scale1": "", "scale2": "", "midline": "(11')\n(2')\n(9')\nTabata inversé\n10'' On -20'' OFF\n L sit hang on bar\n1' rest\nTabata inversé ou tabata si avancé\nOld on top of rings (si trop dur on le fait entre deux plio box en format tabata)", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["EMOM", "Ladder", "Tabata", "Intervalles"], "movements": ["C2B", "Pistol", "Pull-ups", "Rope Climb"], "named": []}, "real_date": "Mercredi 16 septembre", "iso": "2026-09-16"}, {"day": "Jeudi", "title": "GM- Gymnastique + AMRAP (11')", "warmup": "", "skills": "(22')\nNovice: installation dips (5') + (15') TT Handstand walk\n\nConfirmé: Installation (2') +\n E2'30O2'30 7 Rounds (17'30')\n 2 à 5 HSPU strict deficit ou \nforce strict press\nou \nparcours handstand walk\n+\ninstallation skierg et High box jump (2')", "rx": "AMRAP 11'\n10m Handstand walk\n8 High Box jump (sans rebond plio)\n5 Dips \n\ntoutes les 3': 10/7 cal Skierg", "scale0": "", "scale1": "", "scale2": "", "midline": "(9')\n(1'rest)\n8' AMRAP Team 2\n10 back extension sur plio à tour de rôle (on se tiens les pieds\n1 ' gainage coude ensemble", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "EMOM", "Team WOD"], "movements": ["Box Jump", "Dips", "HSPU", "Handstand Walk", "Ski Erg"], "named": []}, "real_date": "Jeudi 17 septembre", "iso": "2026-09-17"}, {"day": "Vendredi", "title": "GMW- Gymnastique + 2 rounds (15')", "warmup": "", "skills": "(20')\nNovice: installation T2B et peg board (5') + TT Mu bar (15')\n\nConfirmé: (20')\ncomplex : 1 T2B strict \n1 T2B Kipping\n1 Mu bar\n1 T2B Kipping\n(puis 211/221/222 etc)\nou\nTT MU bar strict/C2B strict nombril to bar\nou \n30 mu for time + 50 toes to bar strict for time", "rx": "(15')\n2 Rounds \n1' ME:\n DU\nMU bar\nassault bike\nT2B\npeg board\nFarmer walk pinch grip 2 poids (20/15/10)\nSled vide\n1' rest", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Assault Bike", "C2B", "Double Unders", "Farmer Walk", "Muscle-up", "Peg Board", "Sled", "T2B"], "named": []}, "real_date": "Vendredi 18 septembre", "iso": "2026-09-18"}, {"day": "Samedi", "title": "W- Weightlifting/gymnastic + Benchmark (5')", "warmup": "", "skills": "(30')\nE90''O90'' 20 Rounds (30')\n2 Rounds: 3 passages d'arraché\n2 Rounds: 2x  tempo snatch pause 2'' en low hang, en hang, en high hang + High hang squat Snatch\n4 Rounds: 2x Tempo 2'' pause en low hang, puis en hang + hang squat snatch\n4 Rounds: 2x tempo 2'' en low hang + low hang squat snatch\n6 Rounds: 2x Squat Snatch\n+\n2 Rounds: installation rangement et mise au poid du wod\n(revoir power snatch ici si besoin pour les novices)", "rx": "ISABEL (6')\n30 Squat Snatch for time (61/42.5)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["For Time", "EMOM"], "movements": ["Double Unders", "Snatch"], "named": ["Isabel"]}, "real_date": "Samedi 19 septembre", "iso": "2026-09-19"}], "global_week": 3, "cycle": "CFO 41", "week_start_label": "14 septembre 2026"}, {"week_name": "Semaine 4", "date": "24/06/19", "days": [{"day": "Lundi", "title": "WG- weightlifting+ For time (24')", "warmup": "", "skills": "(15')\nNovice: installation rope climb (10')  + montée en gamme Thruster (5')\n\nConfirmé: E90''O90'' 10 rounds\n9 Rounds\n1 Hang Cluster montant\n1 Squat Clean\n+\n1 Round mise au poids du wod rangement", "rx": "(24')\n\n27 Thrusters (52.5 kg/35)\n1 Rope Climb\n21 thrusters, \n2 Rope Climb \n15 Thrusters\n3 Rope Climb\n9 Thrusters\n4 Rope Climb", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["Clean", "Double Unders", "Rope Climb", "Thruster"], "named": []}, "real_date": "Lundi 21 septembre", "iso": "2026-09-21"}, {"day": "Mardi", "title": "MG- AMRAP (7' )", "warmup": "", "skills": "(10')\n TT Du ou TU  (5') + TT et installation Knees to elbow (5')", "rx": "(7')\nAMRAP 7'\n\n30 DU \n10 Knees to elbow", "scale0": "", "scale1": "", "scale2": "", "midline": "(22')\n(2')\n(20')\nEMOM renfo:\n5 rounds\n1' : 80m/ 60m sled vide\n2': 30'' à 50'' Hang on bar active shoulder\n3': 20'' On- 10'' off 2x hollow rock\n4': 10 à 15 back extension sur plio\n(attention pas de notion d'intensité sur les mouvements, sauf le sled, il doivent avoir 10'' de transition minimum entre les exos)", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "EMOM", "Intervalles"], "movements": ["Double Unders", "Sled"], "named": []}, "real_date": "Mardi 22 septembre", "iso": "2026-09-22"}, {"day": "Mercredi", "title": "WG-Weightlifting + For time (11')", "warmup": "", "skills": "(23')\n\nNovice: Installation HSPU et C2B + TT \net montée en gamme Hang power Snatch\n\nConfirmé:(2') installation + E90''O90'' 14 rounds\n3 Rounds: 1 Hang power Snatch + 1 OhS\n4 Rounds : 1 Hang power + 1 Hang squat Snatch\n5 Rounds: 1 Hang squat Snatch\n+\n2 Rounds: Rangement et installation HSPU", "rx": "(11')\n\ncash in: \n30 HSPU sur plio box si on ne fait les hspu au niveau zéro (7  à 10 RM  sur difficultée choisie)\n\n3 Rounds\n15 Hang Power Snatch (42.5/30)\n15 C2B", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["C2B", "HSPU", "OHS", "Snatch"], "named": []}, "real_date": "Mercredi 23 septembre", "iso": "2026-09-23"}, {"day": "Jeudi", "title": "WGM-Force + 3 rounds (15')", "warmup": "", "skills": "(27')\n(21')\n(1') installation\nE3'O3' 8 Rounds\n Back squat\n55443322\n+\n(2')\ninstallation Skierg/assault bike", "rx": "(15')\n\n3 Rounds\n50'' ON -10'' OFF\nBack squat (90/60)\nSkierg\nRussian Swing (32/24)\nV-ups\nAssault bike", "scale0": "(70/40)", "scale1": "(50/30)", "scale2": "(35/20)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["EMOM", "Intervalles"], "movements": ["Assault Bike", "Back Squat", "KB Swing", "Ski Erg"], "named": []}, "real_date": "Jeudi 24 septembre", "iso": "2026-09-24"}, {"day": "Vendredi", "title": "M-gymnastique + AMRAP (18')", "warmup": "", "skills": "(20')\n(15')\nNovice : TT MU bar\nConfirmé: complex E90''O90'' 10 Rounds\nT2B/MU BAR \n11\npuis\n21\npuis \n22\netc\nou \nEMOM Mu bar montant 1 puis 2, 3 etc dés qu'on y arrive plus on reviens à 1.\n+ \nTT efficience row (5')", "rx": "(18')\n\nTeam wod 2\nAMRAP 18':\n\nBloc A)\n6 Rounds\n 15/11 cal Row \n 7 burpees jump over box\n(3 premiers rounds A fait toutes les calories B tous les burpees, les 3 rounds suivant on inverse)\n\nBloc B)\n90 burpees en relais\n\nBloc C)\n6 Rounds\n16 box jump\n200m Run (2x100m)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Metcon"], "formats": ["AMRAP", "EMOM", "Team WOD"], "movements": ["Box Jump", "Burpees", "Muscle-up", "Row", "Run", "T2B"], "named": []}, "real_date": "Vendredi 25 septembre", "iso": "2026-09-25"}, {"day": "Samedi", "title": "WG-weightlifting+ For time (20')", "warmup": "", "skills": "(21')\nNovice: installation Mu ring (14')+ montée en gamme front rack lunges et push press  (5')\n\nConfirmé: (19')\nstrict press départ sol\n1' installation +\nE2'O2' 9 Rounds\n2 reps montantes\n(installation mu entre les barres)\n+\n(2') rangement mise au poids du wod", "rx": "(16')\n\n2 rounds\n30 Front rack lunges (50/35)\n7 Mu ring\n20 push press (50/35)\n7 Mu ring", "scale0": "(80/60)", "scale1": "(70/50)", "scale2": "(40-50/25-35)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["Double Unders", "Lunges", "Muscle-up"], "named": []}, "real_date": "Samedi 26 septembre", "iso": "2026-09-26"}], "global_week": 4, "cycle": "CFO 41", "week_start_label": "21 septembre 2026"}, {"week_name": "Semaine 1", "date": "29/07/2019", "days": [{"day": "Lundi", "title": "MG-Gymnastic + AMRAP 11'", "warmup": "", "skills": "(20')\n(19')\nNovice: TT kipping et installation wod + TT Du (si besoin) + (dans le temps qui reste) Force pull up strictes 4 reps (2'30 rest)\n\nConfirmé: 4 reps lestées en strict pull ups sur anneaux (passer le menton au dessus du bas de l'anneau)(2'30 rest entre series)\n\n+\nBurpees standard over box (1')", "rx": "(11')\nAMRAP aller-retour 11'\n10 Burpees over box\n10 Pull ups\n10 Box jump\n30 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Box Jump", "Burpees", "Double Unders", "Pull-ups"], "named": []}, "real_date": "Lundi 28 septembre", "iso": "2026-09-28"}, {"day": "Mardi", "title": "W-team wod 2 (24')", "warmup": "", "skills": "(9')\nMontée en gamme sur le complex:\n5 Deadlift \n4 Hang power Snatch\n3 OHS\n\n(le poids doit etre mi lourd +)", "rx": "(24')\nTeam wod 2\n\n\n250 Wall ball en relais\n\ntoutes les 50 reps chacun doit effectuer un complex UB à la barre avant de reprendre la suite (si l'un des partenaires fait trops d'echecs sur son complex, l'autre peut lui faire à sa place)\n\nComplex UB: \n5 Deadlift prise snatch(50/35)\n4 Hang power Snatch\n3 OHS\n\n(chacun sa barre les deux partenaires travaillent en même temps, si on coupe le complex on le recommence depuis le début)", "scale0": "", "scale1": "(40/30)", "scale2": "(35/20)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["Team WOD"], "movements": ["Deadlift", "OHS", "Snatch", "Wall Ball"], "named": []}, "real_date": "Mardi 29 septembre", "iso": "2026-09-29"}, {"day": "Mercredi", "title": "GMW-Gymnastic + 3 Rounds (10')", "warmup": "", "skills": "(30')\n(28')\nNovice: TT rope climb (10') + 3 Rounds départ toutes les 6':\n1 peg board + 15/10 cal ergo au choix + 1 rope climb leg less + 15/10 cal ergo au choix\n(peg board trouver un exo facile à mettre en place rapidement, rope climb leg less exercice pieds au sol on tire juste avec les bras)\n\nConfirmé: \n(4')installation +\nE6'O6' 4 Rounds\n20/15 cal ergo au choix\n1 Peg boarg\n20/15 cal ergo au choix\n1 Rope climb leg less\n(tous les exercices s'enchainent, temps qui reste = récup)\n+\ninstallation sled (2')", "rx": "(10')\n3 Rounds\n400m Run\n1 Rope climb\n40 m Sled à vide", "scale0": "", "scale1": "(10')\n3 Rounds\n300m Run\n1 Rope climb\n40 m Sled à vide", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["EMOM"], "movements": ["Peg Board", "Rope Climb", "Run", "Sled"], "named": []}, "real_date": "Mercredi 30 septembre", "iso": "2026-09-30"}, {"day": "Jeudi", "title": "G- Gymnastique ou force + For time (16')", "warmup": "", "skills": "(24')\nNovice: au choix  TT Mu bar ou Handstand walk et installation rapide sur l'autre mouvement ( on s'installe rapidement sur un exo et on travaille techniquement sur l'autre)\n\nConfirmé:(3') installation\n+ E3'O3' 7 Rounds (21')\nstrict press 3 reps montantes départ du sol", "rx": "(16')\n10 Rounds:\n10 m Handstand walk\n5 MU bar\n\n(les avancés doivent passer pieds et mains derriére la ligne d'arrivée et parcourir au minimum 2m50 UB sinon ils reviennent au plot précédent 2m50 en arriére)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["For Time", "EMOM"], "movements": ["Double Unders", "Handstand Walk", "Muscle-up"], "named": []}, "real_date": "Jeudi 1 octobre", "iso": "2026-10-01"}, {"day": "Vendredi", "title": "WM-5 Rounds (25')", "warmup": "", "skills": "(6')\n\nSDHBOOM Clinic et Swing Clinic (3')\n+\ninstallation lunges et ergos (3')", "rx": "(25')\n5 Rounds\n40'' ON-20'' OFF\n  Row\n Goblet squat (32/24)\nAssault Bike\nWalking Lunges 2 DB on shoulder\nSDHBOOM (20/16)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["Intervalles"], "movements": ["Assault Bike", "KB Swing", "Lunges", "Row"], "named": []}, "real_date": "Vendredi 2 octobre", "iso": "2026-10-02"}, {"day": "Samedi", "title": "WG- weightlifting + for time (17')", "warmup": "", "skills": "(21')\nNovice:  installation hspu/push ups/mu ring et montée en gamme Push press/thruster\n\nConfirmé: E90''O90''  14 rounds \n4 Rounds: 1 High Hnag squat Clean + 1 Hnag squat Clean + 1 Low Squat Clean \n4  Rounds: 1High Hang Squat Clean + 1 Low Hang squat Clean\n6 Rounds:1 Low Hang Squat Clean\n(objectif : 1 RM Low Hang Squat Clean, travail sur le passage des genoux)\n(on s'installe sur hspu et mu pendant les pauses)", "rx": "(17')\n\n10 MU ring \n15 Push press (50/35)\n10 HSPU (niveau zéro)\n15 Thrusters (50/35)\n15 Push ups\n15 Thrusters (50/35)\n10 HSPU (niveau zéro)\n15 Push press (50/35)\n10 MU ring \n\n(intensité MU et HSPU: une série que l'on coupe en deux )", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["Clean", "HSPU", "Muscle-up", "Push-ups", "Thruster"], "named": []}, "real_date": "Samedi 3 octobre", "iso": "2026-10-03"}], "global_week": 5, "cycle": "CFO 43", "week_start_label": "28 septembre 2026"}, {"week_name": "Semaine 2", "date": "05/08/2019", "days": [{"day": "Lundi", "title": "WM - Weightlifting + AMRAP (20')", "warmup": "", "skills": "(19')\n(18')\nE90''O90'' 12 Rounds\n3 Rounds: 3 Power Clean T&Go + 3 Thruster\n3 Rounds: 3 Power Clean T&Go + 2 Thruster\n6 Rounds:2 Power Clean T&Go + 1 Thruster\n+\n(1') \nmise au poids du wod", "rx": "(20')\n\nAMRAP 20'\n10 Power Clean (60/40)\n200m Run\n30 DU\n6 Thrusters (60/40)\n1' rest", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP", "EMOM"], "movements": ["Clean", "Double Unders", "Run", "Thruster"], "named": []}, "real_date": "Lundi 5 octobre", "iso": "2026-10-05"}, {"day": "Mardi", "title": "GM-gymnastic + team wod 2 (15')", "warmup": "", "skills": "(21')\nNovice: Installation pull ups/C2B (5')+ (16') TT MU Bar\n\nConfirmé: (3') installation wod\n+\nForce E2'O2' 8 Rounds (16')\npull ups tempo 3'' à 5'' \n3 reps 3'' up-3''old-3''down (5'' si à l'aise)\n\n\n+\nInstallation row (2')", "rx": "(15')\n\nteam wod 2\n\nAMRAP15'\n\n50 Pull ups\n50 cal row\n40 C2B\n40 cal row\n30 MU bar\n30 cal Row", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["EMOM", "Team WOD"], "movements": ["C2B", "Muscle-up", "Pull-ups", "Row"], "named": []}, "real_date": "Mardi 6 octobre", "iso": "2026-10-06"}, {"day": "Mercredi", "title": "GM-Heros (27')", "warmup": "", "skills": "(6')\ninstallation push ups/burpees clinic/air squat", "rx": "(27')\n\nZachary Tellier\n10  Burpees\n\n10 Burpees \n25 Push ups\n\n10 Burpees\n25 Push ups\n50 Lunges\n\n10 Burpees\n25 Push ups\n50 Lunges\n100 sit ups\n\n10 Burpees\n25 Push ups\n50 Lunges\n100 sit ups\n150 Air squats", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["Hero WOD"], "movements": ["Burpees", "Lunges", "Push-ups", "Sit-ups"], "named": ["Zachary Tellier"]}, "real_date": "Mercredi 7 octobre", "iso": "2026-10-07"}, {"day": "Jeudi", "title": "WG-weightlifting + 3 rounds (9')", "warmup": "", "skills": "(27')\nNovice: installation rope Climb + on rejoint l'EMOM Snatch 3 Power Snatch puis 2 si à l'aise\n\nConfirmé: E90''O90'' 18 Rounds (27')\n1 Round : installation\n\n3 Rounds 2x 1 High hang power snatch + 1 ohs\n3 Rounds: 2x 1 High Hang power Snatch + 1 High hang squat snatch\n4 Rounds: 1 high hang power + 1 High hang squat snatch\n6 Rounds: 1 high hang power snatch\n\n1 Round: rangement", "rx": "(9')\n\n3 Rounds\n15 Power Snatch (50/35)\n1 rope climb", "scale0": "", "scale1": "(40/25)", "scale2": "(25-30/15-20)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["EMOM"], "movements": ["OHS", "Rope Climb", "Snatch"], "named": []}, "real_date": "Jeudi 8 octobre", "iso": "2026-10-08"}, {"day": "Vendredi", "title": "", "warmup": "", "skills": "", "rx": "Vacances", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": [], "formats": [], "movements": [], "named": []}, "real_date": "Vendredi 9 octobre", "iso": "2026-10-09"}, {"day": "Samedi", "title": "", "warmup": "", "skills": "", "rx": "", "scale0": "", "scale1": "", "scale2": "", "midline": "", "tags": {"disciplines": [], "formats": [], "movements": [], "named": []}, "empty": true, "real_date": "Samedi 10 octobre", "iso": "2026-10-10"}], "global_week": 6, "cycle": "CFO 43", "week_start_label": "5 octobre 2026"}, {"week_name": "Semaine 4", "date": "19/08/2019", "days": [{"day": "Lundi", "title": "WMG- Team wod 2 (19')", "warmup": "", "skills": "(7')\ninstallation push ups / ergo (3')\n+\n(4') swing clinic + montée en gamme", "rx": "(19')\n\nTeam wod 2\n\nAMRAP 19'\n40 Push ups\n400 m Run (4x100m)\n40 Swing (24/16)\n400m Run (4x100m)\n40 Down up\n400 m Run (4x100m)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["KB Swing", "Push-ups", "Run"], "named": []}, "real_date": "Lundi 12 octobre", "iso": "2026-10-12"}, {"day": "Mardi", "title": "MG- Team wod 2 (23')", "warmup": "", "skills": "installation wod (7')\ninstallation T2B/ring rows (5')\nergos (2')", "rx": "(23')\nteam wod 2\n\nAMRAP 7'\n20 cal Assault bike\n20 T2B\n\n1' rest\n\nAMRAP 7'\n 20 cal Skierg\n20 Ring Rows\n\n1' rest\n\nAMRAP 7'\n20 cal Row\n20 Box jump sans rebond plio", "scale0": "", "scale1": "", "scale2": "", "midline": "(10')\n(1') rest\n(9')\n1' gainage coude\n30'' gainage lateral D\n30'' gainage lateral G\n1 ' rest\n(pour novice on peut faire 30'' à 45'' sur gainage fac pour avoir une récup avant le lateral)", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Assault Bike", "Box Jump", "Row", "Ski Erg", "T2B"], "named": []}, "real_date": "Mardi 13 octobre", "iso": "2026-10-13"}, {"day": "Mercredi", "title": "W-Weightlifting + 5 Rounds (17')", "warmup": "", "skills": "(24')\n(18')\nTT Power Snatch (T&Go pour les confirmés)\nE90''O90'' 12 Rounds\n3 Rounds: 6 Power Snatch\n3 Rounds: 4 Power Snatch\n5 Rounds: 2 Power Snatch (T&Go)\n1 Round: rangement\n+\n(6')\nInstallation wod (tire flip/sled/db snatch/farmer walk)", "rx": "(17')\n5 Rounds\n30'' ON - 10'' OFF\nSled (vide)\nTire Flip\nFarmer Walk Pinch grip\nDB snatch (22.5/15)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["EMOM", "Intervalles"], "movements": ["DB Snatch", "Farmer Walk", "Sled", "Snatch", "Tire Flip"], "named": []}, "real_date": "Mercredi 14 octobre", "iso": "2026-10-14"}, {"day": "Jeudi", "title": "G-Gymnastic + 3 Rounds (3')", "warmup": "", "skills": "(29')\nNovice: Installation rope climb/HSPU (10')+ (19')TT mu bar dans le temps qui reste.\n\nConfirmé: Au choix \n(5') installation \nFor time (24') : 100m Handstand walk + 100 push ups for time + 100 cal skierg (si trés nombreux on fait 200 cal à deux en relais ou 300 à 3)\nou \nStrict press 6 RM du jour départ rack (3' rest entre barres lourdes)", "rx": "(10')\n\n3 Rounds\n7 MU bar\n10m Handstand walk\n1 Rope Climb (4/6 premiéres brassées leg less pour les avancés)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["For Time", "Team WOD"], "movements": ["Double Unders", "HSPU", "Handstand Walk", "Muscle-up", "Push-ups", "Rope Climb", "Ski Erg"], "named": []}, "real_date": "Jeudi 15 octobre", "iso": "2026-10-15"}, {"day": "Vendredi", "title": "W-weightlifting + AMRAP (11')", "warmup": "", "skills": "(24')\nNovice: TT Wall ball (si besoin) puis on rejoint l'EMOM sur 3 Power Clean 1 départ à chaque positions + 1 Front squat \n\nSquat clean\nConfirmé: E90''O90'' 16 Rounds\n3 Rounds: 2x 1 High Hang High pull + 1 Power Clean + 1 High hang squat Clean\n4 Rounds:  2x 1 Hang High pull + 1 Hang squat Clean\n3 Rounds: 1 High Pull + 1 Squat Clean\n5 Rounds: 1 Squat Clean\n1 Round: installation wod", "rx": "(11')\nAMRAP 11'\n\n25 Wall ball\n18 Power Clean (50/35)\n20 Front rack lunges (50/35)\n1' rest", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["AMRAP", "EMOM"], "movements": ["Clean", "Front Squat", "Lunges", "Wall Ball"], "named": []}, "real_date": "Vendredi 16 octobre", "iso": "2026-10-16"}, {"day": "Samedi", "title": "MG-Gymnastic + Ladder (9')", "warmup": "", "skills": "(25')\nNovice: TT Du (si besoin)(5') + TT kipping pull ups et installation (10') + (15') TT Mu ring strict 1 à 3 reps on contrôle la descente comme pour les confirmés (dans le temps qui reste)\n\nConfirmé: (15') (1'30 rest entre passage) \n1 Mu strict + 1 MU excentrique (on contrôle le plus possible la descente 5'' minimum 10'' à 15'' si possible)\n+\n(10') EMOM mu KIPPING ou 30 MU For time", "rx": "(9')\nLadder 9'\n2-4-6-8-10-12 etc\nPull ups\n entre chaque tours : 27 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "(5')\n(1' rest)\nTABATA hollow rock\n20''ON - 10 '' OFF", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM", "Ladder", "Tabata", "Intervalles"], "movements": ["Double Unders", "Muscle-up", "Pull-ups"], "named": []}, "real_date": "Samedi 17 octobre", "iso": "2026-10-17"}], "global_week": 7, "cycle": "CFO 43", "week_start_label": "12 octobre 2026"}, {"week_name": "Semaine 5", "date": "26/08/2019", "days": [{"day": "Lundi", "title": "WM- Team 3 (24')", "warmup": "", "skills": "(13')\n(10')\ninstallation et montée en gamme sur le complex\n+\n(3') row clinic", "rx": "(24')\nteam wod 3\n\n400 CAL row\n(Toujours 1 sur le rameur)\n\n50 Du\n1 Complex :\n9 Hang power Snatch\n6 OHS (50/35)\n(2  sur DU et complex on doit terminer les deux avant de prendre le relais sur rameur si un exo est terminé avant l'autre on peut aider son partenaire sur l'exercice suivant)", "scale0": "", "scale1": "(40/30)", "scale2": "(30-20/20-15)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["Team WOD"], "movements": ["Double Unders", "OHS", "Row", "Snatch"], "named": []}, "real_date": "Lundi 19 octobre", "iso": "2026-10-19"}, {"day": "Mardi", "title": "MG-gymnastic + Ladder (12')", "warmup": "", "skills": "(22')\nNovice: installation et TT C2B kipping + force strict C2B 3 reps (2'30 rest entre chaque séries) (dans temps qui reste)\n\nConfirmé: installation (2')\nEMOM 20' 5 rounds\n1': 1 à 2 peg board\n2': 10/15 cal ergo au choix\n3': 3 à 5 C2B strict\n4': 10/15 cal ergo au choix", "rx": "(12')\n\nLADDER 12'\n1-2-3-4-5-6-7-8-9-10-11-12 etc\nC2B\nBurpees Target", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["EMOM", "Ladder"], "movements": ["Burpees", "C2B", "Peg Board"], "named": []}, "real_date": "Mardi 20 octobre", "iso": "2026-10-20"}, {"day": "Mercredi", "title": "GW-gymnastic + 4 rounds (10')", "warmup": "", "skills": "(21')\nNovice: TT handstand walk\nou Force HSPU strict/strict press 5 RM du jour(2'30 rest)\n\nConfimé: \nE90''O90'' 14 Rounds (21')\nHSPU strict/Strict press 3 RM du jour", "rx": "(10')\n4 Rounds\n14m Handstand walk\n20 Thruster 1 db (22.5/15)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["EMOM"], "movements": ["Double Unders", "HSPU", "Handstand Walk", "Thruster"], "named": []}, "real_date": "Mercredi 21 octobre", "iso": "2026-10-21"}, {"day": "Jeudi", "title": "W -force +  E4'O4' (16')", "warmup": "", "skills": "Deadlift lourd 1rm du jour (30')\n\nE2'O2' 15 Rounds (pas de T&Go)\n4 Rounds en 3 Reps \n3 Rounds en 2 Reps\n6 Rounds 1 Rep\n2 Round rangement et installation wod", "rx": "(16')\n\nE4'O4' - 4 Rounds: \n\n10 Deadlift (110/80)\n400m Run", "scale0": "(80/65)", "scale1": "(60/40)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["EMOM"], "movements": ["Deadlift", "Double Unders", "Run"], "named": []}, "real_date": "Jeudi 22 octobre", "iso": "2026-10-22"}, {"day": "Vendredi", "title": "MG- gymnastic + 5 rounds (9')", "warmup": "", "skills": "(20')\nNovice: TT mu ring\n\nConfirmé: (idem semaine passée) 1 Mu strict + 1 MU excentrique (on contrôle le plus possible la descente 5'' minimum 10'' à 15'' si possible)\n si on est à l'aise sur le format on peut essayer d'y rajouter 1 à 4 Mu kipping", "rx": "(9'+1+1+1+1)\n\nCash in: Assault bike 20/15 cal\n\n5 Rounds\n3 MU ring\n15 Box jump (pas de rebond plio)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": [], "movements": ["Assault Bike", "Box Jump", "Muscle-up"], "named": []}, "real_date": "Vendredi 23 octobre", "iso": "2026-10-23"}, {"day": "Samedi", "title": "WG-weightlifting + 3 Rounds (18')", "warmup": "", "skills": "(21')\nNovice: on s'installe sur T2B avant de rejoindre TT clean sur 3 Power Clean montant.\n\nConfirmé:\n(même format que semaine passée, si déjà fait on essaye de rajouter 1.25 à 2.5 de plus sur la derniére barre)\nTT Squat Clean E90''O90'' 14 Rounds\n3 Rounds: 1 High Hang high pull + 1 High Hang Power Clean + 1 High Hang squat Clean\n3 Rounds: 1 Hang High pull + 1 Hang power clean + 1 Hang squat Clean\n3 Rounds: 1 High pull + 1 Squat Clean\n4 Rounds: 1 Squat Clean\n1 Round: rangement", "rx": "(18')\n3 Rounds\n20 T2B\n15 Power Clean (80/55)\n30 Goblet Lunges (24/16)", "scale0": "", "scale1": "(65/45)", "scale2": "(35-50/20-35)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["EMOM"], "movements": ["Clean", "Lunges", "T2B"], "named": []}, "real_date": "Samedi 24 octobre", "iso": "2026-10-24"}], "global_week": 8, "cycle": "CFO 43", "week_start_label": "19 octobre 2026"}, {"week_name": "Semaine 1", "date": "2/09/2019", "days": [{"day": "Lundi", "title": "MGW - Haltéro + AMRAP (12')", "warmup": "", "skills": "(20)  Novice: TT et montée de gamme  Installation (DU si besoin) C2B sur la fin du TT  Confirmé: TT Clean & Jerk E90’’O90’’ - 13 Rounds 1x Installation poids 6x 1 High Hang High Pull + 1 Hang Power + 1 Squat + 1 S2OH 6x 1 Hang Squat Clean & Jerk", "rx": "Marseille TD19.1 - Team 2 AMRAP - 12’  32 DU + 16 Box jump over 16 C2B relais 4 Hang Power Clean 4 Front Squat 4 S2OH 4 S2OH 4 Front Squat  4 HPC 16 C2B relais 32 DU + 16 BJO   Rx: H/H 120kg Rx: H/F 100kg", "scale0": "", "scale1": "32 DU + 16 Box jump over 16 Pull-ups relais 4 Hang Power Clean 4 Front Squat 4 S2OH 4 S2OH 4 Front Squat  4 HPC 16 Pull-ups relais 32 DU + 16 BJO   Scale: H/H 80kg Scale: H/F 60kg", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Box Jump", "C2B", "Clean", "Double Unders", "Front Squat", "Jerk"], "named": []}, "real_date": "Lundi 26 octobre", "iso": "2026-10-26"}, {"day": "Mardi", "title": "WM - Force + 30’’ On - 30’’ Off (18')", "warmup": "", "skills": "(20)  TT Stone et Stones Hug Walk", "rx": "(18’) 6 Rounds 30’’ On - 30’’ Off  A) Burpees (viser 8 à 10reps)  B) Stones Hug Walk (viser 30m)  C) Sled 20/0 (viser 80m à 100m)", "scale0": "", "scale1": "A) Burpees (viser 6 à 8reps)  B) Stones Hug Walk (viser 20m)  C) Sled 20/0 (viser 60m à 80m)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": [], "movements": ["Burpees", "Sled", "Stone"], "named": []}, "real_date": "Mardi 27 octobre", "iso": "2026-10-27"}, {"day": "Mercredi", "title": "GM - GYM/Force - 3 Rounds (10')", "warmup": "", "skills": "(30) Novice: Installation HSW ou HSPU (10’)  TT HSWalk ou Force HSPU sur temps qui reste (20)  Confirmé: TT HSWalk (avec poids, demi tour)  Ou FORCE Stricte Press ou HSPU déficit E2’30O2’30 - 10 Rounds 5 Rounds Montée de gamme, Mobilité Épaule, HSPU, cervicales (sans suivre chrono) 5x 3reps (même poids) Installation (5’)", "rx": "Cash-in: 15m HSWalk  3 Rounds 9 HSPU 9 Shuttle Run  Cash-out: 5 Wall Climb   Time Cap: 10’", "scale0": "", "scale1": "Cash-in: 7.5m HSWalk  3 Rounds 9 HSPU 9 Shuttle Run  Cash-out: 3 Wall Climb", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["Clean", "HSPU", "Handstand Walk", "Run", "Wall Climb"], "named": []}, "real_date": "Mercredi 28 octobre", "iso": "2026-10-28"}, {"day": "Jeudi", "title": "WGM - Game + Gym + CHIPPER (5')", "warmup": "Basket Ball", "skills": "(20’) \nNovice: Installation sur tous les mouvements du WOD puis on rejoint confirmé  Confirmé: Pull-ups/C2B Stricte ou Rope Climb LegLess E2’O2’ - 10 Rounds 5x 5reps ou 1 Legless 5x 3 reps ou 1 Legless", "rx": "(8’) 45/30 Calories Row 45m Farmer Walk (32/24) 1 Rope Climb Leg Less ME SKIERG (ou BIKE) sur temps qui reste  Time Cap: 5’ (+3’)", "scale0": "", "scale1": "35/25 Calories Row 45m Farmer Walk (20/16) 1 Rope Climb Leg Less ME SKIERG (ou BIKE) sur temps qui reste", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["Assault Bike", "C2B", "Double Unders", "Farmer Walk", "Pull-ups", "Rope Climb", "Row", "Ski Erg"], "named": []}, "real_date": "Jeudi 29 octobre", "iso": "2026-10-29"}, {"day": "Vendredi", "title": "GW - Team CHIPPER (32')", "warmup": "", "skills": "(5’) Thrusters CLINIC (5’) Montée de gamme Installation Push-ups plio, OWLunges", "rx": "Team WOD - 2 personnes  100 KB Swing (24/16) 90 K2Elbow/High Knees 80 Thrusters 2KB (16/12) ou DB (15/10) 70 Push-ups/Plio 80m OHWalking Lunges KB (24/16) 90 T2B/High Knees 100 KB Swing (24/16)  Time cap: 32’", "scale0": "", "scale1": "80 KB Swing (20-16/12-8) 70 High Knees 60 Thrusters 2KB (12/8-6) ou DB (10/6) 50 Push-ups 60m OHWalking Lunges KB (20-16/12-8) 70 High Knees 80 KB Swing (20-16/12-8)  (Je préfère qu’on scale le poids et le mouvement, High knees que les REPS)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "Chipper", "Team WOD"], "movements": ["KB Swing", "Lunges", "Push-ups", "T2B", "Thruster"], "named": []}, "real_date": "Vendredi 30 octobre", "iso": "2026-10-30"}, {"day": "Samedi", "title": "GM - Gym + CHIPPER (20’)", "warmup": "", "skills": "(18) Novice: Installation et TT Ring Muscle-ups  Confirmé: Strictes Dips ou Ring Muscle-ups E90’’O90’’ - 12 Rounds 2x Installation  10x 1 à 5reps lestées ou pas", "rx": "1200m Run  5 Ring Muscle-ups  800m Run 10 Ring Muscle-ups  400m run 15 Ring muscle-ups   Time cap: 20’", "scale0": "1200m Run  4 Ring Muscle-ups  800m Run 8 Ring Muscle-ups  400m run 12 Ring muscle-ups", "scale1": "800m Run  3 Ring Muscle-ups  600m Run 6 Ring Muscle-ups  400m run 9 Ring muscle-ups", "scale2": "400m Run  3 Ring Muscle-ups  400m Run 6 Ring Muscle-ups  400m run 9 Ring muscle-ups", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["Dips", "Muscle-up", "Run"], "named": []}, "real_date": "Samedi 31 octobre", "iso": "2026-10-31"}], "global_week": 9, "cycle": "CFO 44", "week_start_label": "26 octobre 2026"}, {"week_name": "Semaine 2", "date": "9/09/2019", "days": [{"day": "Lundi", "title": "WGM - Gym + 2 Rounds (30')", "warmup": "", "skills": "(12)\n\nInstallation PegBoard et C2B Puis Tire Flip  Confirmé: Installation (2’)  AMRAP - 5’ Max Rope Climb LegLess  Installation WOD (5’)", "rx": "Team WOD - 2 personnes 2 Rounds  Bloc A 50 C2B  200m Sled  Bloc B 50 Burpees 20 Tire Flip  Bloc C 50 Calories Skierg 10 PegBoard   Time Cap: 30’", "scale0": "", "scale1": "Bloc A 40 C2B 160m Sled  Bloc B 40 Burpees 20 Tire Flip  Bloc C 40 Calories Skierg 10 PegBoard", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "For Time", "Team WOD"], "movements": ["Burpees", "C2B", "Peg Board", "Rope Climb", "Ski Erg", "Sled", "Tire Flip"], "named": []}, "real_date": "Lundi 2 novembre", "iso": "2026-11-02"}, {"day": "Mardi", "title": "WM - Haltéro + AMRAP (7')", "warmup": "", "skills": "(26)  Novice: TT avec confirmé TT DU si besoin sur la fin du Clean et DB  Confirmé: TT Power Clean & Jerk E90’’O90’’ - 17 Rounds 1x Installation poids 5x 5 Power C&J T&Go 5x 4 Power C&J T&Go 5x 3 Power C&J T&Go + 2 Front Squat 1 Rounds rangement", "rx": "AMRAP- 7’  5/5 DB Hang Clean & Press (22.5/15) 35 DU", "scale0": "(15/10)", "scale1": "AMRAP- 7’  5/5 Hang Clean & Press (15/10) 15 DU", "scale2": "(10/6)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP"], "movements": ["Clean", "Double Unders", "Front Squat", "Jerk"], "named": []}, "real_date": "Mardi 3 novembre", "iso": "2026-11-03"}, {"day": "Mercredi", "title": "MG - Gym + 3 Rounds (10’)", "warmup": "", "skills": "(5)\nPistols (18)\nNovice: TT HSWalk  Confirmé: TT HSWalk avec Poids Parcours, Poids/Rampe EMOM ou E2’O2’  Installation WallClimb et Box jumps (2’)", "rx": "3 Rounds  4 WallClimb 14 Pistols 24 Jump Over Box Jumps  Time Cap: 10’", "scale0": "", "scale1": "3 Rounds  4 WallClimb 10 Pistols 18 Jump Over Box Jumps", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["Box Jump", "Handstand Walk", "Pistol", "Wall Climb"], "named": []}, "real_date": "Mercredi 4 novembre", "iso": "2026-11-04"}, {"day": "Jeudi", "title": "GW - Force + Héroes CHIPPER (18')", "warmup": "", "skills": "(20) Novice: (TT Rope Climb si besoin) Installation Push-ups et T2B TT Ring Muscle-ups sur temps qui reste   Confirmé: Installation (2’) Ring Muscle-ups Death By (10’) Ring Dips 4x 10reps - E2’O2’ (8’)", "rx": "EVANS - Héroes Team  100 Push-ups 100 KB Swing (24/16) 100 T2B 100 Foot Rope Climb  Time cap: 18’", "scale0": "", "scale1": "70 Push-ups 70 KB Swing (16/12-8) 70 T2B 4 Rope Climb", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "Chipper", "Death By", "Hero WOD"], "movements": ["Dips", "KB Swing", "Muscle-up", "Push-ups", "Rope Climb", "T2B"], "named": ["Evans"]}, "real_date": "Jeudi 5 novembre", "iso": "2026-11-05"}, {"day": "Vendredi", "title": "GM - Game + 4 Rounds (13’) + Renfo", "warmup": "", "skills": "(14) Strictes Pull-ups  Novices: trouver une 8RM Stricte avec band  Confirmé: E90’’O90’’ - 9 Rounds 1RM du jour lesté", "rx": "4 Rounds  10 Strictes Pull-ups 400m Run  Time Cap: 13’", "scale0": "", "scale1": "4 Rounds  6 Strictes Pull-ups 300m Run", "scale2": "", "midline": "(8’) 2’ rest E45’’O45’’ - 8 Rounds 1: 1ME Lsit (environ 10/15’’) 2: 8 à 10 TBP Barre", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["Double Unders", "Pull-ups", "Run"], "named": []}, "real_date": "Vendredi 6 novembre", "iso": "2026-11-06"}, {"day": "Samedi", "title": "GWM - 5x AMRAP (28')", "warmup": "", "skills": "(10)  Installation HSPU et WallBall 3 évolutions contre mur & farmer walk", "rx": "(28) AMRAP - 4’ Max calories Assault Bike   2’ repos  AMRAP - 4’ Max HSPU (1 abmat)  2’ repos  AMRAP - 4’ Max Calories Row  2’ repos  AMRAP - 4’ Max WallBall  2’ repos  AMRAP - 4’ Max Distance Farmer Walk", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Assault Bike", "Farmer Walk", "HSPU", "Row", "Wall Ball"], "named": []}, "real_date": "Samedi 7 novembre", "iso": "2026-11-07"}], "global_week": 10, "cycle": "CFO 44", "week_start_label": "2 novembre 2026"}, {"week_name": "Semaine 3", "date": "16/09/2019", "days": [{"day": "Lundi", "title": "WG - Haltéro + Ladder (9')", "warmup": "", "skills": "(20) Power Clean  Novice: TT et montée de gamme 3 Postions Power Clean Installation Pull-ups sur la fin du TT  Confirmé: TT Power Clean E90’’O90’’ - 13 Rounds 1x Installation poids 2x 1 High Hang High Pull + 3 High Hang Power 2x 1 Hang High Pull + 3 Hang Power 2x 1 High Pull + 3 Power 6x 3 Power T&Go", "rx": "Ladder - 9’ 3 6 9 12 15 18  Pull-ups Power Clean (60/40)", "scale0": "(50/35)", "scale1": "(40/30)", "scale2": "(30/15)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["Ladder"], "movements": ["Clean", "Double Unders", "Pull-ups"], "named": []}, "real_date": "Lundi 9 novembre", "iso": "2026-11-09"}, {"day": "Mardi", "title": "WMG - Gym + Héroes 4 Rounds (20')", "warmup": "", "skills": "(15)\n\nNovices: Installation HSPU + OHWLunges \n Confirmé: Installation (3’) puis EMOM - 12’  1: 5m à 15m HSWalk 2:  3 HSPU déficit 3: 1’ rest", "rx": "BLAKE - Héroes 4 Rounds  30m OHWLunges (plate 20/15) 30 Box Jumps 20 WallBall 10 Stricte HSPU (1 abmat)  Time cap: 20’", "scale0": "", "scale1": "22.5m OHWLunges (plate 10/5) 20 Box Jumps 15 WallBall 10 Stricte HSPU", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "EMOM", "Hero WOD"], "movements": ["Box Jump", "HSPU", "Handstand Walk", "Lunges", "Wall Ball"], "named": ["Blake"]}, "real_date": "Mardi 10 novembre", "iso": "2026-11-10"}, {"day": "Mercredi", "title": "MG - Jeu + CHIPPER (16’)", "warmup": "", "skills": "(24) Novice: Installation T2B/High Knees (5) TT Bar Muscle-ups sur temps qui reste Possibilité de faire EMOM ou E90’’O90’’ 1 à 3reps  Confirmé: Installation (4) E2’02’ - 10 Rounds Odds: 3 à 10 Bar Muscle-ups  Even: 60’’ ME Triple Under ou TT TGU", "rx": "600m Run  3 Rounds 25 T2B 10 Burpees Target  600m Run  Time cap: 16’", "scale0": "", "scale1": "400m Run  3 Rounds 17 T2B 7 Burpees Target  400m Run", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM", "Chipper"], "movements": ["Burpees", "Double Unders", "Muscle-up", "Run", "T2B"], "named": []}, "real_date": "Mercredi 11 novembre", "iso": "2026-11-11"}, {"day": "Jeudi", "title": "WGM - Haltéro + Team AMRAP (18')", "warmup": "", "skills": "(20) Snatch  Novices: TT Snatch comme confirmé puis pour les 6 Doublet on installe sur Ring Muscle-ups en parallèle des barres  Confirmé: Snatch  E90’’O90’’ - 13 Rounds 3x 1 High Hang High Pull + 1 High Hang Power + 1 High Hang Squat 3x 1 High Hang High Pull + 1 Power Snatch + 1 Squat Snatch 6x Doublet puis Single  Rangement (1’30)", "rx": "Team WOD - 2 AMRAP - 18’  9 Squat Snatch (80/55) 15 Ring Muscle-ups 21 Calories Row (Chacun)", "scale0": "9 Squat Snatch (65/45) 9 Ring Muscle-ups 21 Calories Row (Chacun)", "scale1": "9 Squat Snatch (50/35) 9 Ring Muscle-ups 15 Calories Row (Chacun)", "scale2": "9 Squat Snatch (30/20) 9 Ring Muscle-ups 15 Calories Row (Chacun)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Muscle-up", "Row", "Snatch"], "named": []}, "real_date": "Jeudi 12 novembre", "iso": "2026-11-12"}, {"day": "Vendredi", "title": "MG - Gym + 2 AMRAP (2x8')", "warmup": "", "skills": "(20)  Novice: TT Pistol (8) Installation Rope Climb/DU si besoin OU TT Kipping ou Butterfly Pull-ups sur temps qui reste (12)  Confirmé: E2’O2’ - 10 Rounds Odds: 1 à 5 C2B lesté Even: 1 à 2 PegBoard UB Mobilité et pistols pendant pauses  (Confirmé: possibilité de faire TT Butterfly pendant les 20’)", "rx": "(18’) Team WOD - 5 personnes AMRAP - 8’  Max Calories Assault Bike en relais  2’ transition  AMRAP - 8’  1 Rope Climb 15 Pistols 45 DU", "scale0": "", "scale1": "AMRAP - 8’  1 Rope Climb 10 Pistols 15 DU", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Assault Bike", "C2B", "Double Unders", "Peg Board", "Pistol", "Pull-ups", "Rope Climb"], "named": []}, "real_date": "Vendredi 13 novembre", "iso": "2026-11-13"}, {"day": "Samedi", "title": "MW - 3 Rounds (27')", "warmup": "", "skills": "(5) \nInstallation - Sled - Tire Flip - Skierg", "rx": "(27’) 3 Rounds E3’O3’  A) 30 Tire Flip  B) 35/25 Calories Skierg  C) 240m Sled", "scale0": "", "scale1": "A) 20 Tire Flip   B) 25/18 Calories Skierg  C) 160m Sled", "scale2": "", "midline": "2’ rest (9’) E45’’O45’’ - 9 Rounds 1: 8 à 10 Abdo Roulette 2: 2 WallClimb 5’’ Hold nez contre mur 3: 8 à 10 Arlaud (0.5/.25kg)", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": [], "movements": ["Ski Erg", "Sled", "Tire Flip", "Wall Climb"], "named": []}, "real_date": "Samedi 14 novembre", "iso": "2026-11-14"}], "global_week": 11, "cycle": "CFO 44", "week_start_label": "9 novembre 2026"}, {"week_name": "Semaine 4", "date": "23/09/2019", "days": [{"day": "Lundi", "title": "GW - Force + Ladder (10')", "warmup": "", "skills": "(25)\n\nNovice: Montée de gamme en Clean & Front squat   Puis en parallèle Installation Muscle-ups \nConfirmé: Clean & Front squat  0’-6’: E90’’O90’’ - 2 Power Clean + 3 Front Squat  6’-12’: E90’’O90’’ - 1 Power Clean + 3 Front Squat 12’-24’: E2’O2’ - 1 Squat Clean + 2 Front Squat 1’ rangement et installation  Installation Anneaux pendant le repos", "rx": "Ladder - 10’ 1 2 3 4 5 6....   Ring Muscle-ups  Front Squat (100/65)", "scale0": "(80/55)", "scale1": "(60/40)", "scale2": "(40/30)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["Ladder"], "movements": ["Clean", "Front Squat", "Muscle-up"], "named": []}, "real_date": "Lundi 16 novembre", "iso": "2026-11-16"}, {"day": "Mardi", "title": "GW - Haltéro + 20 16 12 8 (9')", "warmup": "", "skills": "(25) Snatch  Novice: TT Power Snatch comme confirmé Installation T2B sur fin de travail  Confirmé: Power Snatch  E90’’O90’’ - 16 Rounds 4x 2 High Hang High Pull + 1 High Hang Power  4x 1 High Hang High Pull + 2 Power 5x Doublet 3x Single  Rangement (1’)", "rx": "20 16 12 8 T2B 8 12 16 20 Power Snatch (50/35)  Time cap: 9’", "scale0": "(40/30)", "scale1": "15 12 9 6 T2B 6 9 12 15 Power Snatch (30/20)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time"], "movements": ["Snatch", "T2B"], "named": []}, "real_date": "Mardi 17 novembre", "iso": "2026-11-17"}, {"day": "Mercredi", "title": "MG - E5’O5’ (20')", "warmup": "", "skills": "(17)\nNovice: TT HSWalk  Confirmé: TT HSWalk avec Poids Parcours, Poids/Rampe EMOM ou E2’O2’", "rx": "(20’ + 2’)  E5’O5’ - 4 Rounds  250m Row 75 DU 5 WallClimb", "scale0": "", "scale1": "(20)  E5’O5’ - 4 Rounds  250m Row 45 DU 3 WallClimb", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["EMOM"], "movements": ["Double Unders", "Handstand Walk", "Row", "Wall Climb"], "named": []}, "real_date": "Mercredi 18 novembre", "iso": "2026-11-18"}, {"day": "Jeudi", "title": "WG - Jeu + Force + AMRAP (5’)", "warmup": "Basket Ball", "skills": "(20)\n\nNovice: Clinic & Montée de gamme en Deadlift Puis Installation & TT PegBoard \nConfirmé: DEADLIFT E2’O2’ - 10 Rounds 4x 5 reps T&Go 6x 3 reps T&Go", "rx": "AMRAP - 5’  Max Effort Deadlift (80/55)  1 PegBoard à chaque Drop de barre", "scale0": "(65/45)", "scale1": "(50/35)", "scale2": "(30/15)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP"], "movements": ["Deadlift", "Peg Board"], "named": []}, "real_date": "Jeudi 19 novembre", "iso": "2026-11-19"}, {"day": "Vendredi", "title": "WGM - HEROE - 5 Rounds (25’)", "warmup": "", "skills": "(10) Montée de gamme en S2OH Installation Pull-ups & Box Jumps Plio  Standard Burpees", "rx": "BROWNWOOD DALLAS 5 - Héroes  Cash-in: 50 Burpees  5 Rounds 10 WallBall 10 S2OH (42.5/30) 10 Pull-ups 10 Box Jumps 10 Sit-ups  Cash-out: 800m Run  Time Cap: 25’", "scale0": "", "scale1": "Cash-in: 30 Burpees  5 Rounds 10 WallBall 10 S2OH (30/20) 10 Pull-ups 10 Box Jumps 10 Sit-ups  Cash-out: 400m Run", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Hero WOD"], "movements": ["Box Jump", "Burpees", "Jerk", "Pull-ups", "Run", "Sit-ups", "Wall Ball"], "named": ["Brownwood"]}, "real_date": "Vendredi 20 novembre", "iso": "2026-11-20"}, {"day": "Samedi", "title": "MGW - Force + 6 Rounds (15’)", "warmup": "", "skills": "(20)  TT Stone et Squat Stones Hug", "rx": "Cash-in: 30/20 Calories Skierg  6 Rounds 10 Squat Stone Hug (45/35) 20 Push-ups   Time cap: 15’ + 2’", "scale0": "(35/25)", "scale1": "Cash-in: 25/15 Calories Skierg  6 Rounds 10 Squat Stone Hug (25/12) 10 Push-ups", "scale2": "(12/9)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Push-ups", "Ski Erg", "Stone"], "named": []}, "real_date": "Samedi 21 novembre", "iso": "2026-11-21"}], "global_week": 12, "cycle": "CFO 44", "week_start_label": "16 novembre 2026"}, {"week_name": "Semaine 1", "date": "28/10/2019", "days": [{"day": "Lundi", "title": "GM - Gym + 5 Rounds (20')", "warmup": "", "skills": "(20) Novice: Installation Pull-ups si besoin  (Possibilité de faire TT Kipping/Butterfly et WOD en stricte) TT Bar Muscle-ups sur temps qui reste  Confirmé: Installation (5’) E90’’O90’’ - 10 Rounds - 3 à 7 Bar Muscle-ups  Ou FORCE Strictes C2B/Pull-ups E2’O2’ - 10 Rounds 5 Rounds Montée de gamme  5x 3reps (même poids)", "rx": "Lucy - 5 Rounds  5 Pull-ups ou C2B 10 Burpees 400m Run  Time Cap:  20’", "scale0": "", "scale1": "5 Pull-ups 10 Burpees 200m Run", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["Burpees", "C2B", "Muscle-up", "Pull-ups", "Run"], "named": ["Lucy"]}, "real_date": "Lundi 23 novembre", "iso": "2026-11-23"}, {"day": "Mardi", "title": "WM - Haltéro + 3 Rounds (16')", "warmup": "", "skills": "(20) TT Power Clean & Jerk (Barre)  E90’’O90’’ - 13 Rounds 3x 3 Positions Power + 1 Jerk 4x 2 Power Clean & Jerk  5x 1 Power C&J 1x Rangement", "rx": "Team WOD - 3 Rounds  400m Row 40 DB Clean (2x 22.5/15) 30 S2OH  Time cap: 16’", "scale0": "", "scale1": "300m Row 30 DB Clean (2x 15/10) 20 S2OH", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Team WOD"], "movements": ["Clean", "Jerk", "Row"], "named": []}, "real_date": "Mardi 24 novembre", "iso": "2026-11-24"}, {"day": "Mercredi", "title": "GW - Gym - AMRAP (8') + Renfo", "warmup": "", "skills": "(20) Novice: Installation T2B  TT Rope Climb ou PegBoad sur temps qui reste  Confirmé: Warm-up 5’ TT Rope Climb LegLess ou PegBoard EMOM - 15 Rounds ou E90’’O90’’ - 10 Rounds 1 à 2 montées  (On peut mixer les 2)", "rx": "AMRAP - 8’  8 T2B 8 Goblet Squat (24/16)", "scale0": "8 T2B 8 Goblet Squat (16/12)", "scale1": "4 T2B 8 Goblet Squat (12/8)", "scale2": "", "midline": "(10’) 2’ rest AMRAP - 8’ (low intensity)   8 Robot allongé sur ventre (2x0.5/1kg)  8 Lunges band/poteau Droite 8 Oiseau buste incliné (2x1.25/2.5) 8 Lunges band/poteau Gauche", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP", "EMOM"], "movements": ["Lunges", "Peg Board", "Rope Climb", "T2B"], "named": []}, "real_date": "Mercredi 25 novembre", "iso": "2026-11-25"}, {"day": "Jeudi", "title": "WGM - Haltéro + CHIPPER (14')", "warmup": "", "skills": "(19) Snatch  Novices: TT Snatch comme confirmé sur 3 (ou 6) Rounds puis on installe sur Ring Muscle-ups en parallèle des barres (on peut faire un gros travail sur Muscle-ups ou sur Snatch voir au cas par cas)  Confirmé: Power Snatch  E90’’O90’’ - 12 Rounds 3x 1 High Hang High Pull + 1 High Hang Power + 1 Power Snatch 3x 1 High Hang High Pull + 2 Power Snatch 6x Doublet puis Single  Rangement (1’)", "rx": "CHIPPER  15 Ring Muscle-ups  15 Power Snatch (60/40) 15 High Box Jumps  30 Dips 30 Deadlift (60/40) 30 High Box Jumps  Time cap: 14’", "scale0": "10 Ring Muscle-ups  (50/35)  20 Dips (50/35)", "scale1": "5 Ring Muscle-ups  (40/30) Box Jumps  20 Dips (40/30) Box Jumps", "scale2": "(30/20-15)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["Box Jump", "Deadlift", "Dips", "Muscle-up", "Snatch"], "named": []}, "real_date": "Jeudi 26 novembre", "iso": "2026-11-26"}, {"day": "Vendredi", "title": "Open - 20.4", "warmup": "", "skills": "", "rx": "Férié - 1er Novembre  Open 20.4", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Open"], "formats": [], "movements": [], "named": []}, "real_date": "Vendredi 27 novembre", "iso": "2026-11-27"}, {"day": "Samedi", "title": "W - GYM/Force - AMRAP (10')", "warmup": "", "skills": "(15) Novice: TT DU si besoin  Confirmé: TT HSPU - 3’ Installation/Cervicales E90’’O90’’- 8 Rounds 4x 8 4x 5", "rx": "AMRAP - 20’  30 WallBall 30 Swing (24/16) 30 Push-ups 60 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["AMRAP"], "movements": ["Double Unders", "HSPU", "KB Swing", "Push-ups", "Wall Ball"], "named": []}, "real_date": "Samedi 28 novembre", "iso": "2026-11-28"}], "global_week": 13, "cycle": "CFO 46", "week_start_label": "23 novembre 2026"}, {"week_name": "Semaine 2", "date": "4/11/2019", "days": [{"day": "Lundi", "title": "GMW - Gym + CHIPPER (20')", "warmup": "", "skills": "(20) Novice: Installation WallBall/Pull-ups si besoin  (Possibilité de faire TT Kipping/Butterfly et WOD en stricte) TT Bar Muscle-ups sur temps qui reste E90’’O90’’ - 3 Reps (avec band)  Confirmé: Installation (4’) EMOM - 16 Rounds 1: 3 à 10 Bar Muscle-ups 2: 15/10 Cal Ergo 3: 5 à 15 C2B 4: 3 à 15 Triple Under", "rx": "50 Pull-ups 40 Box Jumps 30 WallBall 800m Run 30 WallBall 40 Box Jumps 50 Pull-ups  Time Cap: 20’", "scale0": "", "scale1": "40 Pull-ups 30 Box Jumps 20 WallBall 600/400m Run 20 WallBall 30 Box Jumps 40 Pull-ups", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "EMOM", "Chipper"], "movements": ["Box Jump", "C2B", "Double Unders", "Muscle-up", "Pull-ups", "Run", "Wall Ball"], "named": []}, "real_date": "Lundi 30 novembre", "iso": "2026-11-30"}, {"day": "Mardi", "title": "MGW - Gym/Force + AMRAP (10')", "warmup": "", "skills": "(18)  Novice: Installation & TT Muscle-ups Ring  Confirmé: Installation (3’) E90’’O90’’ - 10 Rounds Option 1: 1 Stricte Muscle-up Ring lesté Option 2: 3 Dips strictes lestés", "rx": "AMRAP - 10’  5 Ring Muscle-ups  10 Swing visage 2KB (2x24/16) 15 Burpees Latéral Jump Over KB", "scale0": "", "scale1": "3 Ring Muscle-ups  10 Swing 2KB 10 Burpees Latéral Jump Over KB", "scale2": "", "midline": "(11’) 2’ rest AMRAP - 9’ (low intensity)   8 Robot allongé sur ventre (2x0.5/1kg)  5 Lunges Tempo 4’’ descente/4’’ Montée D 5 Lunges Tempo 4’’ descente/4’’ Montée G", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Burpees", "Dips", "KB Swing", "Lunges", "Muscle-up"], "named": []}, "real_date": "Mardi 1 décembre", "iso": "2026-12-01"}, {"day": "Mercredi", "title": "WG - Force + AMRAP (8’)", "warmup": "", "skills": "(30)\nNovice: Installation PegBoard vers la fin  Front Squat sur Rack - E3’O3’ 0’ - 12’: Warm-up et montée de gamme 12’-  15’ - 18’: 3 Rounds - 3 Reps 21’ - 24’ - 27’: 3 Rounds - 1 Rep", "rx": "AMRAP - 8’  8 Front Squats (60/40kg) 1 PegBoard", "scale0": "(50/35)", "scale1": "(40/30)", "scale2": "(30-20/15-10)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP"], "movements": ["Front Squat", "Peg Board"], "named": []}, "real_date": "Mercredi 2 décembre", "iso": "2026-12-02"}, {"day": "Jeudi", "title": "MG - Jeu + Benchmark 5 Rounds (20')", "warmup": "", "skills": "(20) Novice: (TT DU si besoin) Installation T2B ou K2E si possible Trouver une 15RM HSPU (ne pas se fatiguer) Puis trouver une 1RM sur temps qui reste    Confirmé: TT comme Novices ou Ring HSPU  Installation HSPU pendant pause", "rx": "Lola - 5 Rounds  30 DU 20 K2E 10 HSPU (1 abmat)  Time cap: 20’", "scale0": "", "scale1": "15 DU 10 T2B 10 HSPU (X abmat)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["Double Unders", "HSPU", "T2B"], "named": ["Lola"]}, "real_date": "Jeudi 3 décembre", "iso": "2026-12-03"}, {"day": "Vendredi", "title": "MW - Haltéro + Team CHIPPER (16’)", "warmup": "", "skills": "(20) Snatch  Novices: TT DB/Row/Sled vers la fin  Confirmé: ‘’PAUSE’’ Passages Snatch E90’’O90’’ - 12 Rounds 6x 2 Passages + 2 HH Squat Snatch 6x 2 HH Squat Snatch  Rangement (1’30)", "rx": "Team WOD - 2 personnes  2000m Row 120 DB Snatch 80m Sled (1 personne dessus)  Time Cap: 16’", "scale0": "", "scale1": "1400m Row 90 DB Snatch 80m Sled (70% poids du corps)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Chipper", "Team WOD"], "movements": ["DB Snatch", "Row", "Sled", "Snatch"], "named": []}, "real_date": "Vendredi 4 décembre", "iso": "2026-12-04"}, {"day": "Samedi", "title": "Open - 20.5", "warmup": "", "skills": "", "rx": "Open 20.5", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Open"], "formats": [], "movements": [], "named": []}, "real_date": "Samedi 5 décembre", "iso": "2026-12-05"}], "global_week": 14, "cycle": "CFO 46", "week_start_label": "30 novembre 2026"}, {"week_name": "Semaine 3", "date": "11/11/2019", "days": [{"day": "Lundi", "title": "", "warmup": "", "skills": "", "rx": "Férié - 11 Novembre", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": [], "formats": [], "movements": [], "named": []}, "real_date": "Lundi 7 décembre", "iso": "2026-12-07"}, {"day": "Mardi", "title": "WMG - Gym + Héroes 6 Rounds (18')", "warmup": "", "skills": "(17)\n\nNovices: Montée de gamme en Thrusters  Puis installation Pull-ups et T2B\n Confirmé:  1 Rounds - Thrusters Installation puis E90’’O90’’ - 10 Rounds - C2B Stricte  55 44 33 22 11 Ou TT PegBoard", "rx": "Félix The Cat - 6 Rounds   9 Burpees 9 Box Jumps 9 Pull-ups 9 Thrusters (40/25) 9 T2B  Time Cap: 18’", "scale0": "", "scale1": "6 Burpees 6 Box Jumps 6 Pull-ups 6 Thrusters (25/15-10) 6 T2B", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Hero WOD"], "movements": ["Box Jump", "Burpees", "C2B", "Peg Board", "Pull-ups", "T2B", "Thruster"], "named": ["Félix"]}, "real_date": "Mardi 8 décembre", "iso": "2026-12-08"}, {"day": "Mercredi", "title": "MW - Force + For Time (9’) + Renfo", "warmup": "", "skills": "(20)\n\nClinic & TT DEADLIFT « FAT BAR »  E2’O2’ - 10 Rounds 6x 5 reps T&Go 4x 3 reps T&Go  Novice: CLINIC au début puis rajouter TT Tire flip si besoin", "rx": "Team 3 - For Time: 9’  1 personne: 150 Calories Skierg  1 personne: 5 Tire Flip 40m Sled   1 personne: Repos", "scale0": "", "scale1": "1 personne: 120 Calories Skierg  1 personne: 5 Tire Flip 40m Sled   1 personne: Repos", "scale2": "", "midline": "(10’) 2’ rest AMRAP - 8’ (low intensity)   8 Robot allongé sur ventre (2x0.5/1kg)  1 ME Lsit (10/15’’ mini) 8 Oiseau buste incliné (2x1.25/2.5) 4+4 SuperMan en position Push-ups", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP", "For Time", "Team WOD"], "movements": ["Deadlift", "Push-ups", "Ski Erg", "Sled", "Tire Flip"], "named": []}, "real_date": "Mercredi 9 décembre", "iso": "2026-12-09"}, {"day": "Jeudi", "title": "GM - Gym/Force + 3 Rounds (14')", "warmup": "", "skills": "(25) Installation HSPU 15RM (10) + Force en HSPU 3RM sur temps qui reste ou\nTT HSWalk  Confirmé: TT HSWalk (Parcours, Poids/Rampe) EMOM ou E2’O2’ Puis HSPU sur la fin du TT Ou Force Push Press ou HSPU Stricte Warm-up (10’) E3’O3’ - 5 Rounds - 3 reps", "rx": "3 Rounds  400m Run  30 Walking Lunges 20 HSPU (1 abmat)  Time Cap: 14’", "scale0": "", "scale1": "3 Rounds  300m Run  30 Walking Lunges 15 HSPU (x abmat)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["Double Unders", "HSPU", "Handstand Walk", "Lunges", "Run"], "named": []}, "real_date": "Jeudi 10 décembre", "iso": "2026-12-10"}, {"day": "Vendredi", "title": "MGW - Haltéro + Team AMRAP (16')", "warmup": "", "skills": "(20) Confirmé: E90’’O90’’ - 13 Rounds  6x 3 Deadlift + 2 Hang Power Clean + 1 Front Squat 6x 1 Deadlift + 1 Hang Squat Clean  1x Rangement + Bar Muscle-ups  Novice: Travail avec confirmé (6 Rounds) Puis Installation et TT Bar Muscle-ups et DU (Possibilité de faire tout le TT sur Bar Muscle-ups suivant les adherents)", "rx": "Team 2 - AMRAP - 16’  35 DU + 10 Calories Rameur 10 Bar Muscle-ups relais 8 Deadlift (60/40) 6 Hang Power Clean 4 Front Squat 10 Bar Muscle-ups relais 35 DU + 10 Calories Rameur", "scale0": "(50/35)", "scale1": "(40/30)", "scale2": "(30-20/15-10)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Clean", "Deadlift", "Double Unders", "Front Squat", "Muscle-up", "Row"], "named": []}, "real_date": "Vendredi 11 décembre", "iso": "2026-12-11"}, {"day": "Samedi", "title": "MW - CHIPPER (30')", "warmup": "", "skills": "(9) \nInstallation WOD - Shoulder touches (face ou dos au mur) - Montée de gamme DB - TT Tope Climb", "rx": "CHIPPER  50 Shoulder touches 50 DB Snatch 5 Rope Climb 50 DB Snatch 100 Sit-ups  50 DB Snatch 5 Rope Climb  50 DB Snatch  50 Shoulder touches   Time Cap: 30’", "scale0": "", "scale1": "40 Shoulder touches 40 DB Snatch 3 Rope Climb 40 DB Snatch 70 Sit-ups  40 DB Snatch 3 Rope Climb  40 DB Snatch  40 Shoulder touches", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["DB Snatch", "Rope Climb", "Sit-ups", "Snatch"], "named": []}, "real_date": "Samedi 12 décembre", "iso": "2026-12-12"}], "global_week": 15, "cycle": "CFO 46", "week_start_label": "7 décembre 2026"}, {"week_name": "Semaine 4", "date": "18/11/2019", "days": [{"day": "Lundi", "title": "MWG - Benchmark 5 Rounds (30')", "warmup": "", "skills": "(6)\n\nMontée de gamme en Thrusters +  installation Pull-ups", "rx": "Half FRELEN - 5 Rounds  800m Run 15 DB Thrusters (2DB 22.5/15) 15 Pull-ups  Time Cap: 30’", "scale0": "800m Run 15 DB Thrusters (2DB 15/10) 15 Pull-ups", "scale1": "600m Run 10 DB Thrusters (2DB 15/10) 10 Pull-ups", "scale2": "400m Run 10 DB Thrusters (2DB 10/6) 10 Pull-ups", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Pull-ups", "Run", "Thruster"], "named": ["Frelen", "Half Frelen"]}, "real_date": "Lundi 14 décembre", "iso": "2026-12-14"}, {"day": "Mardi", "title": "WM - jeu + Gym + AMRAP (6')", "warmup": "", "skills": "(20)\nNovice: TT HSWalk  Confirmé: TT HSWalk avec Poids, Parcours, Poids ou E2’O2’ - 8 Rounds (+ 2 installation au debut) 10m HSWalk + 5 Tirage mentons", "rx": "AMRAP - 6’  12 Sumo deadlift High Pull KB (24/16) 6 Burpees", "scale0": "(16/12)", "scale1": "(12/8)", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP"], "movements": ["Burpees", "Deadlift", "Handstand Walk"], "named": []}, "real_date": "Mardi 15 décembre", "iso": "2026-12-15"}, {"day": "Mercredi", "title": "MG - Gym + AMRAP (11') = Renfo", "warmup": "", "skills": "(18) Novice: DU et T2B/Kipping si besoin  TT Bar Muscle-ups sur temps qui reste Propre techniquement et mettre du volume en format EMOM si possible 2 à 3 reps  Confirmé: 3 Rounds  30’’ ME - 30’’ Off ME Rameur - ME UB Bar Muscle-ups ME Rameur - ME UB C2B ME Rameur - ME UB Pull-ups", "rx": "AMRAP - 11’  11 T2B 22 DU UB 33 Air Squat", "scale0": "", "scale1": "6 T2B 12 DU 18 Air Squat", "scale2": "", "midline": "(10’) 2’ rest AMRAP - 8’ (low intensity)   8 Robot allongé sur ventre (2x0.5/1kg)  8 Lunges band/poteau Droite 8 Oiseau debout (2x2.5/5kg) 8 Lunges band/poteau Gauche", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "EMOM"], "movements": ["C2B", "Double Unders", "Lunges", "Muscle-up", "Pull-ups", "Row", "T2B"], "named": []}, "real_date": "Mercredi 16 décembre", "iso": "2026-12-16"}, {"day": "Jeudi", "title": "WGM - Haltéro + 4 Rounds (16’)", "warmup": "", "skills": "(20) Snatch  Confirmé: ‘’PAUSE’’ Passages Snatch E90’’O90’’ - 12 Rounds 4x 2 Passages + 2 HH Squat Snatch 4x 1 HH Squat Snatch + 1 Snatch 4x 2 Snatch Rangement et Muscle-ups (2’)  Novices: apres 6 Rounds installation muscle-ups", "rx": "4 Rounds  3 Squat Snatch (75/50) 7 Ring Muscle-ups  14 Box jumps   Time Cap: 16’", "scale0": "(60/40)", "scale1": "3 Squat Snatch (45/30) 3 Ring Muscle-ups  14 Box jumps", "scale2": "(30-20/15-10)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Box Jump", "Muscle-up", "Snatch"], "named": []}, "real_date": "Jeudi 17 décembre", "iso": "2026-12-17"}, {"day": "Vendredi", "title": "WGM - Haltéro - E5’O5’ (20’)", "warmup": "", "skills": "(19)\n\nConfirmé: Power Clean E90’’O90’’ - 13 Rounds  1x Installation 4x 4 Power Clean T&Go 4x 3 Power Clean T&Go 3x 2 Power Clean T&Go 1x rangement  Novice: TT et Installation PegBoard et Rope Climb apres 5ème Round", "rx": "(20’)  E5’O5’ - 4 Rounds  5 Malcolm 4 Power Clean (100/65) 1 PegBoard ou Rope Climb LegLess", "scale0": "(50/35)", "scale1": "(40/30)", "scale2": "(30-20/15-10)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": [], "movements": ["Clean", "Peg Board", "Rope Climb"], "named": ["Malcolm"]}, "real_date": "Vendredi 18 décembre", "iso": "2026-12-18"}, {"day": "Samedi", "title": "WM - CHIPPER (30’)", "warmup": "", "skills": "(10)  Explication Skierg et Sled 3 évolution contre mur WB et installation push-ups", "rx": "Team WOD - 3 personnes  A  5000m Rameur  B 100 WallBall 500m Sled (40/15) 100 Push Press 2DB (22.5/15) 100 Calories Skierg 100 Push-ups  Time Cap: 30’", "scale0": "", "scale1": "A  4000m Rameur  B 70 WallBall 340m Sled (40/15) 70 Push Press 2DB (22.5/15) 70 Calories Skierg 70 Push-ups", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Chipper", "Team WOD"], "movements": ["Push-ups", "Row", "Ski Erg", "Sled", "Wall Ball"], "named": []}, "real_date": "Samedi 19 décembre", "iso": "2026-12-19"}], "global_week": 16, "cycle": "CFO 46", "week_start_label": "14 décembre 2026"}, {"week_name": "Semaine 1", "date": "", "days": [{"day": "Lundi", "title": "G - Gym + LADDER (9’) + Renfo", "warmup": "", "skills": "(20’)\n\nNovice: TT (si besoin) et Installation Rope climb 5’  \n+ TT MU bar sur temps qui reste (Possibilité de travailler en EMOM)\n\nConfirmé: warm-ups  5’\nE3’O3’: 5 rounds\n8/10 cal assault + 30m walk with 2kb Front rack + 1 peg board", "rx": "(19’)\n\nLADDER 9’:\n\n1-2-3-4-5-6-7-ETC...\nMU bar\n\nEntre chaque rounds:\n1 Rope climb \n12 V-ups", "scale0": "", "scale1": "", "scale2": "", "midline": "(10’)\n2’ Rest\n\nRENFO: AMRAP 8’:\n8 Arlaud petits poids (0,5/1/1,25kg)\n20’’ hollow rock\n8  Tirages avec élastique sur rack\n20’’ Hollow rock inversé", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["AMRAP", "EMOM", "Ladder"], "movements": ["Assault Bike", "Muscle-up", "Peg Board", "Rope Climb"], "named": []}, "real_date": "Lundi 21 décembre", "iso": "2026-12-21"}, {"day": "Mardi", "title": "MW - Installation + team for time (22’)", "warmup": "", "skills": "(12’)\n\nInstallation mouvements du wod\n(WB 3 progressions sur le mur)", "rx": "Team wod 2: \nFor time\n\n25 Burpees over 2 box (sanglées)\n50 Wall-ball \n25 Burpees over 2 box\n50 Front squat KB Chenille (24/16kg)\n25 Burpees over 2 box\n50 Wall-ball \n25 Burpees over 2 box\n\nTC: 22’\n\nTout est en relais sauf Goblet squat KB synchro", "scale0": "", "scale1": "20/12kg", "scale2": "12-8/8-6kg", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Team WOD"], "movements": ["Burpees", "Double Unders", "Front Squat", "Wall Ball"], "named": []}, "real_date": "Mardi 22 décembre", "iso": "2026-12-22"}, {"day": "Mercredi", "title": "GMW - Haltéro + AMRAP (14’)", "warmup": "", "skills": "(20’)\n\nNovice : TT avec confirmés jusqu’au 8e round puis installation Pull-ups et/ou TT DU si besoin\n\nConfirmé: \nE90’’O90’’: 13 Rounds:\n3 x 1 High hang high pull + 2 High hang power clean \n3 x 1 Hang high pull + 2 Hang power clean\n3 x 1 High pull + 2 power clean\n3 x 2 power clean ( single possible)\n1 x rangement + installation pull-ups", "rx": "AMRAP 14’:\n\n42 DU \n7 Power clean (80/52,5kg)\n14 Pull-ups", "scale0": "21 DU\n7 Power clean (70/45kg)\n10 Pull-ups", "scale1": "60/40kg", "scale2": "45-40/30-25Kg", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Clean", "Double Unders", "Pull-ups"], "named": []}, "real_date": "Mercredi 23 décembre", "iso": "2026-12-23"}, {"day": "Jeudi", "title": "GM - Gym + For time (15’)", "warmup": "", "skills": "(20’)\n\nNovice: (17’) \nInstallation Pistols 5’ + TT Ring Mu sur temps qu’il reste.\n\nConfirmé: (17’)\nwarm-ups 5’ + EMOM ou E90’’090’’ : 1 à 3 stricts ring mu (lesté si facile)\n\n+ installation et TT ergo (3’)", "rx": "(19’)\n\nCash-in: 30/20 cal skierg \n\nThen: 3 rounds:\n8 Ring muscle ups\n24 Pistols alternés\n\nCash-out: 30/20 cal row \n\nTC: 15’ (+ 4’)", "scale0": "", "scale1": "Cash-in: 20/12 cal skierg\n\n3 rounds:\n4 Ring Mu\n16 pistols alternés\n\ncash-out: 20/12cal row", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["Muscle-up", "Pistol", "Row", "Ski Erg"], "named": []}, "real_date": "Jeudi 24 décembre", "iso": "2026-12-24"}, {"day": "Vendredi", "title": "WGM - Gym + For time (18’)", "warmup": "", "skills": "(20’)\n\nNovice: TT Hswalk (18’)\n\nConfirmé: TT parcours: poids/rampes/.. possibilité de travailler en EMOM \nOU TT hshold (iso) d’abord contre le mur puis sans le mur (18’)\n\n(2’) Montée en gamme DB snatch", "rx": "300m Run\n 7,5m HS walk /20 shoulders touches\n40 DB snatch alternés (22,(/15kg)\n300m run\n15m HSwalk/ 40 ST\n30 BD snatch alternés\n300m run\n22,5m HSwalk / 60 ST\n20 DB snatch\n300m run\n\nTC: 18’\n\nChacun un couloir avec sa DB au bout", "scale0": "", "scale1": "15/10kg", "scale2": "10/6kg", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["DB Snatch", "Handstand Walk", "Run", "Snatch"], "named": []}, "real_date": "Vendredi 25 décembre", "iso": "2026-12-25"}, {"day": "Samedi", "title": "WG - Gym + Intervalles (12’)", "warmup": "", "skills": "(20’)\n\nNovice: TT kipping puis T2B (10’)\nsur temps qui reste : 4 high knees ou T2B stricts (on contrôle la descente) 2’ rest\n\nConfirmé: warm -ups 4’ + 5 x 4 T2B stricts (si facile lesté avec WB) (16’)", "rx": "(12’)\n\n45’’ON - 15’’ OFF\n4 Rounds:\n\nME Tire Flip\nME T2B\nME Sled", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["Intervalles"], "movements": ["Sled", "T2B", "Tire Flip", "Wall Ball"], "named": []}, "real_date": "Samedi 26 décembre", "iso": "2026-12-26"}], "global_week": 17, "cycle": "CFO 49", "week_start_label": "21 décembre 2026"}, {"week_name": "Semaine 2", "date": "", "days": [{"day": "Lundi", "title": "MWG - Installation + CHIPPER (28’)", "warmup": "", "skills": "(11’)\n\nÉchauffement cervicales ++\n+ Installation mouvements du wod", "rx": "For time:\n\n20’’ Free Hshold + 12 Stricts HSPU (Rx: 1 Abmat)\n30 Front squat 2 DB (22,5/15kg)\n30 C2B\n30 box jumps (Steps down)\n20’’ Free Hshold + 12 Stricts HSPU\n20 Front squat 2 DB\n20 C2B\n20 Box jumps (Steps down)\n20’’ Free Hshold + 12 Stricts HSPU\n10 Front Squat 2 DB\n10 C2B\n10 Box jumps\n\nTC: 28’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["Box Jump", "C2B", "Double Unders", "Front Squat", "HSPU"], "named": []}, "real_date": "Lundi 28 décembre", "iso": "2026-12-28"}, {"day": "Mardi", "title": "M - Haltero + team 3 Rounds (12’) + Renfo", "warmup": "", "skills": "(15’)\n\nTT TGU: Warm-ups + placement sur le mouvement 5’ \n+ EMOM 10’: 4 reps alternées en montant en gamme (Moins de reps pour les novices si besoin de plus de temps pour le mouvement)", "rx": "(24’)\n\nTeam 2: For time\n\n3 rounds:\n\n2x300m run (relais)\n21 Down & ups synchro\n\nTC: 12’\n\n2’ rest\n\n(12’)RENFO:  AMRAP 10’\n40’’ gainage coudes\n10 tirages bûcheron DB à droite (15/10/6kg) \n10 tirages bûcherons DB à gauche (15/10/6kg) \n10-20’’ hold on ring", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Metcon"], "formats": ["AMRAP", "For Time", "EMOM", "Team WOD", "Hero WOD"], "movements": ["Run"], "named": []}, "real_date": "Mardi 29 décembre", "iso": "2026-12-29"}, {"day": "Mercredi", "title": "WG - Gym + AMRAP (9’)", "warmup": "", "skills": "(25’)\n\n\nNovice: Installation et TT Peg board (si besoin (5’-10’)\nTT ring Muscle-ups sur tps qu’il reste : possibilité de travailler sur 2-3 reps en EMOM .\n\nConfirmé: warm-ups (5’) +\n  E90’’O90’’: 12 rounds (18’)\nODDS: complex : \n4 T2R + 2 MU kipping + 2 dips\n(possibilité d’augmenter ou de diminuer les reps sur MU et dips selon niveau)\n EVEN: 18 DB snatch alternés (22,5/15kg)\n+ (2’) rangement", "rx": "AMRAP 9’:\n\n1 peg board\n5 Ring Muscle-ups\n8 Tire flip", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP", "EMOM"], "movements": ["DB Snatch", "Dips", "Muscle-up", "Peg Board", "Snatch", "Tire Flip"], "named": []}, "real_date": "Mercredi 30 décembre", "iso": "2026-12-30"}, {"day": "Jeudi", "title": "MWG - Haltero + 3 TABATA (12’)", "warmup": "", "skills": "(25’)\n\nE90’’O90’’: 13 rounds \n3 x 1 Hang power clean + 1 push jerk + 1 split jerk (2’’ pause sur les  réceptions jerk) \n3 x 2 power clean & split jerk (2’’ pause sur réception split)\n3 x 2 power clean & split jerk\n4x 1 power clean & split jerk\n\n\n5’ Installation sit-ups + row + poids du wod power clean", "rx": "(12’)\n\n« BIG MAMA TABATA »\n(4 tabata)\n\nA) Sit-ups sans les bras (lesté plate si facile)\nB) Row for cal\nC) Power clean (60/40kg)\n\nOn complète 1 tabata entier sur un mouvement avant de changer d’atelier.", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["Tabata"], "movements": ["Clean", "Double Unders", "Jerk", "Row", "Sit-ups"], "named": []}, "real_date": "Jeudi 31 décembre", "iso": "2026-12-31"}, {"day": "Vendredi", "title": "GM - Gym + EMOM (20’)", "warmup": "", "skills": "(19’)\n\nNovice: TT DU si besoin puis TT Hswalk sur temps qu’il reste.\nPossibilité de travailler sur la position de hshold contre le mur avec progressions: wall climb / wallclimb +active shoulders/se rapprocher du mur en wall climb/ s’aligner etc..\n\nConfirmé: Warm-ups : 4’ + TT Free shoulders touches en EMOM 15’: 4 à 10 reps.\nOU\nTT sur handstand walk en déplaçant un plot (EMOM 15’)", "rx": "EMOM 20’ (5 rounds)\n\nA) 50 DU\nB) 15m Hswalk \nC) 15/10 cal Assault bike \nD) REST", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["EMOM"], "movements": ["Assault Bike", "Double Unders", "Handstand Walk", "Wall Climb"], "named": []}, "real_date": "Vendredi 1 janvier", "iso": "2027-01-01"}, {"day": "Samedi", "title": "W - Haltero + For time (17’)", "warmup": "", "skills": "(21’)\n\nE90’’O90’’: 14 rounds\n3 x 1 High hang power snatch + 1 Hang power snatch + 2 OHS\n3 x 2 passages d’arraché + 1 High Hang squat snatch + 1 Hang squat snatch\n3 x 1 Hang squat snatch + 1 squat snatch \n4 x 2 heavy squat snatch (single quand trop lourd)\n1 x Rangement + installation poids wod\n\nNovice: commencent TT avec confirmés puis installation WB au 11e round", "rx": "For time :\n                  \n27 Power snatch (42,5/30kg)                  \n9 wall-ball                   \n21 Power snatch           \n15 wall-ball                 \n15 Power snatch           \n21 wall ball                  \n9 Power snatch            \n27 wall-Ball                \n\nTC: 17’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["For Time"], "movements": ["OHS", "Snatch", "Wall Ball"], "named": []}, "real_date": "Samedi 2 janvier", "iso": "2027-01-02"}], "global_week": 18, "cycle": "CFO 49", "week_start_label": "28 décembre 2026"}, {"week_name": "Semaine 3", "date": "", "days": [{"day": "Lundi", "title": "GW - Gym + For time (15’)", "warmup": "", "skills": "(20’)\n\nNovice: Installation T2B et Lunges OH puis TT Hswalk sur tps qu’il reste.\nPossibilité de travailler sur la position de hshold contre le mur avec progressions: wall climb / wallclimb +active shoulders/se rapprocher du mur en wall climb/ s’aligner etc..\n\nConfirmé: Stricts HSPU: \nWarm-ups 5’ \nE90’’O90’’: 10 rounds (15’)\n8 reps", "rx": "« MIDLINE MARCH »\n3 rounds:\n\n25 T2B \n15m Hswalk\n15m OH walking lunges with 2 DB/KB\n(22,5/15kg)\n\nTC: 15’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time"], "movements": ["Double Unders", "HSPU", "Handstand Walk", "Lunges", "T2B", "Wall Climb"], "named": []}, "real_date": "Lundi 4 janvier", "iso": "2027-01-04"}, {"day": "Mardi", "title": "MW - Haltéro + AMRAP (16’)", "warmup": "", "skills": "(23’)\n\nE90’’090’’: 13 Rounds\n3 x 1 High Hang high pull + 2 passages d’épaulé (on reste en power) (2’’ pause à la réception)\n3 x 1 High hang high pull + 2 High hang power clean (2’’ pause à la réception)\n3 x 1 Hang high pull + 2 Hang power clean \n4 x 2 hang power clean \n\n(Sur chaque départ de mouvement: bien marquer la pause avant de démarrer) \n\n3’: Rangement + installation sled", "rx": "AMRAP 16’:\n\n12 Burpees over bar\n12 Hang Power clean (65/45kg)\n\nToutes les 3’: 60m sled (40/20kg)\n(Ça doit prendre moins d’une minute pour pouvoir faire 3 groupes avec des départs différés)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP"], "movements": ["Burpees", "Clean", "Sled"], "named": []}, "real_date": "Mardi 5 janvier", "iso": "2027-01-05"}, {"day": "Mercredi", "title": "GM - Gym + AMRAP (8’) + Renfo", "warmup": "", "skills": "(19’)\n\nNovice: TT Kipping si besoin puis passage sur box pour les plus novices.\nPour ceux qui travaillent avec élastiques: installation 4’ + EMOM 15’:\nOdds: 2 à 4 hips on bar (kipping avec élastique ou sans)\nEven: 2 à 3 Muscle ups band\n\nConfirmé: warm-ups 4’ puis TT strict Mu bar (15’):\nBox C2B (pieds sur box)\nBox Belly to bar press\nStrict Bar Mu box (pieds sur box)\nStrict pull-ups\nStrict C2B\nStrict bar MU band \n\n(Si très dur on peut s’arrêter à l’étape sur box)", "rx": "(20’)\n\nAMRAP 8’:\n\n4 MU bar \n\nEntre chaque round:\n3 A/R Shuttle Run 8m avec passage par dessus une box\n\nRest 2’\n\nRENFO: AMRAP 8’\n10 élévation frontale sur le ventre bras tendus  (0,5/1/1,25kg)\n15’’ Hollow rock + 15’’ V-ups jambes alternées\n10 Arlaud (1,25/2,5kg)\n25 back extension", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "EMOM"], "movements": ["C2B", "Muscle-up", "Pull-ups", "Run"], "named": []}, "real_date": "Mercredi 6 janvier", "iso": "2027-01-06"}, {"day": "Jeudi", "title": "W - Haltéro + Death by (11’)", "warmup": "", "skills": "(28’)\n\n E2’30O2’ 30: 10 Rounds (25’)\n1 round warm-ups puis\nOdds: 4 Front squats\nEven: 4 x Rebonds pliométriques sur box (partir d’un disque par ex puis rebondir pour arriver sur une box, varier les hauteurs)\n\n+ 3’ montée en gamme thrusters", "rx": "Death by :\n\nThrusters (42,5/30kg) \n\n(On commence par 2 reps et on augmente de 2 reps à chaque minute)\n\nSi on explose: 1’ rest puis on garde la moitié des reps jusqu’à la fin\n\nTC: 11’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["For Time", "Death By"], "movements": ["Front Squat", "Thruster"], "named": []}, "real_date": "Jeudi 7 janvier", "iso": "2027-01-07"}, {"day": "Vendredi", "title": "M - Gym + Intervalles (12’)", "warmup": "", "skills": "(18’)\n\nNovice: TT kipping pull-ups/C2B ou force stricts pull-ups 5X5 reps rest 2’30.\n\nConfirmé: TT butterfly pull-ups ou C2B OU stricts 5X5 lesté si facile.", "rx": "(12’)\n\n3 rounds:\n\n50’’ ON - 10’’ OFF\n\nAssault bike \nBox jumps steps down\nRow \nSkierg", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Metcon"], "formats": ["Intervalles"], "movements": ["Assault Bike", "Box Jump", "C2B", "Pull-ups", "Row", "Ski Erg"], "named": []}, "real_date": "Vendredi 8 janvier", "iso": "2027-01-08"}, {"day": "Samedi", "title": "GWM - Haltéro + CHIPPER team (28’)", "warmup": "", "skills": "(11’) \n\nDEADLIFT\n\nE80’’O80’’: 7 Rounds\n3 reps \n\nNovice: TT DU si besoin puis DL.\n\n+ 1’ rangement", "rx": "Team of 2:\n« TRIPLE D »\n\n20 Deadlift (90/60kg)\n100 DU\n20 Dips \n40 Deadlift\n100 DU\n20 Dips\n60 Deadlift \n100 DU \n20 Dips\n80 Deadlift\n\nTC: 28’\n\nTout est en relais", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Chipper", "Team WOD"], "movements": ["Deadlift", "Dips", "Double Unders"], "named": []}, "real_date": "Samedi 9 janvier", "iso": "2027-01-09"}], "global_week": 19, "cycle": "CFO 49", "week_start_label": "4 janvier 2027"}, {"week_name": "Semaine 4", "date": "", "days": [{"day": "Lundi", "title": "G - Gym + Benchmark (15’)", "warmup": "", "skills": "(23’)\n\nNovice: Installation sur HSPU et Push ups (5-10’) puis sur temps qu’il reste TT Bar mu.\n\nConfirmé: warm-ups cervicales + installation bar Mu 5’ puis TT HSPU face au mur ou ring hspu sur 2 à 5 reps (rest 2’30).", "rx": "« JT » remasterisé:\nFor time: \n\n21-15-9 (pour les plus avancés)\nou 15-12-9\n\nStrict HSPU (1 abmat)\nBar Muscle-ups\nPush-ups\n\nTC: 16’\n\nPossibilité de ne scaler que le nombre de bar MU et de garder le reste Rx", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["For Time"], "movements": ["HSPU", "Muscle-up", "Push-ups"], "named": ["JT"]}, "real_date": "Lundi 11 janvier", "iso": "2027-01-11"}, {"day": "Mardi", "title": "WM - Haltéro + CHIPPER (21’)", "warmup": "", "skills": "(18’)\n\nBACK SQUAT (15’)\nE2’30O2’30: 6 Rounds\n3 x 8 reps\n3 x 6 reps \n(en gamme montante)\n\n+ 3’ rangement et mise en place front squat 1 DB", "rx": "20 Front squat with 1 DB/KB (22,5/15kg)\n600m Run\n30 Front squat with 1 DB/KB\n400m Run\n40 Front squat with 1 DB/KB\n200m run \n50 Front squat with 1 DB/KB\n100m run \n\n(Possibilité de poser la DB sur épaules pour soulager la tension)\n\nTC: 21’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time", "Chipper"], "movements": ["Back Squat", "Clean", "Front Squat", "Run"], "named": []}, "real_date": "Mardi 12 janvier", "iso": "2027-01-12"}, {"day": "Mercredi", "title": "WGM - Gym + Team AMRAP (15’)", "warmup": "", "skills": "(19’)\n\nNovice: TT row si besoin puis TT hswalk (19’). \n\nConfirmé: Warm-ups 5’ puis EMOM 15’: \nOdds: 10m Hswalk \nEven: 1 peg board\nOU\nTT Hswalk parcours/hold..", "rx": "AMRAP 15’\nTeam of 2:\n\n25 Tire flip\n25m Hswalk\n50 cal Row", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "EMOM", "Team WOD"], "movements": ["Handstand Walk", "Peg Board", "Row", "Tire Flip"], "named": []}, "real_date": "Mercredi 13 janvier", "iso": "2027-01-13"}, {"day": "Jeudi", "title": "GW - Haltéro + 4 rounds (10’)", "warmup": "", "skills": "(24’)\n\nConfirmé: E90’’O90’’: 16 Rounds\n3 x 1 hang power clean + 1 front squat + 1 hang squat clean + 2 push press\n3 x 1 power clean + 1 front squat + 1 squat clean + 2 push jerk\n4 x 2 squat clean and push jerk\n5 x 1 squat clean and push jerk\n1 x rangement + installation C2B\n\nNovice: EMOM avec confirmé puis installation C2B au 11e round.", "rx": "For time:\n4 rounds: \n\n 8 C&J (62,5/40kg)\n10 C2B\n\nTC: 10’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["C2B", "Clean", "Front Squat", "Jerk"], "named": []}, "real_date": "Jeudi 14 janvier", "iso": "2027-01-14"}, {"day": "Vendredi", "title": "GW - Gym + EMOM (16’) + Renfo", "warmup": "", "skills": "(13’)\n\nHigh box jumps (10’):\nTrouver la hauteur max\n\n+ Installation Burpees box jumps over et sled (3’)", "rx": "(21’)\nEMOM 16’\n\n12 Burpees box jumps overs standard regionals (on passe avec les deux mains & 2 pieds sur la box)\n15/10 cal Assault bike \n80m (100m si facile) Sled (vide)\n15/10 cal Skierg\n\n\n1’ rest\n\nRENFO: TABATA (4’)\n20’’ON-10’’OFF 8 rounds\n\nAssis au sol, jambes tendues mains au sol sur le côté : relever les 2 jambes en même temps jusqu’à un élastique fixé sur un rack. Possibilité d’être à deux en face à face", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["EMOM", "Tabata"], "movements": ["Assault Bike", "Box Jump", "Burpees", "Ski Erg", "Sled"], "named": []}, "real_date": "Vendredi 15 janvier", "iso": "2027-01-15"}, {"day": "Samedi", "title": "MWG - Haltéro + AMRAP (20’)", "warmup": "", "skills": "(19’)\n\nConfirmé: E90’’O90’’: 12 Rounds (18’)\n3 x 1 High hang muscle snatch + 1 high hang power snatch + 1 hang power \n3 x 1 hang power snatch + 1 low hang power snatch + 1 power snatch\n6 x 2 power snatch sans T&GO(possibilité de passer en single à la fin)\n\nNovice: Installation Rope climb/Pistols/DU et sur temps qu’il reste TT sur 3 power snatch ou Hang pour les plus débutants.\n\n+ (1’) Rangement", "rx": "20’ AMRAP\n\n2 rope climb\n6 Power snatch (70/50kg)\n20 pistols alterné\n40 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Double Unders", "Pistol", "Rope Climb", "Snatch"], "named": []}, "real_date": "Samedi 16 janvier", "iso": "2027-01-16"}], "global_week": 20, "cycle": "CFO 49", "week_start_label": "11 janvier 2027"}, {"week_name": "Semaine 1", "date": "2/03/2020", "days": [{"day": "Lundi", "title": "GM - Force + Rounds (20’)", "warmup": "", "skills": "(20)  Novice: Installation Push-ups/plio, Pull-ups Puis Force comme Confirmé sur temps qui reste  Confirmé: Installation - 2 Rounds (4’) E2’O2’ - 8 Rounds (16’) Odds: 5 Strictes C2B  Even: 5 Strictes Shoulder Press", "rx": "5 Rounds de Cindy 5 Pull-ups  10 Push-ups  15 Air Squat   400m Run  4 Rounds de Cindy 5 Pull-ups  10 Push-ups  15 Air Squat   400m Run  3 Rounds de Cindy 5 Pull-ups  10 Push-ups  15 Air Squat   Time Cap: 22’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["C2B", "Pull-ups", "Push-ups", "Run"], "named": ["Cindy"]}, "real_date": "Lundi 18 janvier", "iso": "2027-01-18"}, {"day": "Mardi", "title": "WM - Haltéro + AMRAP (8’) + Renfo", "warmup": "", "skills": "(20’) TT Power Clean  E90’’O90’’ - 13 Rounds 1x Installation  4x 3 Positions Power Clean 4x 1 High Hang Power + 1 Power Clean 4x 2 Power Clean   Novice: TT sur Power Clean avec Confirmé puis rajouter TT DU si besoin (round 9)", "rx": "AMRAP - 8’\n\n15 Hang Power Clean (45/30)\n35 DU", "scale0": "", "scale1": "", "scale2": "", "midline": "(6’) 2’ rest TABATA - 8x 20’’-10’’  Toes 2 Weight  (Allongé au sol sur le dos comme pour un « floor press » avec la barre du WOD bras tendu aligné au dessus des épaules. Les jambes en position d’Hollow Rock, donc pas de cambrure lombaire. Le but est de venir toucher le poids sur la barre à droite avec les pieds, puis revenir neutre en Hollow Rock et faire la même chose à gauche et ainsi de suite)", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP", "Tabata"], "movements": ["Clean", "Double Unders"], "named": []}, "real_date": "Mardi 19 janvier", "iso": "2027-01-19"}, {"day": "Mercredi", "title": "GW - Gym + 9 Rounds (13’)", "warmup": "", "skills": "(21’) \nNovice: Installation OHWLunges (2’) Puis TT Muscle-ups sur le temps qui Reste EMOM - 15’ 3 Rounds: 2 Jumping Ring Pull + 2 Jumping Ring Muscle-ups (anneau hauteur visage) 3 Rounds: Plio Box MUp avec extension des hanches\n3 Rounds: Hold 5’’ Ring under Chest avec false grip et anneaux à plat et pieds au sol 3 Rounds: Swing et se sentir léger en position horizontale 3 Rounds: Strictes Muscle-ups avec Band jusqu’à la fin du TT \nConfirmé: Stricte Ring Muscle-ups 1 RM du Jour (8’) Puis 20, 30 ou 40 Strictes For Time (13’)", "rx": "9 Rounds   6 WallBall (12/9) 6 Ring Dips 8m OHWLunges (22.5/15)  Time Cap: 13’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["For Time", "EMOM"], "movements": ["Dips", "Double Unders", "KB Swing", "Lunges", "Muscle-up", "Wall Ball"], "named": []}, "real_date": "Mercredi 20 janvier", "iso": "2027-01-20"}, {"day": "Jeudi", "title": "GMW - Force + Team 3 (AMRAP 24’)", "warmup": "", "skills": "(13)  Novice: Installation T2B Puis Montée en gamme Deadlift T&Go 5 Reps  Confirmé: E80’’O80’’ - 9 Rounds 6 Rounds: Trouver une 5RM 3 Rounds: 5 Deadlift T&Go", "rx": "AMRAP - 24’ Team 3 - Personnes  80 Calories Bike (2 repos) 80 Deadlift Synchro 2 (100/70) (1 repos) 80 T2B Synchro 2 (1 repos)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD"], "movements": ["Assault Bike", "Deadlift", "T2B"], "named": []}, "real_date": "Jeudi 21 janvier", "iso": "2027-01-21"}, {"day": "Vendredi", "title": "GM - Gym + CHIPPER (11’) + Renfo", "warmup": "", "skills": "(18’) HSPU \nNovice: \n- Option 1: Pompes lestées (5 à 20kg) 5x 5 à 10 reps (2’ rest) - Option 2: HSPU sur box avec pieds ou genoux, excentrique 5’’ puis touche et remonte 5x 5reps (2’ rest) - Puis pour finir: En position de pompes basses (5cm du sol): 2x 30’’ à 60’’ \nConfirmé: Installation (trouver 3 reps dures) 4x3 reps (3’ rest)", "rx": "30 HSPU (10 RM) 50 Box Jumps Over   Time Cap: 11’", "scale0": "", "scale1": "", "scale2": "", "midline": "(9’) 1’ rest AMRAP - 8’ (low intensity)   16 SuperMan allongé sur le ventre (2x1.25/2.5)  8 Hanging over parallèle knees raise 8 Tirage Band Poteau 16’’ Hollow Rock", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["AMRAP", "For Time", "Chipper"], "movements": ["Box Jump", "Double Unders", "HSPU", "Push-ups"], "named": []}, "real_date": "Vendredi 22 janvier", "iso": "2027-01-22"}, {"day": "Samedi", "title": "WMG - CHIPPER Team (25')", "warmup": "", "skills": "(10') \nMontée de gamme rapide Snatch & Swing Alterné avec:\nInstallation Bar Muscle-ups et Rope Climb", "rx": "Team WOD - 2 Personnes CHIPPER  80 Burpees  30 Squat Snatch (70/50) 30 Bar Muscle-ups 80 Rameur  50 KB Swing (32/24) 10 Rope Climb (4.5m)  Time Cap: 25’", "scale0": "(60/40) (24/16)", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "Chipper", "Team WOD"], "movements": ["Burpees", "KB Swing", "Muscle-up", "Rope Climb", "Row", "Snatch"], "named": []}, "real_date": "Samedi 23 janvier", "iso": "2027-01-23"}], "global_week": 21, "cycle": "CFO 50", "week_start_label": "18 janvier 2027"}, {"week_name": "Semaine 2", "date": "9/03/2020", "days": [{"day": "Lundi", "title": "G - Gym + Ladder (8')", "warmup": "", "skills": "(25) Novice: Installation (3’) TT Kipping Pull-ups avec ou sans band/Butterfly  EMOM - 15’ - 3 à 5reps (15’) Puis Installation HSPU (7’)  Confirmé: Warm-up (5’) 40 C2B any technique 60 Pull-ups any technique 5 à 10 Rope Climb (4.5m) Time Cap: 15’  Installation HSPU (5’)", "rx": "Ladder - 8’ 1 2 3 4 5 6...  Stricte HSPU (10RM)  15m Walking Lunges entre Rounds", "scale0": "", "scale1": "", "scale2": "", "midline": "(6’) 2’ rest TABATA - 8x 20’’-10’’  Arlaud", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["For Time", "EMOM", "Ladder", "Tabata"], "movements": ["C2B", "HSPU", "Lunges", "Pull-ups", "Rope Climb"], "named": []}, "real_date": "Lundi 25 janvier", "iso": "2027-01-25"}, {"day": "Mardi", "title": "GWM - AMRAP (40')", "warmup": "", "skills": "", "rx": "AMRAP- 40’\n\n40 Calories Rameur 30 KB Swing (20/12)\n20 Pistols Droite\n400m Run\n30 KB Swing\n20 Pistols Gauche\n40 Burpees Target\n30 KB Swing\n20 Goblet Squat", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Burpees", "KB Swing", "Pistol", "Row", "Run"], "named": []}, "real_date": "Mardi 26 janvier", "iso": "2027-01-26"}, {"day": "Mercredi", "title": "MWG - Game - Gym - 3x 4’ AMRAP (15')", "warmup": "", "skills": "(24) Bar Muscle-ups   Novice:   - TT sur Front Lever avec Band pour garder le gainage (5’) - TT sur Box pour éveiller le travail de la hanche = 2 pieds sur une box avec une barre haltéro sur le Rack. A. En suspension B. Extension de hanche C. Se remettre en suspension comme A D. Faire un Bar Mup avec une grosse extension de hanche (5’ à 10’) - Travail sur barre haute avec Band ou Jumping Bar Mup avec plio pour faire de la force  Confirmé: Installation (0’ à 4’) E2’O2’ - 10 Rounds Odds: 1 Max Effort UB 1 T2B + 1 Bar Muscle-ups + 2/2 +3/3...  Even: 5 à 20m HSWalk ou 1 à 2 PegBoard", "rx": "(15’) AMRAP - 4’ ME Calories Bike  90’’ Rest  AMRAP - 4’ ME Sled  90’’ Rest  AMRAP - 4’ Sprawls", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP"], "movements": ["Assault Bike", "Handstand Walk", "Muscle-up", "Peg Board", "Sled", "T2B"], "named": []}, "real_date": "Mercredi 27 janvier", "iso": "2027-01-27"}, {"day": "Jeudi", "title": "W - Haltéro + Benchmark (6')", "warmup": "", "skills": "(28) Snatch  Novices: si très débutant, travail sur 3 Power Snatch + 3 OHS sinon comme confirmé  Confirmé: Snatch E90’’O90’’ - 18 Rounds 3x 6 Drop Snatch (PVC ou barre à vide 5 à 20kg) 3x 1 High Hang High Pull + 2 High Hang Squat 3x 1 High Hang High Pull + 1 High Hang Squat + 1 Squat Snatch 3x 1 High Hang Squat + 1 Squat Snatch 6x Doublet ou Single  Rangement (1’)", "rx": "Isabel   30 Power Snatch (60/40)  Time Cap: 6’", "scale0": "(50/35)", "scale1": "(40/30)", "scale2": "(30/20)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro"], "formats": ["For Time"], "movements": ["OHS", "Snatch"], "named": ["Isabel"]}, "real_date": "Jeudi 28 janvier", "iso": "2027-01-28"}, {"day": "Vendredi", "title": "MWG - Haltéro + 4 Rounds (é0’)", "warmup": "", "skills": "(16) Clean & Jerk  Novices: Montée rapide en 3reps C&Jerk (3 à 4 Rounds maxi) puis on installe sur Ring Muscle-ups en parallèle des barres   Confirmé:  E90’’O90’’ - 10 Rounds 4x 1 Power Clean + 1 Hang Squat Clean + 2 Jerk any technique 6x 1 C&J  Rangement et Ring Mup (1)", "rx": "4 Rounds  9 Ring Muscle-ups 9 Squat Clean & jerk (75/50) 40 Box Jumps  Time Cap: 20’", "scale0": "(60/40)", "scale1": "4 Ring Muscle-ups 9 Squat Clean (45/30) 30 Box Jumps", "scale2": "(30/20)", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Box Jump", "Clean", "Jerk", "Muscle-up"], "named": []}, "real_date": "Vendredi 29 janvier", "iso": "2027-01-29"}, {"day": "Samedi", "title": "GW - GYM/Force - CHIPPER (12') + Renfo", "warmup": "", "skills": "(20) Novice: Installation C2B pour WOD (5’)  puis TT Rope Climb  Ou Force en Stricte Pull-ups Supination 5reps (2’ rest)  Confirmé: TT Strictes Pull-ups/C2B 5’: Trouver une 4RM (lesté) puis 5x 3reps en E3’O3’ (15’)", "rx": "CHIPPER  40 C2B 160m Farmer Walk 20 C2B  Time Cap: 12’", "scale0": "", "scale1": "20 C2B 160m Farmer Walk 20 C2B", "scale2": "", "midline": "(9’) 1’ rest AMRAP - 8’ (low intensity)   8 TBP 1KB Droite  8 Hanging Over Parallèle Knee Raise 8 TBP 1KB Gauche 16’’ Hollow Rock", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP", "For Time", "Chipper"], "movements": ["C2B", "Farmer Walk", "Pull-ups", "Rope Climb"], "named": []}, "real_date": "Samedi 30 janvier", "iso": "2027-01-30"}], "global_week": 22, "cycle": "CFO 50", "week_start_label": "25 janvier 2027"}, {"week_name": "Semaine 3", "date": "16/03/2020", "days": [{"day": "Lundi", "title": "GW - Haltéro + AMRAP (10')", "warmup": "", "skills": "(23) Snatch  Novices: TT Snatch puis installation sur Bar Muscle-up ou TT Bar Muscle-up uniquement TT DB Snatch vers la fin si besoin  Confirmé: Snatch  E90’’O90’’ - 14 Rounds 2x 6 Chutte d’arraché = Drop Snatch 3x 1 High Hang High Pull + 2 High Hang Power + 2 OHS 3x 1 High Hang Power + 1 High hang squat + 1 Squat Snatch  3x 1 Power + 1 Squat Snatch 4x 2 Squat Snatch", "rx": "AMRAP - 10’  5 Bar Muscle-ups 10 DB Snatch (22.5/15) 22.5m WL 1DB on shoulder (22.5/15)", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP"], "movements": ["DB Snatch", "Muscle-up", "OHS", "Snatch"], "named": []}, "real_date": "Lundi 1 février", "iso": "2027-02-01"}, {"day": "Mardi", "title": "GM - Gym/Force + 3 Rounds (18')", "warmup": "", "skills": "(20’) HSWalk ou Force HSPU \nNovice: DU si besoin Installation HSPU/Dips rapide puis TT HSWalk\nOu - Option 1: Pompes lestées (5 à 20kg) 5x 5 à 10 reps (2’ rest) - Option 2: HSPU sur box avec pieds ou genoux, excentrique 5’’ puis touche et remonte 5x 5reps (2’ rest) - Puis pour finir: En position de pompes basses (5cm du sol): 2x 30’’ à 60’’ \nConfirmé:  - TT HSWalk ou HSHold - Force en Stricte Press: E2’30O2’30 - x8 4x5 et 4x3 du sol", "rx": "3 Rounds  15 HSPU 45 DU 15 Dips 45 DU  Time Cap: 18’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym", "Metcon"], "formats": ["For Time"], "movements": ["Dips", "Double Unders", "HSPU", "Handstand Walk", "Push-ups"], "named": []}, "real_date": "Mardi 2 février", "iso": "2027-02-02"}, {"day": "Mercredi", "title": "MW - Force + 6 Rounds (12’)", "warmup": "", "skills": "(24) Deadlift « pas T&Go »  E3’O3’ - 8 Rounds 3 Rounds: Trouver une 4RM (9’) + 4 Box jump over entre barre  5 Rounds: 3 Deadlift « No T&Go »", "rx": "6 Rounds  20 Box Jump Over 15 Deadlift (80/55)  Time cap: 12’", "scale0": "(60/40)", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["For Time"], "movements": ["Box Jump", "Deadlift"], "named": []}, "real_date": "Mercredi 3 février", "iso": "2027-02-03"}, {"day": "Jeudi", "title": "WG - Gym + AMRAP (5') + Renfo", "warmup": "", "skills": "(12)  Novice: Installation T2B + TT TGU  Confirmé: Warm-ups (4’) EMOM - 8’ 5 à 10 WallBall cible haute ou heavy (12/9kg)", "rx": "AMRAP - 5’  9 WallBall (9/6) 6 T2B", "scale0": "", "scale1": "", "scale2": "", "midline": "(12’) 1’ rest AMRAP - 4’ Max Effort Walk 2KB on Front Rack  1’ rest AMRAP - 6’ Max Effort TGU alterné", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym"], "formats": ["AMRAP", "EMOM"], "movements": ["T2B", "Wall Ball"], "named": []}, "real_date": "Jeudi 4 février", "iso": "2027-02-04"}, {"day": "Vendredi", "title": "WGM - Team AMRAP (40’)", "warmup": "", "skills": "", "rx": "JENKINS - Team 2 Héroes AMRAP - 40’  50 Burpees 400m Run 50 KB Swing (24/16) 400m Run 50 Pull-ups 400m Run 50 Push-ups 400m Run", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Team WOD", "Hero WOD"], "movements": ["Burpees", "KB Swing", "Pull-ups", "Push-ups", "Run"], "named": ["Jenkins"]}, "real_date": "Vendredi 5 février", "iso": "2027-02-05"}, {"day": "Samedi", "title": "WGM - 2x For Time (18’)", "warmup": "", "skills": "(18) \nNovice: TT Thrusters comme Confirmé  + Installation Rope Climb si besoin  Confirmé: E90’’090’’ - 12 Rounds Thrusters  5x 1 Deadlift + 1 Hang Power Clean + 1 Thrusters + 1 Push Press 4x 1 Power Clean + 1 Cluster 3x 1 Thruster", "rx": "For Time:  60/40 Calories Ergo tiré au sort 30 Thrusters (60/40)  Time cap: 8’  2’ rest  For Time: 60/40 Calories Ergo tiré au sort 10 Rope Climb  Time cap: 8’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time"], "movements": ["Clean", "Deadlift", "Rope Climb", "Thruster"], "named": []}, "real_date": "Samedi 6 février", "iso": "2027-02-06"}], "global_week": 23, "cycle": "CFO 50", "week_start_label": "1 février 2027"}, {"week_name": "Semaine 4", "date": "23/03/2020", "days": [{"day": "Lundi", "title": "WGM - Force + 2 Rounds (12') + Renfo", "warmup": "", "skills": "(18) Bar Muscle-ups   Novice:   - TT sur Box pour éveiller le travail de la hanche = 2 pieds sur une box avec une barre haltéro sur le Rack. A. En suspension B. Extension de hanche C. Se remettre en suspension comme A D. Faire un Bar Mup avec une grosse extension de hanche (5’ à 10’) - Travail sur barre haute avec Band ou Jumping Bar Mup avec plio pour faire de la force  Confirmé: Installation (0’ à 2’) E2’O2’ - 8 Rounds 1 ME UB Stricte C2B ou Pull-ups", "rx": "2 Rounds  8 Bar Muscle-ups  24 Walking Lunges 8 Bar Muscle-ups  24 Box Jumps  Time Cap: 12’", "scale0": "", "scale1": "", "scale2": "", "midline": "(10’) 2’ rest AMRAP - 8’ (low intensity)   16 Superman sur le ventre (2x0.5 à 2.5kg)  4 à 8 Hanging Over Parallèle Knee Raise 8 TBP 2DB ou KB 4 à 8 Combo Lsit pieds sur plioBox (Simon Nieland)", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "For Time"], "movements": ["Box Jump", "C2B", "Lunges", "Muscle-up", "Pull-ups"], "named": []}, "real_date": "Lundi 8 février", "iso": "2027-02-08"}, {"day": "Mardi", "title": "WM - jeu + AMRAP (25')", "warmup": "", "skills": "Montée de gamme + 20 Tirages Rameur (2’)", "rx": "SHINNERS - Team 2 Heroes  AMRAP - 25’  30 Burpees 1000m Row 30 KB Swing (32/24)", "scale0": "(24/16)", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Metcon"], "formats": ["AMRAP", "Team WOD", "Hero WOD"], "movements": ["Burpees", "KB Swing", "Row"], "named": ["Shinners"]}, "real_date": "Mardi 9 février", "iso": "2027-02-09"}, {"day": "Mercredi", "title": "G - Gym + 4 Rounds (16')", "warmup": "", "skills": "(21) Back ou Front Squat  E3’O3’ - 7 Rounds 3 Rounds: Trouver une 3RM (9’) 4 Rounds: 2 reps lourdes  Rajouter de la mobilité entre barre si besoin  Novice: CLINIC puis montée sur 5reps", "rx": "For Time:  50 WB shot 50 Pull-ups  35 WB shot 35 Pull-ups  20 WB shot  20 Pull-ups   Time cap: 18’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Gym"], "formats": ["For Time"], "movements": ["Front Squat", "Pull-ups", "Wall Ball"], "named": []}, "real_date": "Mercredi 10 février", "iso": "2027-02-10"}, {"day": "Jeudi", "title": "MWG - Haltéro + AMRAP (9’)", "warmup": "", "skills": "(25) Snatch  Novices: si très débutant, travail sur 3 Hang Power Snatch + 3 OHS sinon comme confirmé Puis Round 13: Installation Dips (possibilté de faire du TT sur Kipping Dips à partir de Round 9)  Confirmé: Snatch E90’’O90’’ - 16 Rounds 3x 6 Drop Snatch (PVC ou barre à vide 5 à 20kg) 3x 1 High Hang High Pull + 2 High Hang Squat 3x 1 High Hang High Pull + 1 High Hang Squat + 1 Squat Snatch 3x 1 High Hang Squat + 1 Squat Snatch 4x Single  Rangement (1’)", "rx": "Team WOD à 3  120/80 Cal Bicyclette  Puis  AMRAP sur temps qui reste en Solo 5 Hang Power Snatch (50/35) 10 Dips  Time Cap: 9’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "For Time", "Team WOD"], "movements": ["Assault Bike", "Dips", "Double Unders", "OHS", "Snatch"], "named": []}, "real_date": "Jeudi 11 février", "iso": "2027-02-11"}, {"day": "Vendredi", "title": "WGM - Gym - 3 Rounds (15’)", "warmup": "", "skills": "(24) Novice: Installation T2B et Tire Flip si besoin Sur temps qui reste  TT Kipping Pull-ups avec ou sans band/Butterfly (technique donc rien de difficile) EMOM - 3 à 5reps (15’ max)  Confirmé: Warm-up (5’) - Force: Deadlift - 1RM du jour ou - Gym: EMOM - 12’ - C2B (choisir un nombre de reps qu’on peut maintenir) - PegBoard sur temps qui reste", "rx": "3 Rounds  21 T2B 400m Run with Extincteur 7 Tire Flip  Time cap: 15’", "scale0": "", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["For Time", "EMOM"], "movements": ["C2B", "Deadlift", "Double Unders", "Peg Board", "Pull-ups", "Run", "T2B", "Tire Flip"], "named": []}, "real_date": "Vendredi 12 février", "iso": "2027-02-12"}, {"day": "Samedi", "title": "WMG - CHIPPER (30’)", "warmup": "", "skills": "(10)  Installation WOD: - Montée de gamme rapide (3 barres) Entre barre - Rope Climb - HSPU cervicales", "rx": "Team WOD - 2 AMRAP - 30’  30 HSPU 20 Squat Clean (80/55)  100 DU 10 Wall Climb 20 Front Squat (80/55) 10 Rope Climb (4.5m)", "scale0": "(60/40)", "scale1": "", "scale2": "", "midline": "", "empty": false, "tags": {"disciplines": ["Haltéro", "Gym", "Metcon"], "formats": ["AMRAP", "Chipper", "Team WOD"], "movements": ["Clean", "Double Unders", "Front Squat", "HSPU", "Rope Climb", "Wall Climb"], "named": []}, "real_date": "Samedi 13 février", "iso": "2027-02-13"}], "global_week": 24, "cycle": "CFO 50", "week_start_label": "8 février 2027"}]};
 const MOVES = ["Snatch", "Clean", "Jerk", "Thruster", "Front Squat", "Back Squat", "OHS", "Deadlift", "Wall Ball", "KB Swing", "Pull-ups", "C2B", "T2B", "Muscle-up", "HSPU", "Handstand Walk", "Rope Climb", "Peg Board", "Box Jump", "Burpees", "Double Unders", "Run", "Row", "Ski Erg", "Assault Bike", "Sled", "Dips", "Push-ups", "Pistol", "Lunges", "Sit-ups", "Farmer Walk", "Tire Flip", "Stone", "DB Snatch", "Wall Climb"];
 const FMTS = ["AMRAP", "For Time", "EMOM", "Ladder", "Chipper", "Tabata", "Death By", "Intervalles", "Team WOD", "Hero WOD"];
@@ -1107,8 +1725,18 @@ const ABBR = {
  "S2OH":"Shoulder to overhead","HPC":"Hang power clean","C&J":"Clean & Jerk","TC":"Time cap","WB":"Wall ball","BJO":"Box jump over"
 };
 
-const state={search:"",disc:new Set(),fmt:new Set(),move:new Set(),week:0};
 const TOTAL=DATA.weeks.length;
+/* semaine courante : on ouvre sur aujourd'hui, pas sur la semaine 1 */
+const TODAY_ISO=(function(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());})();
+const CUR_WEEK=(function(){
+  for(let i=0;i<DATA.weeks.length;i++){
+    const ds=DATA.weeks[i].days;
+    if(TODAY_ISO>=ds[0].iso && TODAY_ISO<=ds[ds.length-1].iso) return i;
+  }
+  return TODAY_ISO<DATA.weeks[0].days[0].iso ? 0 : DATA.weeks.length-1;
+})();
+const state={search:"",disc:new Set(),fmt:new Set(),move:new Set(),week:CUR_WEEK};
 
 /* ---------- glossaire grid ---------- */
 const gg=document.getElementById('gloss-grid');
@@ -1165,20 +1793,39 @@ bg.onclick=()=>{gp.classList.toggle('open');bg.classList.toggle('active');fp.cla
 document.getElementById('prev').onclick=()=>{if(state.week>0){state.week--;render();scrollTop();}};
 document.getElementById('next').onclick=()=>{if(state.week<TOTAL-1){state.week++;render();scrollTop();}};
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  if(document.querySelector('.cf-overlay.open'))return;              // une modale est ouverte
+  if(document.getElementById('view-prog').style.display==='none')return; // autre onglet
   if(e.key==='ArrowLeft'&&state.week>0){state.week--;render();scrollTop();}
   if(e.key==='ArrowRight'&&state.week<TOTAL-1){state.week++;render();scrollTop();}
 });
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('btn-today').onclick=()=>{
+  state.search="";state.disc.clear();state.fmt.clear();state.move.clear();
+  const s=document.getElementById('search'); if(s) s.value="";
+  document.querySelectorAll('#view-prog .chip.on').forEach(c=>c.classList.remove('on'));
+  state.week=CUR_WEEK; render(); scrollTop();
+};
 
 /* ---------- helpers ---------- */
+const DISC_SLUG={'Haltéro':'d-halt','Gym':'d-gym','Metcon':'d-met','Open':'d-open'};
+window.CFPerfEsc=function(s){return esc(s);};
 function esc(s){return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+/* regex du glossaire construites une seule fois, et non a chaque rendu */
+const ABBR_RULES=Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>{
+  const lit=k.replace(/[&]/g,'&amp;').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  let re;
+  try{ re=new RegExp('(?<![A-Za-z])('+lit+')(?![A-Za-z])','g'); }
+  catch(err){ re=new RegExp('(^|[^A-Za-z])('+lit+')(?![A-Za-z])','g'); re.__nolb=true; }
+  return {re:re, html:'<span class="abbr" tabindex="0" role="button" data-tip="'+escAttr(ABBR[k])+'">'};
+});
 function annotate(txt){
   let t=esc(txt);
-  const keys=Object.keys(ABBR).sort((a,b)=>b.length-a.length);
-  keys.forEach(k=>{
-    const re=new RegExp('(?<![A-Za-z])('+k.replace(/[&]/g,'&amp;').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','g');
-    t=t.replace(re,'<span class="abbr" data-tip="'+ABBR[k].replace(/"/g,'')+'">$1</span>');
+  ABBR_RULES.forEach(r=>{
+    t = r.re.__nolb ? t.replace(r.re,'$1'+r.html+'$2</span>')
+                    : t.replace(r.re,r.html+'$1</span>');
   });
   return t;
 }
@@ -1204,8 +1851,8 @@ function dayCard(d,dim){
     return '<div class="card rest"><div class="card-top"><div class="card-day"><span class="dn">'+d.day+'</span><span class="dd">'+(d.real_date?d.real_date.split(' ').slice(1).join(' '):'')+'</span></div><div class="card-title">Repos / pas de séance</div></div></div>';
   }
   const tg=d.tags||{};
-  let discs=(tg.disciplines||[]).map(x=>'<span class="dtag '+x+'">'+x+'</span>').join('');
-  let named=(tg.named||[]).map(n=>'<span class="named">&#9733; '+n+'</span>').join(' ');
+  let discs=(tg.disciplines||[]).map(x=>'<span class="dtag '+(DISC_SLUG[x]||'')+'">'+esc(x)+'</span>').join('');
+  let named=(tg.named||[]).map(n=>'<span class="named">&#9733; '+esc(n)+'</span>').join(' ');
   let scaleRows='';
   [['0',d.scale0,'sb0'],['1',d.scale1,'sb1'],['2+',d.scale2,'sb2']].forEach(([lab,txt,cl])=>{
     if(txt&&txt.trim()) scaleRows+='<div class="scale-row"><span class="scale-badge '+cl+'">'+lab+'</span><span class="scale-txt">'+annotate(txt)+'</span></div>';
@@ -1217,7 +1864,7 @@ function dayCard(d,dim){
   const _logId='prog:'+(d.iso||'')+':'+(d.day||'');
   if(window.CFLog){window.CFLog.registerWod({id:_logId,title:(d.title||'—')+' · '+(d.real_date||d.day||''),formats:(tg.formats||[]),movements:(tg.movements||[]),source:'prog'});}
   const _cta=window.CFLog?'<div data-cta-for="'+_logId+'">'+window.CFLog.ctaHTML(_logId)+'</div>':'';
-  return '<div class="card'+(dim?' dim':'')+'">'+
+  return '<div class="card'+(dim?' dim':'')+(d.iso===TODAY_ISO?' today':'')+'">'+
     '<div class="card-top">'+
       '<div class="card-day"><span class="dn">'+d.day+'</span><span class="dd">'+(d.real_date?d.real_date.split(' ').slice(1).join(' '):'')+'</span></div>'+
       '<div class="card-title">'+esc(d.title||'—')+'</div>'+
@@ -1235,6 +1882,7 @@ function render(){
   document.getElementById('prev').disabled=filtering||state.week===0;
   document.getElementById('next').disabled=filtering||state.week===TOTAL-1;
   jump.disabled=filtering; jump.value=state.week;
+  document.getElementById('btn-today').style.display=(!filtering&&state.week===CUR_WEEK)?'none':'';
   document.querySelectorAll('.pdot').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('current',!filtering&&i===state.week);p.classList.toggle('done',!filtering&&i<state.week);});
 
   if(filtering){
@@ -1262,8 +1910,31 @@ function render(){
 
 /* tooltip */
 const tt=document.getElementById('tt');
-document.addEventListener('mouseover',e=>{const el=e.target.closest('.abbr');if(!el)return;tt.textContent=el.dataset.tip;tt.classList.add('show');const r=el.getBoundingClientRect();tt.style.left=Math.min(r.left,window.innerWidth-260)+'px';tt.style.top=(r.bottom+8)+'px';});
-document.addEventListener('mouseout',e=>{if(e.target.closest('.abbr'))tt.classList.remove('show');});
+function showTip(el){
+  tt.textContent=el.dataset.tip;
+  tt.classList.add('show');
+  const r=el.getBoundingClientRect();
+  const tw=tt.offsetWidth||240, th=tt.offsetHeight||36;
+  let left=Math.min(Math.max(8,r.left), window.innerWidth-tw-8);
+  let top=r.bottom+8;
+  if(top+th>window.innerHeight-8) top=Math.max(8, r.top-th-8); // bascule au-dessus
+  tt.style.left=left+'px'; tt.style.top=top+'px';
+}
+function hideTip(){ tt.classList.remove('show'); }
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.abbr');if(el)showTip(el);});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.abbr'))hideTip();});
+/* tactile + clavier : le survol n'existe pas sur iPhone */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.abbr');
+  if(el){ e.preventDefault(); (tt.classList.contains('show')&&tt._for===el)?hideTip():(showTip(el),tt._for=el); return; }
+  hideTip();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const el=e.target.closest&&e.target.closest('.abbr');
+  if(el){ e.preventDefault(); showTip(el); tt._for=el; }
+});
+window.addEventListener('scroll',hideTip,{passive:true});
 
 const totalDays=DATA.weeks.reduce((a,w)=>a+w.days.filter(d=>!d.empty).length,0);
 document.getElementById('m-weeks').textContent=TOTAL;
@@ -1297,7 +1968,7 @@ function rvBuildFilters(){
 
 function rvSec(label,txt,cls){
   if(!txt||!txt.trim())return '';
-  return '<div class="rsec '+cls+'"><div class="rsec-label">'+label+'</div><div class="rsec-txt">'+annotate(rvEsc(txt))+'</div></div>';
+  return '<div class="rsec '+cls+'"><div class="rsec-label">'+label+'</div><div class="rsec-txt">'+annotate(txt)+'</div></div>';
 }
 function rvFlagLabel(f){return {app:'App',tableau:'Tableau',partner:'Partner',anneaux:'Anneaux',corde:'Corde',pegboard:'Peg board',hero:'Hero'}[f]||f;}
 
@@ -1360,24 +2031,35 @@ document.getElementById('rv-clear').addEventListener('click',()=>{
 });
 
 /* ---- bascule d'onglets ---- */
-function switchView(v){
-  document.getElementById('view-prog').style.display=(v==='prog')?'':'none';
-  document.getElementById('view-recov').style.display=(v==='recov')?'':'none';
-  document.getElementById('view-journal').style.display=(v==='journal')?'':'none';
-  document.getElementById('tab-prog').classList.toggle('on',v==='prog');
-  document.getElementById('tab-recov').classList.toggle('on',v==='recov');
-  document.getElementById('tab-journal').classList.toggle('on',v==='journal');
+const VIEWS=['prog','recov','journal','perf'];
+const LS_UI='souhail_cf_ui_v1';
+function switchView(v,silent){
+  VIEWS.forEach(k=>{
+    document.getElementById('view-'+k).style.display=(k===v)?'':'none';
+    const t=document.getElementById('tab-'+k);
+    t.classList.toggle('on',k===v);
+    t.setAttribute('aria-selected',k===v?'true':'false');
+  });
+  // les metriques d'en-tete ne parlent que de la programmation
+  document.querySelector('.metrics').style.display=(v==='prog')?'':'none';
   if(v==='journal' && window.renderJournal) window.renderJournal();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='perf' && window.CFPerf) window.CFPerf.render();
+  try{ localStorage.setItem(LS_UI,JSON.stringify({tab:v})); }catch(e){}
+  if(!silent) window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('tab-prog').addEventListener('click',()=>switchView('prog'));
-document.getElementById('tab-recov').addEventListener('click',()=>switchView('recov'));
-document.getElementById('tab-journal').addEventListener('click',()=>switchView('journal'));
+VIEWS.forEach(k=>document.getElementById('tab-'+k).addEventListener('click',()=>switchView(k)));
 
 rvBuildFilters();
 rvRender();
 
 if(window.initJournalControls) window.initJournalControls();
+if(window.CFPerf) window.CFPerf.init();
+
+/* on rouvre sur le dernier onglet consulte ; la semaine, elle, repart sur aujourd'hui */
+try{
+  const ui=JSON.parse(localStorage.getItem(LS_UI)||'{}');
+  if(ui.tab && VIEWS.indexOf(ui.tab)>-1 && ui.tab!=='prog') switchView(ui.tab,true);
+}catch(e){}
 
 </script>
 <script>
