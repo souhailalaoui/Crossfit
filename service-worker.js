@@ -1,6 +1,6 @@
 /* Service worker : met l'app en cache pour un fonctionnement hors-ligne.
    Change CACHE_VERSION à chaque mise à jour du contenu pour forcer le rafraîchissement. */
-const CACHE_VERSION = 'cf-souhail-v3';
+const CACHE_VERSION = 'cf-souhail-v5';
 const ASSETS = [
   './',
   './index.html',
