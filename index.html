@@ -449,6 +449,70 @@ body.no-scroll{overflow:hidden}
   .tab .t-short{display:inline}
 }
 
+/* ===== HYROX ===== */
+.hx{max-width:1500px;margin:0 auto;padding:22px 22px 90px}
+.hx-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.hx-intro{flex:1;min-width:260px;color:var(--ink2);font-size:13px;line-height:1.6;max-width:820px}
+.hx-intro b{color:var(--ink)}
+.hx-countdown{background:var(--panel);border:1px solid var(--accent-dim);border-radius:13px;padding:12px 18px;text-align:right}
+.hx-countdown .n{display:block;font-family:'Oswald';font-weight:700;font-size:30px;color:var(--accent);line-height:1}
+.hx-countdown .l{display:block;font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink3);margin-top:4px}
+.hx-nav{position:sticky;top:0;z-index:50;background:rgba(14,16,19,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:13px;padding:10px 12px 8px;margin-bottom:18px}
+.hx-nav-row{display:flex;align-items:center;gap:10px}
+.hx-nav-row .wk-jump{flex:1;max-width:420px}
+.hx-nav .nav-progress{padding:9px 0 2px}
+.pdot.hx-b1{background:rgba(90,200,250,.28)}
+.pdot.hx-b2{background:rgba(255,209,90,.28)}
+.pdot.hx-b3{background:rgba(255,122,107,.28)}
+.pdot.hx-b4{background:rgba(197,139,255,.3)}
+.pdot.done{background:var(--accent-dim)}
+.pdot.current{background:var(--accent);height:7px}
+.pdot.hx-dl:not(.current){opacity:.55}
+.hx-whead{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.hx-wnum{font-family:'Oswald';font-weight:700;font-size:36px;color:var(--accent);line-height:.85;flex-shrink:0}
+.hx-wnum span{font-size:16px;color:var(--ink3);font-weight:500}
+.hx-wbloc{font-family:'Oswald';font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hx-wdates{font-family:'JetBrains Mono';font-size:11px;color:var(--ink3);margin-top:3px}
+.hx-badge{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.5px;text-transform:none;font-weight:500;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--ink2);border:1px solid var(--line2)}
+.hx-badge.on{background:var(--accent);color:#000;border-color:var(--accent)}
+.hx-info{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--ink2);margin-bottom:14px}
+.hx-days{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1200px){.hx-days{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.hx-days{grid-template-columns:1fr}}
+.hx-sk{display:flex;align-items:baseline;gap:8px}
+.hx-k{font-family:'Oswald';font-weight:700;font-size:20px;color:var(--accent);line-height:1;flex-shrink:0}
+.hx-ttl{font-size:14px;color:var(--ink);font-weight:600}
+.dtag.hx-test{background:rgba(232,255,90,.16);color:var(--accent)}
+.hx-deload-note{margin-top:11px;padding:8px 10px;border-radius:8px;background:rgba(197,139,255,.1);color:var(--open);font-size:11.5px;line-height:1.4}
+.hx-tests{border-top:1px solid var(--line)}
+.hx-test-line{border-bottom:1px solid var(--line)}
+.hx-test-line:last-child{border-bottom:none}
+.hx-test-name{padding:10px 14px 0;font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.hx-test-line .log-cta{border-top:none;padding-top:7px}
+.hx-foot-note{margin-top:14px;font-size:12px;color:var(--ink3)}
+.hx-sec{margin-top:30px}
+.hx-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--line);font-family:'Oswald';font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:1px}
+.hx-sec>summary::-webkit-details-marker{display:none}
+.hx-sec>summary::after{content:"+";margin-left:auto;font-family:'JetBrains Mono';font-size:18px;color:var(--ink3)}
+.hx-sec[open]>summary::after{content:"\2212"}
+.hx-sec>summary b{color:var(--accent);font-weight:600}
+.hx-sec-body{padding:14px 0 4px;font-size:13px;color:var(--ink2);line-height:1.6}
+.hx-sec-body p{margin-bottom:10px;max-width:860px}
+.hx-sec-body b{color:var(--ink)}
+.hx-sec-body ul,.hx-sec-body ol{margin:0 0 12px 20px;max-width:860px}
+.hx-sec-body li{margin-bottom:5px}
+.hx-sec-body h4{font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin:16px 0 8px}
+.hx-table-wrap{overflow-x:auto;margin-bottom:12px}
+.hx-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+.hx-table th{text-align:left;font-family:'Oswald';font-weight:600;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--line2)}
+.hx-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.hx-table td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.hx-bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.hx-bcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.hx-bt{padding:13px 14px 0;font-weight:700;font-size:14px;color:var(--ink)}
+.hx-bd{padding:6px 14px 10px;font-size:11.5px;color:var(--ink3);line-height:1.45;flex:1}
+@media(max-width:560px){.hx{padding:18px 14px 80px}.hx-wnum{font-size:30px}.hx-countdown{text-align:left;width:100%}}
+
 </style>
 </head>
 <body>
@@ -469,6 +533,7 @@ body.no-scroll{overflow:hidden}
     <button class="tab" id="tab-recov" data-view="recov" role="tab" aria-selected="false"><span class="t-long">Séances récupérées</span><span class="t-short">Archive</span></button>
     <button class="tab" id="tab-journal" data-view="journal" role="tab" aria-selected="false"><span class="t-long">Mon journal</span><span class="t-short">Journal</span></button>
     <button class="tab" id="tab-perf" data-view="perf" role="tab" aria-selected="false"><span class="t-long">Mes perfs</span><span class="t-short">Perfs</span></button>
+    <button class="tab" id="tab-hyrox" data-view="hyrox" role="tab" aria-selected="false"><span class="t-long">Hyrox</span><span class="t-short">Hyrox</span></button>
   </div>
 </header>
 
@@ -611,9 +676,106 @@ body.no-scroll{overflow:hidden}
   </div>
 </div><!-- /view-perf -->
 
+<div id="view-hyrox" style="display:none">
+  <div class="hx">
+    <div class="hx-top">
+      <div class="hx-intro">
+        Prépa <b>HYROX Doubles Mixte Open</b> : 21 semaines, du lundi 30 novembre au dimanche 25 avril. Objectif : <b>finir fort</b>, pas battre un record. 4 séances par semaine en plus du padel : <b>A</b> force jambes + sled, <b>B</b> course, <b>C</b> hybride Hyrox, <b>D</b> endurance Z2. Échauffement de 10 à 12 min avant chaque séance. Chaque séance se logge dans ton journal.
+      </div>
+      <div class="hx-countdown" id="hx-countdown"></div>
+    </div>
+
+    <div class="hx-nav">
+      <div class="hx-nav-row">
+        <button class="nav-arrow" id="hx-prev" aria-label="Semaine précédente">&#8249;</button>
+        <select class="wk-jump" id="hx-jump" aria-label="Choisir une semaine"></select>
+        <button class="btn-today" id="hx-today" style="display:none">Cette semaine</button>
+        <button class="nav-arrow" id="hx-next" aria-label="Semaine suivante">&#8250;</button>
+      </div>
+      <div class="nav-progress" id="hx-progress"></div>
+    </div>
+
+    <div id="hx-week"></div>
+
+    <details class="hx-sec">
+      <summary><b>01</b> Stratégie de course</summary>
+      <div class="hx-sec-body">
+        <p>En Doubles Mixte, les deux partenaires bossent aux <b>poids Open Homme</b> : sled push 152 kg, sled pull 103 kg, farmers 2 x 24 kg, lunges 20 kg, wall balls 6 kg (cible 3 m pour toi, 2,70 m pour elle). Principe central : <b>relais courts, on change avant que ça brûle</b>.</p>
+        <div class="hx-table-wrap"><table class="hx-table">
+          <thead><tr><th>Station</th><th>Volume</th><th>Répartition</th><th>Pourquoi</th></tr></thead>
+          <tbody>
+            <tr><td>SkiErg</td><td>1000 m</td><td>4 x 250 m alternés, ou toi 600 / elle 400</td><td>Ton point fort</td></tr>
+            <tr><td>Sled push</td><td>50 m (4 longueurs)</td><td>Toi 2 à 3 longueurs, elle 1 à 2</td><td>152 kg : la station la plus dure pour elle</td></tr>
+            <tr><td>Sled pull</td><td>50 m (4 longueurs)</td><td>Changement à chaque longueur</td><td>Dos et bras, moins de lactique cuisses</td></tr>
+            <tr><td>Burpee broad jumps</td><td>80 m</td><td>Elle en prend plus (ex. 50/30)</td><td>Tu économises tes cuisses</td></tr>
+            <tr><td>Rameur</td><td>1000 m</td><td>4 x 250 m, ou toi 600 / elle 400</td><td>Point fort</td></tr>
+            <tr><td>Farmers carry</td><td>200 m</td><td>Changement tous les 50 m</td><td>Grip, peu coûteux en cuisses</td></tr>
+            <tr><td>Sandbag lunges</td><td>100 m</td><td>Changement tous les 10 m</td><td>La clé : séries courtes = pas d'accumulation</td></tr>
+            <tr><td>Wall balls</td><td>100 reps</td><td>Séries de 10 alternées</td><td>Jamais à l'échec</td></tr>
+          </tbody>
+        </table></div>
+        <h4>Pacing</h4>
+        <ul>
+          <li>Runs 1 à 6 : 5:45 à 6:00/km, calé sur la plus lente des deux. Aucun km sous 5:30.</li>
+          <li>Run 7 (avant les lunges) : le plus lent, 6:00 à 6:15/km.</li>
+          <li>Run 8 et wall balls : tout ce qui reste.</li>
+          <li>Qui démarre chaque station se décide pendant le run d'avant.</li>
+          <li>Personne ne va à l'échec : une série cassée coûte 20 à 30 s, un changement prévu 2 s.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="hx-sec">
+      <summary><b>02</b> Cuisses qui brûlent</summary>
+      <div class="hx-sec-body">
+        <p>Sled et lunges font travailler tes cuisses proche de leur max. Le levier le plus rentable : <b>monter ce max</b>, pas faire plus de cardio.</p>
+        <ol>
+          <li><b>Plafond de force</b> : +15 à 20 % au squat et les 20 kg du sandbag deviennent une part plus faible de ta capacité.</li>
+          <li><b>Endurance locale</b> : lunges longs, chaise contre le mur, step-ups. On progresse en volume plus qu'en charge.</li>
+          <li><b>Base aérobie</b> : le Z2 aide à recycler le lactate. Ne saute pas D.</li>
+        </ol>
+        <h4>Technique</h4>
+        <ul>
+          <li><b>Lunges</b> : sandbag haut sur les trapèzes, buste droit, genou arrière qui frôle le sol, poussée dans le talon avant, une respiration par pas.</li>
+          <li><b>Sled push</b> : bras tendus, corps à 45 degrés, petits pas rapides, jamais d'arrêt en milieu de longueur.</li>
+          <li><b>Sled pull</b> : tirage dos et bras, pas arrière courts.</li>
+          <li><b>Wall balls</b> : squat contrôlé, lancer avec les jambes, séries de 10.</li>
+        </ul>
+        <h4>Nutrition</h4>
+        <ul>
+          <li>Protéines 1,6 à 2 g/kg/jour, glucides autour des séances A et C. Sans ça, la force ne monte pas.</li>
+          <li>Jour J : glucides 3 h avant, café seulement si testé, gel ou boisson à mi-course. Rien de nouveau.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="hx-sec" open>
+      <summary><b>03</b> Benchmarks</summary>
+      <div class="hx-sec-body">
+        <p>Tests en <b>S1</b> (30 nov), <b>S9</b> (25 janv) et <b>S16</b> (15 mars). Chaque test garde le même identifiant : ton PR et ta progression s'affichent tout seuls. Indicateur clé : le <b>nombre d'arrêts</b> sur les lunges, à noter dans les remarques. Si en S9 le sled push prend plus de 3 arrêts, ajoute une 2e séance sled courte à la place de D.</p>
+        <div class="hx-bgrid" id="hx-tests-grid"></div>
+      </div>
+    </details>
+
+    <details class="hx-sec">
+      <summary><b>04</b> Jour J</summary>
+      <div class="hx-sec-body">
+        <ul>
+          <li>Répartition figée après la simulation du 20 mars, et plus touchée.</li>
+          <li>Ordre : SkiErg, sled push, sled pull, burpee broad jumps, rameur, farmers carry, sandbag lunges, wall balls.</li>
+          <li>Run 1 trop rapide = erreur n°1 en doubles. C'est la plus lente des deux qui donne l'allure.</li>
+          <li>Chaussures de course déjà testées sur sled.</li>
+          <li>Mots-clés convenus pour les changements : "switch", "encore 5".</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div><!-- /view-hyrox -->
+
 <div class="tooltip" id="tt"></div>
 
 <footer>
+  <b>Hyrox</b> : prépa Doubles Mixte Open, 21 semaines du 30 novembre 2026 au 25 avril 2027.<br><br>
   <b>Programmation Souhail CrossFit — 24 semaines</b>, recalées à partir du lundi 31 août 2026.<br>
   Contenu repris des cycles CFO 41, 43, 44, 46, 49 et 50 (2019–2020), remis au propre et enchaînés en continu. Semaine vide du cycle CFO 43 retirée ; jours fériés et vacances d'origine marqués comme repos.<br><br>
   <b>Séances récupérées</b> — 63 séances réelles retranscrites depuis des photos de tableau et des captures d'app. Archive fidèle (partner WOD, séances anneaux/corde conservées telles quelles). WOD incomplets laissés en l'état.
@@ -917,14 +1079,14 @@ function openModal(id){
   if(!modal) buildModalShell();
   curId=id; curMood=''; editingTs=null;
   const meta=WOD_REG[id]||{title:id,formats:[],movements:[],source:''};
-  modal.querySelector('#lm-kick').textContent=(meta.source==='recov'?'Séance récupérée':(meta.source==='prog'?'Programmation':'WOD'))+' · '+id;
+  modal.querySelector('#lm-kick').textContent=(meta.source==='recov'?'Séance récupérée':(meta.source==='prog'?'Programmation':(meta.source==='hyrox'?'Hyrox':'WOD')))+' · '+id;
   modal.querySelector('#lm-ttl').textContent=meta.title||id;
   modal.querySelector('#lm-meta').textContent=(meta.formats||[]).join(' · ')+(meta.movements&&meta.movements.length?'  —  '+meta.movements.join(', '):'');
   modal.querySelector('#lm-date').value=todayISO();
   modal.querySelector('#lm-notes').value='';
   modal.querySelector('#lm-scaled').checked=false;
   modal.querySelectorAll('#lm-mood button').forEach(x=>x.classList.remove('on'));
-  setType(guessType(meta.formats));
+  setType(meta.scoreType||guessType(meta.formats));
   chargesHTML(meta.movements);
   renderHist(id);
   modal.querySelector('#lm-save').textContent='Enregistrer';
@@ -1089,7 +1251,7 @@ function deleteEntry(id, ts){
   modal.querySelector('#lm-date').value=todayISO();
   modal.querySelector('#lm-notes').value=''; modal.querySelector('#lm-scaled').checked=false;
   curMood=''; modal.querySelectorAll('#lm-mood button').forEach(x=>x.classList.remove('on'));
-  const meta=WOD_REG[id]; setType(guessType(meta?meta.formats:[]));
+  const meta=WOD_REG[id]; setType((meta&&meta.scoreType)||guessType(meta?meta.formats:[]));
   renderHist(id); refreshVisibleCTAs();
   if(window.renderJournalIfActive) window.renderJournalIfActive();
   toast('Séance supprimée');
@@ -1169,7 +1331,7 @@ function renderJournal(){
   }
 
   if(!ids.length){
-    root.innerHTML='<div class="jr-empty"><div class="big">Journal vide</div>Ouvre un WOD (Programmation ou Séances récupérées) et clique « Lancer ce WOD » pour enregistrer ton premier score.</div>';
+    root.innerHTML='<div class="jr-empty"><div class="big">Journal vide</div>Ouvre un WOD (Programmation, Séances récupérées ou Hyrox) et clique « Lancer ce WOD » pour enregistrer ton premier score.</div>';
     return;
   }
 
@@ -1190,7 +1352,7 @@ function renderJournal(){
   if(!cards.length){ root.innerHTML='<div class="jr-empty">Aucun WOD ne correspond à la recherche.</div>'; return; }
 
   root.innerHTML=cards.map(c=>{
-    const srcLabel=c.meta.source==='recov'?c.id:(c.meta.source==='prog'?'Prog':c.id);
+    const srcLabel=c.meta.source==='recov'?c.id:(c.meta.source==='prog'?'Prog':(c.meta.source==='hyrox'?'Hyrox':c.id));
     const bestSc=c.best?fmtScore(c.best):'';
     const bestLine=c.best
       ? '<div class="jc-best"><span class="sc">'+(bestSc||'—')+'</span><span class="dt">PR · '+fmtDate(c.best.ts)+(c.best.mood?' '+c.best.mood:'')+'</span></div>'
@@ -2030,8 +2192,264 @@ document.getElementById('rv-clear').addEventListener('click',()=>{
   rvRender();
 });
 
+/* ==================== VUE HYROX ====================
+   Prépa Hyrox Doubles Mixte Open, 21 semaines.
+   Départ lundi 30 nov 2026, course dimanche 25 avril 2027.
+   Les séances se loggent dans le journal (ids "hyrox:Sxx:A").
+==================================================== */
+(function(){
+"use strict";
+
+const HX_START = new Date(2026,10,30,12,0,0);   // lundi 30 novembre 2026
+const HX_RACE  = new Date(2027,3,25,12,0,0);    // dimanche 25 avril 2027
+const HX_WEEKS = 21;
+const DELOAD = new Set([4,9,14,17]);
+const MOIS = ['janv','fév','mars','avril','mai','juin','juil','août','sept','oct','nov','déc'];
+const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+
+function hxEsc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function fmtD(d){return d.getDate()+' '+MOIS[d.getMonth()];}
+function pad(n){return String(n).padStart(2,'0');}
+
+const BLOCS = [
+  {n:1,name:'Fondations',from:1,to:6,goal:'Force jambes, base aérobie, tolérance aux lunges'},
+  {n:2,name:'Force-endurance',from:7,to:12,goal:'Poids de course, relais 1:1, course compromise'},
+  {n:3,name:'Spécifique',from:13,to:19,goal:'Simulations, allure, travail avec ta partenaire'},
+  {n:4,name:'Affûtage',from:20,to:21,goal:'Arriver frais'}
+];
+function blocOf(w){return BLOCS.find(b=>w>=b.from&&w<=b.to);}
+
+/* ---------- benchmarks : même id à chaque test, le PR se suit tout seul ---------- */
+const TESTS = [
+  {id:'hyrox:test:5k',    title:'Test 5 km course',                 type:'time', mv:['Run'], def:'5 km à fond, sur route plate ou tapis à 1 %. Référence de départ : 25:00.'},
+  {id:'hyrox:test:lunges',title:'Test 100 m sandbag lunges 20 kg',  type:'time', mv:['Sandbag Lunges'], def:'Solo, chrono. Note le nombre d\'arrêts dans les remarques : c\'est l\'indicateur clé.'},
+  {id:'hyrox:test:sled',  title:'Test sled push 50 m à 152 kg',     type:'time', mv:['Sled Push'], def:'Solo, 4 longueurs de 12,5 m, chrono. Note les arrêts. Pas de sled : note la charge et le substitut utilisé.'},
+  {id:'hyrox:test:wb',    title:'Test 100 wall balls 6 kg',         type:'time', mv:['Wall Ball'], def:'Cible 3 m. Chrono et découpage des séries dans les remarques.'},
+  {id:'hyrox:test:demi',  title:'Demi-simulation doubles',          type:'time', mv:['Run','Ski Erg','Sled Push','Sled Pull','Burpee Broad Jump'], def:'4 x (1 km + station) : ski, sled push, sled pull, burpee broad jumps. En doubles si possible.'},
+  {id:'hyrox:test:sim',   title:'Simulation complète doubles',      type:'time', mv:['Run','Ski Erg','Sled Push','Sled Pull','Burpee Broad Jump','Row','Farmers Carry','Sandbag Lunges','Wall Ball'], def:'Format course complet avec ta partenaire, poids réels. Note tes splits lunges, sled et wall balls.'},
+  {id:'hyrox:race',       title:'HYROX Doubles Mixte Open',         type:'time', mv:[], def:'Le jour J. Temps officiel.'}
+];
+const TEST_BY_ID = {}; TESTS.forEach(t=>TEST_BY_ID[t.id]=t);
+
+/* ---------- séances ---------- */
+/* chaque séance : k, day (0 = lundi), kind (force|run|hyb|z2|test|race), title, parts [[label,txt]], mv, type, tests[] */
+function S(k,day,kind,title,parts,mv,type,tests){return {k,day,kind,title,parts,mv:mv||[],type:type||'free',tests:tests||[]};}
+
+const TESTS_STATIONS = S('A',0,'test','Tests stations',[
+  ['Format','3 tests solo, 10 min de récup entre chaque :\n1. 100 m sandbag lunges 20 kg\n2. Sled push 50 m à 152 kg (sled compris)\n3. 100 wall balls 6 kg, cible 3 m'],
+  ['À noter','Chrono + nombre d\'arrêts pour chaque test. C\'est le nombre d\'arrêts sur les lunges qui compte le plus.']
+],['Sandbag Lunges','Sled Push','Wall Ball'],'free',['hyrox:test:lunges','hyrox:test:sled','hyrox:test:wb']);
+
+const TEST_5K = S('B',1,'test','Test 5 km',[
+  ['Format','Échauffement 10 min + 3 accélérations, puis 5 km à fond. Plat ou tapis à 1 %.'],
+  ['Référence','Départ : 25:00 (5:00/km).']
+],['Run'],'time',['hyrox:test:5k']);
+
+function bloc1(w){
+  const sb = w<=2?'10 kg':(w<=4?'15 kg':'20 kg');
+  const A = S('A',0,'force','Force jambes + sled',[
+    ['Force', 'Back squat 5 x 5 à RPE 7'+(w===1?' (trouve ta charge de travail)':' (+2,5 kg vs la semaine dernière si toutes les reps étaient propres)')],
+    ['Accessoires','Soulevé de terre roumain 4 x 8\nFentes bulgares 3 x 10 par jambe, descente en 3 s'],
+    ['Sled','Sled push lourd 6 x 15 m, plus lourd que la course si possible, pas lents, récup 90 s'],
+    ['Gainage','3 x 40 s']
+  ],['Back Squat','Romanian Deadlift','Bulgarian Split Squat','Sled Push'],'load');
+  const B = (w%2===1)
+    ? S('B',1,'run','Course : 800 m',[['Fractionné','6 x 800 m à 4:45/km, récup 2 min en marchant'],['Retour au calme','10 min facile']],['Run'],'free')
+    : S('B',1,'run','Course : seuil',[['Seuil','3 x 2 km à 5:10/km, récup 2 min'],['Retour au calme','10 min facile']],['Run'],'free');
+  const C = S('C',3,'hyb','Hybride : EMOM lunges',[
+    ['EMOM 24 min (6 tours)','Min 1 : 12 walking lunges sandbag '+sb+'\nMin 2 : 15 wall balls 6 kg\nMin 3 : 250 m rameur ou ski\nMin 4 : repos'],
+    ['Finisher','3 x 45 s de chaise contre le mur, récup 45 s']
+  ],['Sandbag Lunges','Wall Ball','Row'],'free');
+  const D = (w%2===1)
+    ? S('D',5,'z2','Endurance Z2',[['Z2','45-50 min de course à allure conversation, 6:20 à 6:45/km. Respiration nasale possible.']],['Run'],'free')
+    : S('D',5,'z2','Endurance Z2 mixte',[['Z2','20 min de course + 20 min ski/rameur en alternance, allure conversation.']],['Run','Ski Erg','Row'],'free');
+  if(w===1) return [A,TEST_5K,Object.assign({},TESTS_STATIONS,{k:'C',day:3}),D];
+  return [A,B,C,D];
+}
+
+function bloc2(w){
+  const tours = w<=8?4:(w===9?3:(w<=11?5:4));
+  const A = S('A',0,'force','Force + sled poids de course',[
+    ['Force','Front squat 4 x 6 à RPE 7-8\nStep-ups lestés 3 x 8 par jambe'],
+    ['Sled','Sled push 152 kg 8 x 12,5 m, récup = temps d\'effort (comme un relais)\nSled pull 103 kg 6 x 12,5 m'],
+    ['Grip','Farmers carry 2 x 24 kg, 4 x 50 m']
+  ],['Front Squat','Step-ups','Sled Push','Sled Pull','Farmers Carry'],'load');
+  const B = S('B',1,'run','Course compromise',[
+    [tours+' tours, récup 2 min','1 km à 5:30/km\n25 m sandbag lunges 20 kg\n20 wall balls 6 kg'],
+    ['Objectif','Garder 5:30/km sur chaque km malgré les jambes chargées.']
+  ],['Run','Sandbag Lunges','Wall Ball'],'time');
+  const C = S('C',3,'hyb','Relais 1:1',[
+    ['Lunges','10 tours : 10 m de sandbag lunges 20 kg, puis repos égal au temps d\'effort'],
+    ['Wall balls','10 x 10 wall balls 6 kg, une série toutes les 40 s'],
+    ['Rameur','1000 m à allure course'],
+    ['Avec ta partenaire','Dès que possible, en vrai "tu vas, je vais" : le repos, c\'est son tour.']
+  ],['Sandbag Lunges','Wall Ball','Row'],'free');
+  const D = S('D',5,'z2','Endurance Z2',[['Z2','50-60 min à allure conversation, 6:20 à 6:45/km.']],['Run'],'free');
+  if(w===9) return [TESTS_STATIONS,TEST_5K,C,D];
+  if(w===12) return [A,B,S('C',3,'test','Demi-simulation doubles',[
+    ['Format','4 x (1 km + station), avec ta partenaire si possible :\nSkiErg 1000 m\nSled push 50 m (152 kg)\nSled pull 50 m (103 kg)\nBurpee broad jumps 80 m'],
+    ['Répartition','Celle de la stratégie de course. Note ce qui a coincé.']
+  ],['Run','Ski Erg','Sled Push','Sled Pull','Burpee Broad Jump'],'time',['hyrox:test:demi']),D];
+  return [A,B,C,D];
+}
+
+function bloc3(w){
+  const A = S('A',0,'force','Force + sled',[
+    ['Force','Back squat 3 x 5, maintien, pas de record'],
+    ['4 tours','500 m de course\n25 m sled push (152 kg)\n25 m sled pull (103 kg)']
+  ],['Back Squat','Run','Sled Push','Sled Pull'],'load');
+  const B = (w%2===1)
+    ? S('B',1,'run','Course : 1 km',[['Fractionné','5 x 1 km à 5:15/km, récup 90 s'],['Retour au calme','10 min facile']],['Run'],'free')
+    : S('B',1,'run','Course : Roxzone',[['8 x 1 km','À 5:45/km (allure course), avec 1 min de station entre chaque km, en rotation :\n20 wall balls / 20 m de lunges / 250 m de rameur']],['Run','Wall Ball','Sandbag Lunges','Row'],'time');
+  const C = (w%2===1)
+    ? S('C',3,'hyb','Simulation : 1re moitié',[['Format','1 km de course avant chaque station :\nSkiErg 1000 m\nSled push 50 m\nSled pull 50 m\nBurpee broad jumps 80 m'],['Avec ta partenaire','Au moins une semaine sur deux, en relais réels.']],['Run','Ski Erg','Sled Push','Sled Pull','Burpee Broad Jump'],'time')
+    : S('C',3,'hyb','Simulation : 2e moitié',[['Format','1 km de course avant chaque station :\nRameur 1000 m\nFarmers carry 200 m (2 x 24 kg)\nSandbag lunges 100 m (20 kg)\nWall balls 100 (6 kg)'],['Avec ta partenaire','Au moins une semaine sur deux, en relais réels.']],['Run','Row','Farmers Carry','Sandbag Lunges','Wall Ball'],'time');
+  const D = S('D',5,'z2','Endurance Z2',[['Z2','60-75 min à allure conversation, 6:20 à 6:45/km.']],['Run'],'free');
+  if(w===16) return [A,TEST_5K,S('C',3,'z2','Rappel léger',[['Facile','30 min de course facile + 2 x 10 m de lunges à vide. On garde des jambes pour samedi.']],['Run'],'free'),
+    S('D',5,'test','Simulation complète doubles',[
+      ['Format','Course complète avec ta partenaire, poids réels :\n8 x (1 km + station) : ski, sled push, sled pull, burpee broad jumps, rameur, farmers, lunges, wall balls'],
+      ['À la fin','Fige la répartition des stations. Note tes splits lunges, sled et wall balls.']
+    ],['Run','Ski Erg','Sled Push','Sled Pull','Burpee Broad Jump','Row','Farmers Carry','Sandbag Lunges','Wall Ball'],'time',['hyrox:test:sim'])];
+  return [A,B,C,D];
+}
+
+function bloc4(w){
+  if(w===20) return [
+    S('A',0,'force','Force réduite + sled',[['Force','Back squat 2 x 5'],['Sled','4 longueurs de sled push à 152 kg']],['Back Squat','Sled Push'],'load'),
+    S('B',1,'run','Course : allure course',[['Allure','4 x 1 km à 5:45/km, récup 1 min']],['Run'],'free'),
+    S('C',3,'hyb','Mini-simulation',[['Relais','4 stations en relais avec ta partenaire, 500 m de course entre chaque : ski, sled push, lunges, wall balls']],['Run','Ski Erg','Sled Push','Sandbag Lunges','Wall Ball'],'free'),
+    S('D',5,'z2','Endurance facile',[['Z2','40 min à allure conversation.']],['Run'],'free')
+  ];
+  return [
+    S('A',0,'z2','Réveil',[['Facile','20 min de footing + 3 x 10 m de lunges légers']],['Run'],'free'),
+    S('B',2,'run','Rappel allure',[['Allure','3 x 1 km à allure course + 3 longueurs de sled']],['Run','Sled Push'],'free'),
+    S('C',4,'z2','Activation',[['15 min','Footing léger, mobilité hanches, 3 accélérations. Samedi : repos ou marche.']],['Run'],'free'),
+    S('J',6,'race','Jour J',[
+      ['Avant','Repas riche en glucides 3 h avant. Échauffement 15-20 min : 8 min de footing, mobilité hanches, 2 x 10 m de lunges à vide, 3 accélérations.'],
+      ['Pendant','Runs 1 à 6 : 5:45 à 6:00/km, calés sur ta partenaire. Run 7 le plus lent. On change avant que ça brûle.']
+    ],[],'time',['hyrox:race'])
+  ];
+}
+
+function weekSessions(w){
+  const b=blocOf(w).n;
+  return b===1?bloc1(w):b===2?bloc2(w):b===3?bloc3(w):bloc4(w);
+}
+function logId(w,s){return 'hyrox:S'+pad(w)+':'+s.k;}
+
+const KIND_LBL={force:'Force',run:'Course',hyb:'Hybride',z2:'Endurance',test:'Test',race:'Course'};
+const KIND_CLS={force:'d-halt',run:'d-met',hyb:'d-gym',z2:'d-open',test:'hx-test',race:'hx-test'};
+
+/* enregistrement de toutes les séances pour que le journal ait les bons titres */
+function registerAll(){
+  if(!window.CFLog) return;
+  for(let w=1;w<=HX_WEEKS;w++){
+    weekSessions(w).forEach(s=>{
+      window.CFLog.registerWod({id:logId(w,s),title:'Hyrox S'+w+' '+s.k+' · '+s.title,formats:[KIND_LBL[s.kind]],movements:s.mv,source:'hyrox',scoreType:s.type});
+    });
+  }
+  TESTS.forEach(t=>window.CFLog.registerWod({id:t.id,title:t.title,formats:['Benchmark Hyrox'],movements:t.mv,source:'hyrox',scoreType:t.type}));
+}
+
+/* ---------- semaine courante ---------- */
+function todayNoon(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12,0,0);}
+function currentWeek(){
+  const diff=Math.floor((todayNoon()-HX_START)/86400000);
+  if(diff<0) return 1;
+  return Math.min(HX_WEEKS,Math.floor(diff/7)+1);
+}
+const hx={week:currentWeek()};
+
+function ctaFor(id){
+  return window.CFLog?'<div data-cta-for="'+id+'">'+window.CFLog.ctaHTML(id)+'</div>':'';
+}
+
+function sessionCard(w,s,monday){
+  const date=addDays(monday,s.day);
+  const isToday=date.getTime()===todayNoon().getTime();
+  const id=logId(w,s);
+  const parts=s.parts.map(([l,t])=>'<div class="sec'+(l==='Format'||l==='Force'||l==='Fractionné'||l==='Seuil'||/tours|EMOM|x 1 km/.test(l)?' rx':'')+'"><div class="sec-label">'+hxEsc(l)+'</div><div class="sec-txt">'+hxEsc(t)+'</div></div>').join('');
+  const deload=DELOAD.has(w)&&s.kind!=='test'?'<div class="hx-deload-note">Semaine allégée : retire environ 40 % des séries ou des tours, garde les mêmes charges et allures.</div>':'';
+  const tests=s.tests.length?'<div class="hx-tests">'+s.tests.map(tid=>'<div class="hx-test-line"><div class="hx-test-name">'+hxEsc(TEST_BY_ID[tid].title)+'</div>'+ctaFor(tid)+'</div>').join('')+'</div>':'';
+  const mainCta=s.tests.length?'':ctaFor(id);
+  return '<div class="card hx-card'+(isToday?' today':'')+'">'
+    +'<div class="card-top">'
+      +'<div class="card-day"><span class="dn">'+JOURS[s.day]+'</span><span class="dd">'+fmtD(date)+'</span></div>'
+      +'<div class="hx-sk"><span class="hx-k">'+hxEsc(s.k)+'</span><span class="card-title hx-ttl">'+hxEsc(s.title)+'</span></div>'
+      +'<div class="disc-tags"><span class="dtag '+KIND_CLS[s.kind]+'">'+KIND_LBL[s.kind]+'</span></div>'
+    +'</div>'
+    +'<div class="card-body">'+deload+parts+'</div>'
+    +tests+mainCta
+  +'</div>';
+}
+
+function render(){
+  const root=document.getElementById('hx-week'); if(!root) return;
+  const w=hx.week, b=blocOf(w);
+  const monday=addDays(HX_START,(w-1)*7);
+  const sunday=addDays(monday,6);
+  const curW=currentWeek();
+  const started=todayNoon()>=HX_START;
+
+  /* compte à rebours */
+  const jr=Math.round((HX_RACE-todayNoon())/86400000);
+  const cd=document.getElementById('hx-countdown');
+  if(cd) cd.innerHTML = jr>0 ? '<span class="n">J-'+jr+'</span><span class="l">avant la course · dim 25 avril</span>'
+                             : (jr===0?'<span class="n">Jour J</span><span class="l">bonne course</span>':'<span class="n">Terminé</span><span class="l">course passée</span>');
+
+  /* nav */
+  document.getElementById('hx-prev').disabled=(w<=1);
+  document.getElementById('hx-next').disabled=(w>=HX_WEEKS);
+  document.getElementById('hx-jump').value=String(w);
+  document.getElementById('hx-today').style.display=(w!==curW)?'':'none';
+  document.getElementById('hx-progress').innerHTML=Array.from({length:HX_WEEKS},(_,i)=>{
+    const n=i+1, cls=['pdot','hx-b'+blocOf(n).n];
+    if(n<curW&&started) cls.push('done');
+    if(n===w) cls.push('current');
+    if(DELOAD.has(n)) cls.push('hx-dl');
+    return (n>1&&blocOf(n).n!==blocOf(n-1).n?'<span class="cycle-sep"></span>':'')+'<button class="'+cls.join(' ')+'" data-hxw="'+n+'" aria-label="Semaine '+n+'"></button>';
+  }).join('');
+
+  const head='<div class="hx-whead">'
+    +'<div class="hx-wnum">S'+w+'<span>/'+HX_WEEKS+'</span></div>'
+    +'<div class="hx-wmeta"><div class="hx-wbloc">Bloc '+b.n+' · '+hxEsc(b.name)+(DELOAD.has(w)?' <span class="hx-badge">Allégée</span>':'')+(w===curW&&started?' <span class="hx-badge on">Cette semaine</span>':'')+'</div>'
+    +'<div class="hx-wdates">'+fmtD(monday)+' au '+fmtD(sunday)+' · '+hxEsc(b.goal)+'</div></div>'
+  +'</div>';
+  const pre=(!started&&w===1)?'<div class="hx-info">La prépa démarre le lundi 30 novembre.</div>':'';
+  root.innerHTML=head+pre+'<div class="hx-days">'+weekSessions(w).map(s=>sessionCard(w,s,monday)).join('')+'</div>'
+    +(w<21?'<div class="hx-foot-note">Padel : jamais la veille de A ou C. S\'il bouge, déplace B, pas A. Semaine chargée : garde A, B et C, saute D.</div>':'');
+}
+
+function go(w){hx.week=Math.max(1,Math.min(HX_WEEKS,w));render();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderStatic(){
+  const tb=document.getElementById('hx-tests-grid');
+  if(tb) tb.innerHTML=TESTS.map(t=>'<div class="hx-bcard"><div class="hx-bt">'+hxEsc(t.title)+'</div><div class="hx-bd">'+hxEsc(t.def)+'</div>'+ctaFor(t.id)+'</div>').join('');
+}
+
+function init(){
+  const sel=document.getElementById('hx-jump'); if(!sel) return;
+  sel.innerHTML=Array.from({length:HX_WEEKS},(_,i)=>{
+    const n=i+1, m=addDays(HX_START,i*7);
+    return '<option value="'+n+'">S'+n+' · '+fmtD(m)+' · Bloc '+blocOf(n).n+(DELOAD.has(n)?' (allégée)':'')+'</option>';
+  }).join('');
+  sel.addEventListener('change',e=>go(Number(e.target.value)));
+  document.getElementById('hx-prev').onclick=()=>go(hx.week-1);
+  document.getElementById('hx-next').onclick=()=>go(hx.week+1);
+  document.getElementById('hx-today').onclick=()=>go(currentWeek());
+  document.getElementById('hx-progress').addEventListener('click',e=>{const b=e.target.closest('[data-hxw]');if(b)go(Number(b.getAttribute('data-hxw')));});
+  registerAll();
+  renderStatic();
+  render();
+}
+
+window.CFHyrox={init,render:function(){render();renderStatic();},weekSessions,currentWeek};
+})();
+/* ==================== FIN VUE HYROX ==================== */
+
 /* ---- bascule d'onglets ---- */
-const VIEWS=['prog','recov','journal','perf'];
+const VIEWS=['prog','recov','journal','perf','hyrox'];
 const LS_UI='souhail_cf_ui_v1';
 function switchView(v,silent){
   VIEWS.forEach(k=>{
@@ -2044,6 +2462,7 @@ function switchView(v,silent){
   document.querySelector('.metrics').style.display=(v==='prog')?'':'none';
   if(v==='journal' && window.renderJournal) window.renderJournal();
   if(v==='perf' && window.CFPerf) window.CFPerf.render();
+  if(v==='hyrox' && window.CFHyrox) window.CFHyrox.render();
   try{ localStorage.setItem(LS_UI,JSON.stringify({tab:v})); }catch(e){}
   if(!silent) window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2054,6 +2473,7 @@ rvRender();
 
 if(window.initJournalControls) window.initJournalControls();
 if(window.CFPerf) window.CFPerf.init();
+if(window.CFHyrox) window.CFHyrox.init();
 
 /* on rouvre sur le dernier onglet consulte ; la semaine, elle, repart sur aujourd'hui */
 try{
