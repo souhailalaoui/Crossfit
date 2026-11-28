@@ -705,6 +705,80 @@ body.no-scroll{overflow:hidden}
 .tm-card-b .tm-start.sm{flex:1 1 100%}
 .tm-card-b .hp-ghost{flex:1}
 button{-webkit-tap-highlight-color:transparent}
+/* ===== TIMER option 1 : tuiles widget ===== */
+.tm{padding-top:14px}
+.tm-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tm-tile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:22px;padding:14px;height:112px;border:1px solid color-mix(in srgb,var(--mc) 22%,transparent);background:linear-gradient(155deg,var(--g1) 0%,var(--g2) 75%);color:#F4F6F2;display:flex;flex-direction:column;justify-content:space-between;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s,border-color .15s}
+.tm-tile.on{border:1.5px solid var(--mc);box-shadow:0 0 30px color-mix(in srgb,var(--mc) 28%,transparent)}
+.tm-tile:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
+.tm-tile-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tm-tile-h b{font-size:16px;font-weight:700}
+.tm-tile-h em{font-style:normal;font-size:12px;color:var(--mc);white-space:nowrap}
+.tm-tile-s{font-size:11.5px;color:var(--tc)}
+.tm-viz-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);position:relative}
+.tm-viz-bar i{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:3px}
+.tm-viz-cols{display:flex;gap:4px;height:24px}
+.tm-viz-cols i{flex:1;border-radius:3px}
+.tm-viz-tab{display:flex;gap:3px;align-items:center;height:24px}
+.tm-viz-tab i.w{flex:2;height:14px;border-radius:3px}
+.tm-viz-tab i.r{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.tm-cfg2{border-radius:24px;padding:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px}
+.tm-steps{display:grid;gap:8px}
+.tm-cfg2 .tm-step{border:none;border-radius:18px;padding:10px 8px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;gap:6px}
+.tm-cfg2 .tm-step-l{font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#8C9488}
+.tm-cfg2 .tm-val{min-width:0;border:none;padding:0;font-size:30px;font-weight:300;line-height:1}
+.tm-cfg2 .tm-val small{font-size:12px}
+.tm-cfg2 .tm-step-c{display:flex;gap:6px}
+.tm-cfg2 .tm-pm{width:46px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#F4F6F2;font-size:20px}
+.tm-cfg2 .tm-pm:active{background:var(--accent);color:#060708;border-color:var(--accent)}
+.tm-cfg2 .tm-prep{display:flex;justify-content:space-between;align-items:center;margin:0;font-size:13px;color:#8C9488}
+.tm-prep-c{display:flex;gap:6px}
+.tm-cfg2 .tm-chip{padding:7px 12px}
+.tm-cfg2 .tm-chip.on{background:#F4F6F2;border-color:#F4F6F2}
+.tm-start{display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:12px;padding:7px 7px 7px 24px;border-radius:31px;background:#D7FF3A;color:#060708;box-shadow:0 0 40px rgba(215,255,58,.22);text-transform:none;letter-spacing:0}
+.tm-start-t{display:flex;flex-direction:column}
+.tm-start-t b{font-size:18px;font-weight:700}
+.tm-start-t small{display:block;margin:0;font-size:12px;font-weight:600;color:#2C3A06;opacity:1}
+.tm-start-i{width:48px;height:48px;border-radius:24px;background:#0F1A04;color:#D7FF3A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tm-start.sm{display:flex}
+/* en cours : teinte du mode */
+.tm-run{background:linear-gradient(170deg,var(--g1) 0%,var(--g2) 45%,#060708 100%)}
+.tm-run.rest{background:linear-gradient(170deg,#1b1d1b 0%,#0c0d0c 45%,#060708 100%)}
+.tm-run.prep{background:linear-gradient(170deg,var(--g2) 0%,#060708 60%)}
+.tm-rmode{color:var(--mc)}
+.tm-rlabel{color:var(--mc);letter-spacing:0;font-size:26px}
+.tm-run.rest .tm-rlabel{color:#F4F6F2}
+.tm-rsub{color:var(--tc);font-size:18px}
+.tm-rsub b{color:var(--mc)}
+.tm-rsegs{display:flex;gap:4px;width:min(280px,80%);margin-top:18px;min-height:6px;position:relative}
+.tm-rsegs i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.tm-rsegs i.done{background:var(--mc)}
+.tm-rsegs i.cur{background:var(--mc);opacity:.55}
+.tm-rsegs b{display:block;height:6px;border-radius:3px;background:var(--mc);min-width:6px;box-shadow:0 0 12px var(--mc)}
+.tm-rsegs:has(b){background:rgba(255,255,255,.12);border-radius:3px;height:6px}
+.tm-rinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
+.tm-rinfo:empty{display:none}
+.tm-ri{position:relative;border-radius:20px;padding:12px 14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08)}
+.tm-ri span{display:block;font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#8C9488}
+.tm-ri b{font-size:18px;font-weight:600}
+.tm-ri em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:#060708;background:var(--mc);padding:6px 9px;border-radius:12px}
+.tm-rfoot{flex-direction:column;gap:8px}
+.tm-frow{display:flex;gap:10px}
+.tm-pbig{all:unset;cursor:pointer;flex:1;box-sizing:border-box;height:64px;border-radius:32px;background:var(--mc);color:#060708;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;font-size:19px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.tm-pico{width:48px;height:48px;border-radius:24px;background:rgba(0,0,0,.82);color:var(--mc);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.tm-psm{all:unset;cursor:pointer;flex:1;box-sizing:border-box;height:52px;border-radius:26px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#F4F6F2;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600}
+.tm-undo{height:64px;width:64px;border-radius:32px;background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.16)}
+@media (max-height:760px){
+  .tm{padding-top:6px}
+  .tm-tabs{margin-bottom:10px}
+  .tm-tile{height:86px;padding:11px 12px}
+  .tm-viz-cols,.tm-viz-tab{height:18px}
+  .tm-cfg2{padding:10px;gap:8px}
+  .tm-cfg2 .tm-step{padding:7px 6px;gap:4px}
+  .tm-cfg2 .tm-val{font-size:24px}
+  .tm-cfg2 .tm-pm{height:36px}
+  .tm-start{margin-top:10px}
+}
 
 /* ===== ZONES SURES IPHONE (encoche, Dynamic Island, barre d'accueil) ===== */
 /* bandeau opaque sous l'heure et la batterie : rien ne passe dessous */
@@ -3300,10 +3374,10 @@ window.CFBeep={unlock:audioUnlock,beep};
 
 /* ---------- réglages ---------- */
 const MODES={
-  amrap:{n:'AMRAP',c:'#ffb347',sub:'Autant de tours que possible'},
-  fortime:{n:'For Time',c:'#5ac8fa',sub:'Aussi vite que possible'},
-  emom:{n:'EMOM',c:'#c58bff',sub:'Toutes les minutes'},
-  tabata:{n:'Tabata',c:'#7bd89a',sub:'Travail / récup'}
+  amrap:{n:'AMRAP',c:'#F0A848',g1:'#3B2A14',g2:'#17120C',t:'#C9B69A',sub:'Max de tours'},
+  fortime:{n:'For Time',c:'#5BB8F0',g1:'#12293B',g2:'#0B1217',t:'#9DBACC',sub:'Chrono montant'},
+  emom:{n:'EMOM',c:'#B38BF0',g1:'#2A1C3D',g2:'#110D17',t:'#B8A8CF',sub:'Toutes les minutes'},
+  tabata:{n:'Tabata',c:'#F07A6B',g1:'#431A1A',g2:'#170C0C',t:'#CFA8A3',sub:'Travail / récup'}
 };
 const DEF={mode:'amrap',amrap:{min:12},fortime:{cap:15},emom:{every:60,rounds:10},tabata:{rounds:8,work:20,rest:10},prep:10};
 let S=(function(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(LS_TM)||'{}'));}catch(e){return JSON.parse(JSON.stringify(DEF));}})();
@@ -3319,11 +3393,24 @@ function totalSecs(m){
   if(m==='tabata') return c.rounds*c.work+(c.rounds-1)*c.rest;
 }
 function stepper(key,field,label,val,unit,step,min,max,fmt){
-  return '<div class="tm-step"><div class="tm-step-l">'+label+'</div><div class="tm-step-c">'
-    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="-'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="Moins">&minus;</button>'
+  return '<div class="tm-step"><div class="tm-step-l">'+label+'</div>'
     +'<div class="tm-val">'+(fmt?fmt(val):val)+(unit?'<small>'+unit+'</small>':'')+'</div>'
-    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="Plus">+</button>'
-    +'</div></div>';
+    +'<div class="tm-step-c"><button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="-'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="'+label+' moins">&minus;</button>'
+    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="'+label+' plus">+</button></div></div>';
+}
+function tileViz(k){
+  const c=MODES[k].c;
+  if(k==='amrap') return '<svg width="100%" height="28" viewBox="0 0 140 28" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 22c14 0 14-16 28-16s14 16 28 16 14-16 28-16 14 16 28 16 14-16 24-16" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  if(k==='fortime') return '<div class="tm-viz-bar"><i style="background:linear-gradient(90deg,#2E7FB0,'+c+')"></i></div>';
+  if(k==='emom') return '<div class="tm-viz-cols">'+[1,1,.7,0,0,0].map(o=>'<i style="background:'+(o?c:'rgba(255,255,255,.12)')+';opacity:'+(o||1)+'"></i>').join('')+'</div>';
+  return '<div class="tm-viz-tab">'+[1,0,1,0,1].map(w=>'<i class="'+(w?'w':'r')+'"'+(w?' style="background:'+c+'"':'')+'></i>').join('')+'</div>';
+}
+function tileVal(k){
+  const c=S[k];
+  if(k==='amrap') return c.min+'′';
+  if(k==='fortime') return c.cap?'cap '+c.cap+'′':'sans cap';
+  if(k==='emom') return c.rounds+' × '+mmss(c.every);
+  return c.work+'/'+c.rest;
 }
 function renderTimer(){
   const box=document.getElementById('tm-timer'); if(!box) return;
@@ -3331,13 +3418,15 @@ function renderTimer(){
   let cfg='';
   if(m==='amrap') cfg=stepper('amrap','min','Durée',c.min,'min',1,1,90);
   if(m==='fortime') cfg=stepper('fortime','cap','Temps limite',c.cap,c.cap?'min':'',1,0,120,v=>v||'Aucun');
-  if(m==='emom') cfg=stepper('emom','every','Toutes les',c.every,'',15,15,600,mmss)+stepper('emom','rounds','Pendant',c.rounds,'tours',1,1,60);
+  if(m==='emom') cfg=stepper('emom','every','Toutes les',c.every,'',15,15,600,mmss)+stepper('emom','rounds','Tours',c.rounds,'',1,1,60);
   if(m==='tabata') cfg=stepper('tabata','rounds','Tours',c.rounds,'',1,1,50)+stepper('tabata','work','Travail',c.work,'',5,5,600,mmss)+stepper('tabata','rest','Récup',c.rest,'',5,0,600,mmss);
+  const n=m==='tabata'?3:(m==='emom'?2:1);
   const tot=totalSecs(m);
-  box.innerHTML='<div class="tm-modes">'+Object.keys(MODES).map(k=>'<button class="tm-mode'+(k===m?' on':'')+'" data-tm-mode="'+k+'" style="--mc:'+MODES[k].c+'">'+MODES[k].n+'</button>').join('')+'</div>'
-    +'<div class="tm-cfg" style="--mc:'+M.c+'"><div class="tm-cfg-h">'+E(M.n)+'</div><div class="tm-cfg-s">'+E(M.sub)+'</div>'+cfg
-    +'<div class="tm-prep">Décompte avant départ <button class="tm-chip'+(S.prep===5?' on':'')+'" data-tm-prep="5">5 s</button><button class="tm-chip'+(S.prep===10?' on':'')+'" data-tm-prep="10">10 s</button><button class="tm-chip'+(S.prep===15?' on':'')+'" data-tm-prep="15">15 s</button></div>'
-    +'<button class="tm-start" data-tm-start="1">Démarrer le timer'+(tot?'<small>Temps total : '+mmss2(tot)+'</small>':'<small>Sans limite</small>')+'</button></div>';
+  box.innerHTML='<div class="tm-tiles">'+Object.keys(MODES).map(k=>{const X=MODES[k];return '<button class="tm-tile'+(k===m?' on':'')+'" data-tm-mode="'+k+'" aria-pressed="'+(k===m)+'" style="--mc:'+X.c+';--g1:'+X.g1+';--g2:'+X.g2+';--tc:'+X.t+'">'
+      +'<span class="tm-tile-h"><b>'+X.n+'</b><em>'+E(tileVal(k))+'</em></span>'+tileViz(k)+'<span class="tm-tile-s">'+E(X.sub)+'</span></button>';}).join('')+'</div>'
+    +'<div class="tm-cfg2"><div class="tm-steps" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+cfg+'</div>'
+    +'<div class="tm-prep"><span>Décompte</span><span class="tm-prep-c"><button class="tm-chip'+(S.prep===5?' on':'')+'" data-tm-prep="5">5 s</button><button class="tm-chip'+(S.prep===10?' on':'')+'" data-tm-prep="10">10 s</button><button class="tm-chip'+(S.prep===15?' on':'')+'" data-tm-prep="15">15 s</button></span></div></div>'
+    +'<button class="tm-start" data-tm-start="1"><span class="tm-start-t"><b>Démarrer</b><small>'+E(M.n)+' · '+(tot?mmss2(tot)+' au total':'sans limite')+'</small></span><span class="tm-start-i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
 }
 
 /* ==================== MOTEUR DU TIMER ==================== */
@@ -3354,7 +3443,8 @@ function buildPhases(m,c,prep){
 function buildRunner(){
   runEl=document.createElement('div'); runEl.className='tm-run cf-overlay'; runEl.id='tm-run';
   runEl.innerHTML='<div class="tm-rtop"><button class="hp-x" data-tr="quit" aria-label="Arrêter">&times;</button><div class="tm-rmode" id="tr-mode"></div><div class="tm-wake" id="tr-wake"></div></div>'
-    +'<div class="tm-rmain"><div class="tm-rlabel" id="tr-label"></div><div class="tm-rtime" id="tr-time">0:00</div><div class="tm-rsub" id="tr-sub"></div><div class="tm-rwod" id="tr-wod"></div></div>'
+    +'<div class="tm-rmain"><div class="tm-rlabel" id="tr-label"></div><div class="tm-rtime" id="tr-time">0:00</div><div class="tm-rsub" id="tr-sub"></div><div class="tm-rsegs" id="tr-segs"></div><div class="tm-rwod" id="tr-wod"></div></div>'
+    +'<div class="tm-rinfo" id="tr-info"></div>'
     +'<div class="tm-rfoot" id="tr-foot"></div>';
   document.body.appendChild(runEl);
   runEl.addEventListener('click',e=>{
@@ -3362,8 +3452,8 @@ function buildRunner(){
     const a=b.getAttribute('data-tr');
     if(a==='quit'){ if(R&&!R.done&&R.started&&!confirm('Arrêter le timer ?')) return; stopRun(); }
     else if(a==='pause') togglePause();
-    else if(a==='round'){ R.rounds++; R.splits.push(elapsedWork()); beep(880,.08); paint(); }
-    else if(a==='undo'){ if(R.rounds>0){R.rounds--;R.splits.pop();} paint(); }
+    else if(a==='round'){ R.rounds++; R.splits.push(elapsedWork()); beep(880,.08); paint(); paintFoot(); }
+    else if(a==='undo'){ if(R.rounds>0){R.rounds--;R.splits.pop();} paint(); paintFoot(); }
     else if(a==='finish') finish();
     else if(a==='log') toLog();
     else if(a==='close') stopRun();
@@ -3373,7 +3463,7 @@ function startRun(m,c,ctx){
   audioUnlock();
   if(!runEl) buildRunner();
   R={m,c:JSON.parse(JSON.stringify(c)),phases:buildPhases(m,c,S.prep),i:0,phaseStart:Date.now(),paused:false,pausedAt:0,rounds:0,splits:[],ctx:ctx||null,done:false,started:false,beeped:{},workStart:null};
-  runEl.style.setProperty('--mc',MODES[m].c);
+  runEl.style.setProperty('--mc',MODES[m].c); runEl.style.setProperty('--g1',MODES[m].g1); runEl.style.setProperty('--g2',MODES[m].g2); runEl.style.setProperty('--tc',MODES[m].t);
   runEl.classList.add('open'); document.body.classList.add('no-scroll'); document.body.style.overflow='hidden';
   document.getElementById('tr-mode').textContent=MODES[m].n;
   document.getElementById('tr-wod').innerHTML=ctx&&ctx.text?'<details><summary>Voir le WOD</summary><div>'+E(ctx.text)+'</div></details>':'';
@@ -3410,7 +3500,7 @@ function paint(){
   const p=cur(); if(!p) return;
   const el=phaseElapsed();
   const show=p.up?el:(p.secs-el);
-  document.getElementById('tr-label').textContent=p.kind==='prep'?'Prêt ?':(p.kind==='rest'?'Récup':'Go');
+  document.getElementById('tr-label').textContent=p.kind==='prep'?'Prêt ?':(p.kind==='rest'?'Récup':((R.m==='emom'||R.m==='tabata')?'Travail':'Go'));
   document.getElementById('tr-time').textContent=mmss(p.up?Math.floor(show):Math.ceil(show));
   runEl.classList.toggle('rest',p.kind==='rest'); runEl.classList.toggle('prep',p.kind==='prep'); runEl.classList.toggle('paused',R.paused);
   let sub=p.kind==='prep'?'Départ dans '+Math.ceil(p.secs-el)+' s':E(p.label);
@@ -3418,14 +3508,43 @@ function paint(){
   if(R.m==='fortime'&&p.kind==='work'&&p.secs) sub+=' · reste '+mmss(p.secs-el);
   if(R.paused) sub='En pause · '+sub;
   document.getElementById('tr-sub').innerHTML=sub;
+  paintInfo(p,el);
+}
+function progress(){
+  /* temps écoulé et total hors décompte ; total null = chrono sans fin */
+  let tot=0, done=0;
+  for(let i=1;i<R.phases.length;i++){ const q=R.phases[i]; if(q.secs==null) return null; tot+=q.secs; if(i<R.i) done+=q.secs; }
+  if(R.i>0) done+=Math.min(R.phases[R.i].secs,phaseElapsed());
+  return {tot,done};
+}
+function paintInfo(p,el){
+  const pr=progress();
+  const segs=document.getElementById('tr-segs');
+  const works=R.phases.filter(q=>q.kind==='work');
+  if(segs){
+    if(works.length>1){ const wi=R.phases.slice(0,R.i+1).filter(q=>q.kind==='work').length; segs.innerHTML=works.map((q,i)=>'<i class="'+(i<wi-1||(i===wi-1&&p.kind==='rest')?'done':(i===wi-1&&p.kind==='work'?'cur':''))+'"></i>').join(''); }
+    else segs.innerHTML=pr?'<b style="width:'+Math.round(pr.done/pr.tot*100)+'%"></b>':'';
+  }
+  const nx=R.phases[R.i+1];
+  const next=p.kind==='prep'?(R.phases[1]?(R.phases[1].kind==='rest'?'Récup':'Départ'):'Départ'):(nx?(nx.kind==='rest'?'Récup '+mmss(nx.secs):nx.label):'Fin');
+  const pct=pr?Math.min(100,Math.round(pr.done/pr.tot*100)):null;
+  const info=document.getElementById('tr-info');
+  let first='<div class="tm-ri"><span>Ensuite</span><b>'+E(next)+'</b></div>';
+  if(R.m==='amrap'||R.m==='fortime'){
+    const n=R.splits.length, last=n?R.splits[n-1]-(n>1?R.splits[n-2]:0):null;
+    first='<div class="tm-ri"><span>Dernier tour</span><b>'+(last!=null?mmss(last):'—')+'</b></div>';
+  }
+  if(info) info.innerHTML=first
+    +'<div class="tm-ri"><span>'+(pr?'Restant':'Écoulé')+'</span><b>'+(pr?mmss(Math.ceil(pr.tot-pr.done)):mmss(Math.floor(elapsedWork())))+'</b>'+(pct!=null?'<em>'+pct+' %</em>':'')+'</div>';
 }
 function paintFoot(){
   const p=cur(); const f=document.getElementById('tr-foot');
-  const pause='<button class="hp-ghost" data-tr="pause">'+(R.paused?'Reprendre':'Pause')+'</button>';
+  const ico=R.paused?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   if(R.m==='amrap'||(R.m==='fortime')){
-    f.innerHTML=pause+(R.m==='fortime'?'<button class="hp-ghost" data-tr="finish">Terminé</button>':'')+'<button class="hp-go tm-round" data-tr="round">+1 tour</button>'
-      +'<button class="tm-undo" data-tr="undo" aria-label="Annuler le dernier tour">&#8630;</button>';
-  } else f.innerHTML=pause;
+    f.innerHTML='<div class="tm-frow"><button class="tm-pbig" data-tr="round"><span>+1 tour</span><span class="tm-pico tm-pcount">'+R.rounds+'</span></button>'
+      +'<button class="tm-undo" data-tr="undo" aria-label="Annuler le dernier tour">&#8630;</button></div>'
+      +'<div class="tm-frow"><button class="tm-psm" data-tr="pause">'+ico+(R.paused?'Reprendre':'Pause')+'</button>'+(R.m==='fortime'?'<button class="tm-psm" data-tr="finish">Terminé</button>':'')+'</div>';
+  } else f.innerHTML='<button class="tm-pbig" data-tr="pause"><span>'+(R.paused?'Reprendre':'Pause')+'</span><span class="tm-pico">'+ico+'</span></button>';
 }
 function finish(){
   if(!R) return;
@@ -3439,6 +3558,7 @@ function finish(){
   if(R.m==='fortime') sub=(R.c.cap&&total>=R.c.cap*60-0.5?'Time cap atteint · ':'')+R.rounds+' tour'+(R.rounds>1?'s':'');
   document.getElementById('tr-sub').innerHTML=sub;
   runEl.classList.remove('rest','prep','paused');
+  const sg=document.getElementById('tr-segs'); if(sg) sg.innerHTML=''; const inf=document.getElementById('tr-info'); if(inf) inf.innerHTML='';
   document.getElementById('tr-foot').innerHTML='<button class="hp-ghost" data-tr="close">Fermer</button>'+(R.ctx&&R.ctx.logId?'<button class="hp-go" data-tr="log">Enregistrer dans le journal</button>':'');
   Wake.off();
 }
