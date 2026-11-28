@@ -631,6 +631,81 @@ body.no-scroll{overflow:hidden}
 .hx-nav-row .wk-jump{flex:1 1 0;min-width:0;width:0;text-overflow:ellipsis}
 @media(max-width:560px){.hx-nav-row{gap:7px}.hx-nav-row .btn-today{padding:0 9px;font-size:10.5px;letter-spacing:.4px}.hx-nav-row .nav-arrow{width:38px}}
 
+/* ===== TIMER ===== */
+@media(max-width:700px){.tabbar{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabbar::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;padding:11px 12px}}
+.tm{max-width:640px;margin:0 auto;padding:22px 18px 90px}
+.tm-tabs{margin-bottom:18px}
+.tm-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tm-mode{appearance:none;border:2px solid var(--mc);background:transparent;color:var(--mc);font-family:'Oswald';font-weight:600;font-size:19px;letter-spacing:.8px;text-transform:uppercase;padding:16px 10px;border-radius:40px;cursor:pointer}
+.tm-mode.on{background:var(--mc);color:#000}
+.tm-cfg{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--mc);border-radius:16px;padding:20px 18px}
+.tm-cfg-h{font-family:'Oswald';font-weight:700;font-size:34px;text-align:center;line-height:1;text-transform:uppercase}
+.tm-cfg-s{text-align:center;color:var(--ink2);font-size:14px;margin:6px 0 16px}
+.tm-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.tm-step-l{font-family:'Oswald';font-weight:500;font-size:18px;color:var(--ink)}
+.tm-step-c{display:flex;align-items:center;gap:10px}
+.tm-pm{width:52px;height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:26px;cursor:pointer;line-height:1}
+.tm-pm:active{background:var(--mc);color:#000}
+.tm-val{min-width:96px;text-align:center;font-family:'Oswald';font-weight:700;font-size:34px;color:var(--ink);border:2px solid var(--mc);border-radius:14px;padding:4px 8px;line-height:1.15}
+.tm-val small{font-size:13px;color:var(--ink3);margin-left:4px;font-weight:500}
+.tm-prep{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px;font-size:12.5px;color:var(--ink3)}
+.tm-chip{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink2);font-family:'Archivo';font-weight:600;font-size:13px;padding:8px 13px;border-radius:20px;cursor:pointer}
+.tm-chip.on{background:var(--accent);color:#000;border-color:var(--accent)}
+.tm-start{appearance:none;display:block;width:100%;margin-top:16px;border:none;background:var(--mc);color:#000;font-family:'Oswald';font-weight:700;font-size:21px;letter-spacing:.8px;text-transform:uppercase;padding:16px;border-radius:40px;cursor:pointer;line-height:1.15}
+.tm-start small{display:block;font-family:'Archivo';font-weight:600;font-size:12px;letter-spacing:0;text-transform:none;margin-top:3px;opacity:.75}
+.tm-start.sm{width:auto;flex:1;font-size:16px;padding:13px 14px;margin-top:0}
+.tm-note{margin-top:22px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+/* runner */
+.tm-run{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden;transition:background .3s}
+.tm-run.open{display:flex}
+.tm-run.rest{background:#0d1a12}
+.tm-run.prep{background:#14120a}
+.tm-rtop{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.tm-rmode{flex:1;text-align:center;font-family:'Oswald';font-weight:700;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:var(--mc)}
+.tm-wake{min-width:42px;text-align:right;font-family:'JetBrains Mono';font-size:10px;color:var(--ink3)}
+.tm-wake .ok{color:#7bd89a}.tm-wake .ko{color:var(--m)}
+.tm-rmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 16px;overflow-y:auto}
+.tm-rlabel{font-family:'Oswald';font-weight:700;font-size:28px;letter-spacing:3px;text-transform:uppercase;color:var(--mc)}
+.tm-run.rest .tm-rlabel{color:#7bd89a}
+.tm-rtime{font-family:'Oswald';font-weight:700;font-size:min(34vw,190px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin:8px 0}
+.tm-run.paused .tm-rtime{opacity:.45}
+.tm-rsub{font-family:'Oswald';font-weight:500;font-size:20px;color:var(--ink2);letter-spacing:.5px}
+.tm-rsub b{color:var(--mc);font-size:26px}
+.tm-rwod{margin-top:18px;max-width:440px;width:100%;text-align:left}
+.tm-rwod summary{cursor:pointer;color:var(--ink2);font-size:13px;text-align:center;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.tm-rwod summary::-webkit-details-marker{display:none}
+.tm-rwod div{margin-top:10px;white-space:pre-line;font-size:14px;line-height:1.5;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:34vh;overflow-y:auto}
+.tm-rfoot{display:flex;gap:10px;padding:12px 16px 16px;align-items:stretch}
+.tm-rfoot .hp-go{flex:1;min-width:0;font-size:18px;padding:18px 10px}
+.tm-rfoot .hp-ghost{flex-shrink:0}
+.tm-rfoot .tm-round{background:var(--mc)}
+.tm-undo{flex-shrink:0;width:52px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--ink2);font-size:20px;cursor:pointer}
+/* hasard */
+.tm-lab{font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink3);margin:16px 0 8px}
+.tm-lab:first-child{margin-top:0}
+.tm-chips{display:flex;flex-wrap:wrap;gap:7px}
+.tm-solo{margin-top:16px}
+.tm-dice{appearance:none;display:flex;flex-direction:column;align-items:center;width:100%;margin-top:20px;border:none;background:var(--accent);color:#000;font-family:'Oswald';font-weight:700;font-size:22px;letter-spacing:.8px;text-transform:uppercase;padding:16px;border-radius:40px;cursor:pointer;line-height:1.1}
+.tm-dice:disabled{opacity:.4}
+.tm-dice small{font-family:'Archivo';font-weight:600;font-size:12px;letter-spacing:0;text-transform:none;opacity:.7;margin-top:3px}
+.tm-die{font-size:40px;line-height:1;display:inline-block;margin-bottom:2px}
+.tm-die.rolling{animation:tmroll .35s linear infinite}
+@keyframes tmroll{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg)}}
+.tm-shuffle{margin-top:18px;text-align:center;font-family:'Oswald';font-size:20px;color:var(--ink3);padding:30px 10px}
+.tm-card{margin-top:18px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:18px}
+.tm-card.pop{animation:logpop .25s ease}
+.tm-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.tm-src{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase}
+.tm-fmt{font-family:'Oswald';font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#000;background:var(--mc);padding:3px 9px;border-radius:12px;white-space:nowrap}
+.tm-card-t{font-family:'Oswald';font-weight:600;font-size:22px;line-height:1.2}
+.tm-card-s{font-size:12px;color:var(--ink3);margin-top:3px}
+.tm-card-wod{margin-top:12px;white-space:pre-line;font-size:15px;line-height:1.55;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tm-card-z{margin-top:10px;font-size:12px;color:var(--ink3)}
+.tm-card-b{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tm-card-b .tm-start.sm{flex:1 1 100%}
+.tm-card-b .hp-ghost{flex:1}
+button{-webkit-tap-highlight-color:transparent}
+
 /* ===== ZONES SURES IPHONE (encoche, Dynamic Island, barre d'accueil) ===== */
 /* bandeau opaque sous l'heure et la batterie : rien ne passe dessous */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:150;pointer-events:none}
@@ -669,6 +744,7 @@ header{padding-top:env(safe-area-inset-top,0px)}
     <button class="tab" id="tab-journal" data-view="journal" role="tab" aria-selected="false"><span class="t-long">Mon journal</span><span class="t-short">Journal</span></button>
     <button class="tab" id="tab-perf" data-view="perf" role="tab" aria-selected="false"><span class="t-long">Mes perfs</span><span class="t-short">Perfs</span></button>
     <button class="tab" id="tab-hyrox" data-view="hyrox" role="tab" aria-selected="false"><span class="t-long">Hyrox</span><span class="t-short">Hyrox</span></button>
+    <button class="tab" id="tab-timer" data-view="timer" role="tab" aria-selected="false"><span class="t-long">Timer</span><span class="t-short">Timer</span></button>
   </div>
 </header>
 
@@ -922,6 +998,15 @@ header{padding-top:env(safe-area-inset-top,0px)}
     </details>
   </div>
 </div><!-- /view-hyrox -->
+
+<div id="view-timer" style="display:none">
+  <div class="tm">
+    <div class="tm-tabs log-seg"><button class="on" data-tm-tab="timer">Timer</button><button data-tm-tab="random">WOD au hasard</button></div>
+    <div id="tm-timer"></div>
+    <div id="tm-random" style="display:none"></div>
+    <div class="tm-note">L'écran reste allumé pendant le timer et le mode guidé Hyrox (iPhone à jour : iOS 18.4 ou plus). Les bips se mélangent à ta musique sans la couper ; ils sont coupés si ton iPhone est en mode silencieux.</div>
+  </div>
+</div><!-- /view-timer -->
 
 <div class="tooltip" id="tt"></div>
 
@@ -2894,8 +2979,8 @@ function fmtT(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'
 let actx=null;
 function beep(f,d){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);o.start();o.stop(actx.currentTime+(d||.12));}catch(e){}}
 let wake=null;
-async function lockWake(){try{if('wakeLock' in navigator) wake=await navigator.wakeLock.request('screen');}catch(e){}}
-function unlockWake(){try{if(wake){wake.release();wake=null;}}catch(e){}}
+async function lockWake(){if(window.CFWake) return window.CFWake.on();try{if('wakeLock' in navigator) wake=await navigator.wakeLock.request('screen');}catch(e){}}
+function unlockWake(){if(window.CFWake) return window.CFWake.off();try{if(wake){wake.release();wake=null;}}catch(e){}}
 
 function buildPlayer(){
   pl=document.createElement('div');
@@ -3050,8 +3135,339 @@ window.CFHyrox={startPlayer,buildSteps,init,render:function(){render();renderSta
 })();
 /* ==================== FIN VUE HYROX ==================== */
 
+/* ==================== VUE TIMER ====================
+   Timers AMRAP / For Time / EMOM / Tabata en plein écran, écran maintenu allumé,
+   et "WOD au hasard" : tirage filtré dans la programmation + l'archive.
+==================================================== */
+(function(){
+"use strict";
+function E(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+const LS_TM='souhail_timer_v1';
+
+/* ---------- écran allumé (Screen Wake Lock, iOS 18.4+ en app écran d'accueil) ---------- */
+const Wake=(function(){
+  let lock=null, want=false;
+  async function get(){ try{ if('wakeLock' in navigator){ lock=await navigator.wakeLock.request('screen'); lock.addEventListener('release',()=>{lock=null;}); } }catch(e){ lock=null; } }
+  document.addEventListener('visibilitychange',()=>{ if(want&&document.visibilityState==='visible'&&!lock) get(); });
+  return {
+    on:async function(){want=true;await get();return !!lock;},
+    off:function(){want=false;try{if(lock)lock.release();}catch(e){}lock=null;},
+    supported:function(){return 'wakeLock' in navigator;},
+    active:function(){return !!lock;}
+  };
+})();
+window.CFWake=Wake;
+
+/* ---------- sons ---------- */
+let actx=null;
+function audioUnlock(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='ambient'; }catch(e){}  /* ne coupe pas ta musique */
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){}
+}
+function beep(f,d){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+(d||.15));o.start();o.stop(actx.currentTime+(d||.15));}catch(e){}}
+window.CFBeep={unlock:audioUnlock,beep};
+
+/* ---------- réglages ---------- */
+const MODES={
+  amrap:{n:'AMRAP',c:'#ffb347',sub:'Autant de tours que possible'},
+  fortime:{n:'For Time',c:'#5ac8fa',sub:'Aussi vite que possible'},
+  emom:{n:'EMOM',c:'#c58bff',sub:'Toutes les minutes'},
+  tabata:{n:'Tabata',c:'#7bd89a',sub:'Travail / récup'}
+};
+const DEF={mode:'amrap',amrap:{min:12},fortime:{cap:15},emom:{every:60,rounds:10},tabata:{rounds:8,work:20,rest:10},prep:10};
+let S=(function(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(LS_TM)||'{}'));}catch(e){return JSON.parse(JSON.stringify(DEF));}})();
+function save(){try{localStorage.setItem(LS_TM,JSON.stringify(S));}catch(e){}}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function mmss2(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+
+function totalSecs(m){
+  const c=S[m];
+  if(m==='amrap') return c.min*60;
+  if(m==='fortime') return c.cap*60;
+  if(m==='emom') return c.every*c.rounds;
+  if(m==='tabata') return c.rounds*c.work+(c.rounds-1)*c.rest;
+}
+function stepper(key,field,label,val,unit,step,min,max,fmt){
+  return '<div class="tm-step"><div class="tm-step-l">'+label+'</div><div class="tm-step-c">'
+    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="-'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="Moins">&minus;</button>'
+    +'<div class="tm-val">'+(fmt?fmt(val):val)+(unit?'<small>'+unit+'</small>':'')+'</div>'
+    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="Plus">+</button>'
+    +'</div></div>';
+}
+function renderTimer(){
+  const box=document.getElementById('tm-timer'); if(!box) return;
+  const m=S.mode, M=MODES[m], c=S[m];
+  let cfg='';
+  if(m==='amrap') cfg=stepper('amrap','min','Durée',c.min,'min',1,1,90);
+  if(m==='fortime') cfg=stepper('fortime','cap','Temps limite',c.cap,c.cap?'min':'',1,0,120,v=>v||'Aucun');
+  if(m==='emom') cfg=stepper('emom','every','Toutes les',c.every,'',15,15,600,mmss)+stepper('emom','rounds','Pendant',c.rounds,'tours',1,1,60);
+  if(m==='tabata') cfg=stepper('tabata','rounds','Tours',c.rounds,'',1,1,50)+stepper('tabata','work','Travail',c.work,'',5,5,600,mmss)+stepper('tabata','rest','Récup',c.rest,'',5,0,600,mmss);
+  const tot=totalSecs(m);
+  box.innerHTML='<div class="tm-modes">'+Object.keys(MODES).map(k=>'<button class="tm-mode'+(k===m?' on':'')+'" data-tm-mode="'+k+'" style="--mc:'+MODES[k].c+'">'+MODES[k].n+'</button>').join('')+'</div>'
+    +'<div class="tm-cfg" style="--mc:'+M.c+'"><div class="tm-cfg-h">'+E(M.n)+'</div><div class="tm-cfg-s">'+E(M.sub)+'</div>'+cfg
+    +'<div class="tm-prep">Décompte avant départ <button class="tm-chip'+(S.prep===5?' on':'')+'" data-tm-prep="5">5 s</button><button class="tm-chip'+(S.prep===10?' on':'')+'" data-tm-prep="10">10 s</button><button class="tm-chip'+(S.prep===15?' on':'')+'" data-tm-prep="15">15 s</button></div>'
+    +'<button class="tm-start" data-tm-start="1">Démarrer le timer'+(tot?'<small>Temps total : '+mmss2(tot)+'</small>':'<small>Sans limite</small>')+'</button></div>';
+}
+
+/* ==================== MOTEUR DU TIMER ==================== */
+/* phases : {kind:'prep'|'work'|'rest', secs (null = chrono montant), label} */
+let R=null, runEl=null;
+function buildPhases(m,c,prep){
+  const ph=[{kind:'prep',secs:prep,label:'Prêt'}];
+  if(m==='amrap') ph.push({kind:'work',secs:c.min*60,label:'AMRAP '+c.min+' min'});
+  if(m==='fortime') ph.push({kind:'work',secs:c.cap?c.cap*60:null,up:true,label:c.cap?'Cap '+c.cap+' min':'For Time'});
+  if(m==='emom') for(let i=1;i<=c.rounds;i++) ph.push({kind:'work',secs:c.every,label:'Tour '+i+'/'+c.rounds});
+  if(m==='tabata') for(let i=1;i<=c.rounds;i++){ph.push({kind:'work',secs:c.work,label:'Tour '+i+'/'+c.rounds});if(i<c.rounds&&c.rest>0)ph.push({kind:'rest',secs:c.rest,label:'Tour '+i+'/'+c.rounds});}
+  return ph;
+}
+function buildRunner(){
+  runEl=document.createElement('div'); runEl.className='tm-run cf-overlay'; runEl.id='tm-run';
+  runEl.innerHTML='<div class="tm-rtop"><button class="hp-x" data-tr="quit" aria-label="Arrêter">&times;</button><div class="tm-rmode" id="tr-mode"></div><div class="tm-wake" id="tr-wake"></div></div>'
+    +'<div class="tm-rmain"><div class="tm-rlabel" id="tr-label"></div><div class="tm-rtime" id="tr-time">0:00</div><div class="tm-rsub" id="tr-sub"></div><div class="tm-rwod" id="tr-wod"></div></div>'
+    +'<div class="tm-rfoot" id="tr-foot"></div>';
+  document.body.appendChild(runEl);
+  runEl.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tr]'); if(!b) return;
+    const a=b.getAttribute('data-tr');
+    if(a==='quit'){ if(R&&!R.done&&R.started&&!confirm('Arrêter le timer ?')) return; stopRun(); }
+    else if(a==='pause') togglePause();
+    else if(a==='round'){ R.rounds++; R.splits.push(elapsedWork()); beep(880,.08); paint(); }
+    else if(a==='undo'){ if(R.rounds>0){R.rounds--;R.splits.pop();} paint(); }
+    else if(a==='finish') finish();
+    else if(a==='log') toLog();
+    else if(a==='close') stopRun();
+  });
+}
+function startRun(m,c,ctx){
+  audioUnlock();
+  if(!runEl) buildRunner();
+  R={m,c:JSON.parse(JSON.stringify(c)),phases:buildPhases(m,c,S.prep),i:0,phaseStart:Date.now(),paused:false,pausedAt:0,rounds:0,splits:[],ctx:ctx||null,done:false,started:false,beeped:{},workStart:null};
+  runEl.style.setProperty('--mc',MODES[m].c);
+  runEl.classList.add('open'); document.body.classList.add('no-scroll'); document.body.style.overflow='hidden';
+  document.getElementById('tr-mode').textContent=MODES[m].n;
+  document.getElementById('tr-wod').innerHTML=ctx&&ctx.text?'<details><summary>Voir le WOD</summary><div>'+E(ctx.text)+'</div></details>':'';
+  Wake.on().then(ok=>{const w=document.getElementById('tr-wake'); if(w) w.innerHTML=ok?'<span class="ok">&#9679;</span> Écran allumé':'<span class="ko">&#9679;</span> Veille possible';});
+  paintFoot(); R.tick=setInterval(tick,100); tick();
+}
+function cur(){return R.phases[R.i];}
+function phaseElapsed(){return ((R.paused?R.pausedAt:Date.now())-R.phaseStart)/1000;}
+function elapsedWork(){ if(!R.workStart) return 0; return ((R.paused?R.pausedAt:Date.now())-R.workStart)/1000; }
+function tick(){
+  if(!R||R.done) return;
+  const p=cur(); const el=phaseElapsed();
+  if(p.kind!=='prep'&&!R.workStart){R.workStart=R.phaseStart;R.started=true;}
+  if(p.secs!=null){
+    const left=p.secs-el, sec=Math.ceil(left);
+    if(!R.paused&&sec<=3&&sec>=1&&!R.beeped[R.i+':'+sec]){R.beeped[R.i+':'+sec]=1;beep(660,.12);}
+    if(left<=0){ return nextPhase(); }
+  }
+  paint();
+}
+function nextPhase(){
+  R.i++; R.phaseStart=Date.now(); R.beeped={};
+  if(R.i>=R.phases.length){ beep(990,.6); return finish(); }
+  const p=cur(); beep(p.kind==='rest'?520:990,p.kind==='rest'?.3:.35);
+  paint(); paintFoot();
+}
+function togglePause(){
+  if(!R) return;
+  if(R.paused){ const d=Date.now()-R.pausedAt; R.phaseStart+=d; if(R.workStart) R.workStart+=d; R.paused=false; }
+  else { R.paused=true; R.pausedAt=Date.now(); }
+  paint(); paintFoot();
+}
+function paint(){
+  const p=cur(); if(!p) return;
+  const el=phaseElapsed();
+  const show=p.up?el:(p.secs-el);
+  document.getElementById('tr-label').textContent=p.kind==='prep'?'Prêt ?':(p.kind==='rest'?'Récup':'Go');
+  document.getElementById('tr-time').textContent=mmss(p.up?Math.floor(show):Math.ceil(show));
+  runEl.classList.toggle('rest',p.kind==='rest'); runEl.classList.toggle('prep',p.kind==='prep'); runEl.classList.toggle('paused',R.paused);
+  let sub=p.kind==='prep'?'Départ dans '+Math.ceil(p.secs-el)+' s':E(p.label);
+  if(R.m==='amrap'||R.m==='fortime') sub+=' · <b>'+R.rounds+'</b> tour'+(R.rounds>1?'s':'');
+  if(R.m==='fortime'&&p.kind==='work'&&p.secs) sub+=' · reste '+mmss(p.secs-el);
+  if(R.paused) sub='En pause · '+sub;
+  document.getElementById('tr-sub').innerHTML=sub;
+}
+function paintFoot(){
+  const p=cur(); const f=document.getElementById('tr-foot');
+  const pause='<button class="hp-ghost" data-tr="pause">'+(R.paused?'Reprendre':'Pause')+'</button>';
+  if(R.m==='amrap'||(R.m==='fortime')){
+    f.innerHTML=pause+(R.m==='fortime'?'<button class="hp-ghost" data-tr="finish">Terminé</button>':'')+'<button class="hp-go tm-round" data-tr="round">+1 tour</button>'
+      +'<button class="tm-undo" data-tr="undo" aria-label="Annuler le dernier tour">&#8630;</button>';
+  } else f.innerHTML=pause;
+}
+function finish(){
+  if(!R) return;
+  clearInterval(R.tick); R.done=true;
+  const total=R.workStart?((R.paused?R.pausedAt:Date.now())-R.workStart)/1000:0;
+  R.total=total; beep(990,.6);
+  document.getElementById('tr-label').textContent='Terminé';
+  document.getElementById('tr-time').textContent=mmss(total);
+  let sub='Durée totale';
+  if(R.m==='amrap') sub=R.rounds+' tour'+(R.rounds>1?'s':'')+' complet'+(R.rounds>1?'s':'');
+  if(R.m==='fortime') sub=(R.c.cap&&total>=R.c.cap*60-0.5?'Time cap atteint · ':'')+R.rounds+' tour'+(R.rounds>1?'s':'');
+  document.getElementById('tr-sub').innerHTML=sub;
+  runEl.classList.remove('rest','prep','paused');
+  document.getElementById('tr-foot').innerHTML='<button class="hp-ghost" data-tr="close">Fermer</button>'+(R.ctx&&R.ctx.logId?'<button class="hp-go" data-tr="log">Enregistrer dans le journal</button>':'');
+  Wake.off();
+}
+function stopRun(){ if(R&&R.tick) clearInterval(R.tick); Wake.off(); if(runEl) runEl.classList.remove('open'); document.body.classList.remove('no-scroll'); document.body.style.overflow=''; R=null; }
+function toLog(){
+  const r=R; stopRun(); if(!window.CFLog||!r.ctx) return;
+  window.CFLog.openModal(r.ctx.logId);
+  setTimeout(()=>{
+    const seg=t=>{const b=document.querySelector('#lm-seg button[data-t="'+t+'"]');if(b)b.click();};
+    if(r.m==='amrap'){ seg('rounds'); const x=document.getElementById('lm-rounds'); if(x) x.value=r.rounds; }
+    else if(r.m==='fortime'){ seg('time'); const a=document.getElementById('lm-min'),b=document.getElementById('lm-sec'); if(a&&b){a.value=Math.floor(r.total/60);b.value=Math.round(r.total%60);} }
+    const n=document.getElementById('lm-notes'); if(n&&!n.value) n.value='Fait au timer '+MODES[r.m].n+'.';
+  },40);
+}
+
+/* ==================== WOD AU HASARD ==================== */
+const MV=[
+  ['upper',/pull-?ups?|chest to bar|\bc2b\b|muscle-?up|\bmu\b|hspu|handstand|\bdips?\b|push-?ups?|press|jerk|toes to bar|\bt2b\b|knees to elbow|rope climb|peg ?board|sit-?ups?|v-?ups?|hollow|l-sit|ring row/i],
+  ['lower',/squat|lunges?|fentes?|box (jump|step)|step-?ups?|pistol|wall ?balls?|deadlift|\bsled\b|kb swing|kettlebell swing|broad jump/i],
+  ['full',/thrusters?|clean|snatch|burpees?|down ?up|devil press|tire flip|stone|ground to overhead|farmer/i],
+  ['cardio',/\brun\b|course|\d+ ?m run|\brow\b|rameur|row(ing)?\b|ski ?erg|skierg|bike|assault|airdyne|echo|double unders?|\bdu\b|single unders?|shuttle|\bcal\b/i]
+];
+const NOT_SOLO=/team ?wod|partner|en relais|relais|par équipe|\bteam\b|2 qui travaillent|peg ?board|rope climb|\bring\b|anneaux|muscle-?up ring|mu ring|wall climb/i;
+let POOL=null;
+function wodDuration(txt,fmt){
+  let m=txt.match(/\((\d+)\s*'/); if(m) return {d:+m[1],sure:true};
+  m=txt.match(/amrap\s*(\d+)/i); if(m) return {d:+m[1],sure:true};
+  m=txt.match(/emom\s*(\d+)/i); if(m) return {d:+m[1],sure:true};
+  m=txt.match(/(?:time ?cap|\btc)\s*:?\s*(\d+)/i); if(m) return {d:+m[1],sure:true};
+  m=txt.match(/(\d+)\s*'/); if(m&&+m[1]<=60) return {d:+m[1],sure:false};
+  return {d:fmt==='EMOM'?12:(fmt==='AMRAP'?15:15),sure:false};
+}
+function wodFormat(txt,fallback){
+  const t=txt.toLowerCase();
+  if(/tabata/.test(t)) return 'Tabata';
+  if(/amrap/.test(t)) return 'AMRAP';
+  if(/emom|e\d+'?'?o\d+|every/.test(t)) return 'EMOM';
+  if(/for time|rounds|chipper|\d+-\d+-\d+|ladder|death by/.test(t)) return 'For Time';
+  return fallback||'For Time';
+}
+function zones(txt){
+  const z={upper:0,lower:0,full:0,cardio:0};
+  txt.split(/\n/).forEach(line=>MV.forEach(([k,re])=>{if(re.test(line))z[k]++;}));
+  return z;
+}
+function buildPool(){
+  if(POOL) return POOL;
+  POOL=[];
+  try{
+    ((typeof DATA!=='undefined'&&DATA.weeks)||[]).forEach(w=>w.days.forEach(d=>{
+      if(d.empty||!d.rx||!d.rx.trim()) return;
+      const txt=d.rx, fmt=wodFormat(txt,(d.tags.formats||[]).find(f=>/for time|amrap|emom|tabata/i.test(f)));
+      POOL.push({id:'prog:'+(d.iso||'')+':'+(d.day||''),src:'Programmation',title:(d.title||'—'),sub:(d.real_date||d.day||''),txt,fmt,dur:wodDuration(txt,fmt),z:zones(txt),solo:!NOT_SOLO.test(txt)&&!(d.tags.formats||[]).includes('Team WOD'),mv:d.tags.movements||[],regTitle:(d.title||'—')+' · '+(d.real_date||d.day||''),regSrc:'prog',formats:d.tags.formats||[]});
+    }));
+    ((typeof RECOV!=='undefined'&&RECOV)||[]).forEach(s=>{
+      if(!s.wod||!s.wod.trim()) return;
+      const fmt=wodFormat(s.wod,s.format);
+      POOL.push({id:'recov:'+s.id,src:'Archive '+s.id,title:s.titre,sub:s.intensite?'Intensité '+s.intensite.toLowerCase():'',txt:s.wod,fmt,dur:wodDuration(s.wod,fmt),z:zones(s.wod),solo:!!s.solo&&!NOT_SOLO.test(s.wod),mv:s.mouvements||[],regTitle:s.id+' — '+s.titre,regSrc:'recov',formats:[s.format]});
+    });
+  }catch(e){console.warn(e);}
+  return POOL;
+}
+const RZ={q:{time:20,zone:'any',fmt:'any',solo:true},last:null,hist:[]};
+function zoneOk(w,zone){
+  const z=w.z, up=z.upper+z.full*.5, lo=z.lower+z.full*.5, ca=z.cardio, tot=up+lo+ca;
+  if(!tot) return zone==='any';
+  if(zone==='any') return true;
+  if(zone==='upper') return up/tot>=.6&&z.lower===0;
+  if(zone==='lower') return lo/tot>=.6&&z.upper===0;
+  if(zone==='cardio') return ca/tot>=.5;
+  if(zone==='full') return up>=1&&lo>=1;
+  return true;
+}
+function candidates(){
+  const q=RZ.q;
+  return buildPool().filter(w=>{
+    if(q.solo&&!w.solo) return false;
+    if(q.fmt!=='any'&&w.fmt!==q.fmt) return false;
+    if(q.time&&(w.dur.d>q.time||w.dur.d<Math.max(4,Math.round(q.time/3)))) return false;
+    return zoneOk(w,q.zone);
+  });
+}
+function chips(key,opts){
+  return '<div class="tm-chips">'+opts.map(([v,l])=>'<button class="tm-chip'+(String(RZ.q[key])===String(v)?' on':'')+'" data-rz="'+key+'" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
+}
+function renderRandom(){
+  const box=document.getElementById('tm-random'); if(!box) return;
+  const n=candidates().length;
+  box.innerHTML='<div class="tm-rz">'
+    +'<div class="tm-lab">Combien de temps pour le WOD ?</div>'+chips('time',[[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[0,'Peu importe']])
+    +'<div class="tm-lab">Je veux cibler</div>'+chips('zone',[['any','Peu importe'],['upper','Haut du corps'],['lower','Bas du corps'],['full','Full body'],['cardio','Cardio']])
+    +'<div class="tm-lab">Format</div>'+chips('fmt',[['any','Peu importe'],['For Time','For Time'],['AMRAP','AMRAP'],['EMOM','EMOM']])
+    +'<label class="rv-toggle tm-solo"><input type="checkbox" id="rz-solo"'+(RZ.q.solo?' checked':'')+'> Faisable seul (pas de partenaire, ni anneaux, ni corde)</label>'
+    +'<button class="tm-dice" data-rz-roll="1"'+(n?'':' disabled')+'><span class="tm-die" id="tm-die">&#9861;</span> Lancer le dé<small>'+n+' WOD possible'+(n>1?'s':'')+'</small></button>'
+    +'</div><div id="tm-result"></div>';
+  if(RZ.last) showResult(RZ.last,false);
+}
+function roll(){
+  const c=candidates(); if(!c.length) return;
+  const die=document.getElementById('tm-die'); const res=document.getElementById('tm-result');
+  let pick; const recent=new Set(RZ.hist.slice(-5));
+  const fresh=c.filter(w=>!recent.has(w.id)); const pool=fresh.length?fresh:c;
+  pick=pool[Math.floor(Math.random()*pool.length)];
+  RZ.hist.push(pick.id);
+  if(die) die.classList.add('rolling');
+  let k=0; const faces=['&#9856;','&#9857;','&#9858;','&#9859;','&#9860;','&#9861;'];
+  const iv=setInterval(()=>{ if(die) die.innerHTML=faces[k%6]; if(res) res.innerHTML='<div class="tm-shuffle">'+E(c[Math.floor(Math.random()*c.length)].title)+'</div>'; k++; },70);
+  setTimeout(()=>{ clearInterval(iv); if(die){die.classList.remove('rolling');die.innerHTML=faces[Math.floor(Math.random()*6)];} RZ.last=pick; showResult(pick,true); },650);
+}
+function timerFor(w){
+  const t=w.txt, d=w.dur.d;
+  if(w.fmt==='AMRAP') return {m:'amrap',c:{min:d}};
+  if(w.fmt==='EMOM'){
+    let every=60; const m=t.match(/e(\d+)\s*(?:'|min)?\s*(\d+)?(?:''|")?\s*o/i);
+    if(/e90/i.test(t)) every=90; else if(/e2'?30|e2'30/i.test(t)) every=150; else if(/e2'?o|e2o/i.test(t)) every=120; else if(/e3'?o/i.test(t)) every=180;
+    return {m:'emom',c:{every,rounds:Math.max(1,Math.round(d*60/every))}};
+  }
+  if(w.fmt==='Tabata') return {m:'tabata',c:{rounds:8,work:20,rest:10}};
+  return {m:'fortime',c:{cap:w.dur.sure?d:0}};
+}
+function showResult(w,anim){
+  const res=document.getElementById('tm-result'); if(!res) return;
+  const tf=timerFor(w), M=MODES[tf.m];
+  const zl=[]; if(w.z.upper) zl.push('haut'); if(w.z.lower) zl.push('bas'); if(w.z.full) zl.push('full'); if(w.z.cardio) zl.push('cardio');
+  res.innerHTML='<div class="tm-card'+(anim?' pop':'')+'">'
+    +'<div class="tm-card-top"><span class="tm-src">'+E(w.src)+'</span><span class="tm-fmt" style="--mc:'+M.c+'">'+E(w.fmt)+' · '+(w.dur.sure?'':'≈ ')+w.dur.d+' min</span></div>'
+    +'<div class="tm-card-t">'+E(w.title)+'</div>'+(w.sub?'<div class="tm-card-s">'+E(w.sub)+'</div>':'')
+    +'<div class="tm-card-wod">'+E(w.txt)+'</div>'
+    +'<div class="tm-card-z">Travaille : '+(zl.join(' · ')||'—')+'</div>'
+    +'<div class="tm-card-b"><button class="tm-start sm" style="--mc:'+M.c+'" data-rz-timer="1">&#9654; Timer '+E(M.n)+'</button>'
+    +'<button class="hp-ghost" data-rz-log="1">Noter</button><button class="hp-ghost" data-rz-roll="1">Relancer</button></div>'
+  +'</div>';
+}
+function register(w){ if(window.CFLog) window.CFLog.registerWod({id:w.id,title:w.regTitle,formats:w.formats,movements:w.mv,source:w.regSrc}); }
+
+/* ==================== INIT ==================== */
+function init(){
+  const v=document.getElementById('view-timer'); if(!v) return;
+  v.addEventListener('click',e=>{
+    const t=e.target.closest('[data-tm-tab]'); if(t){ v.querySelectorAll('[data-tm-tab]').forEach(b=>b.classList.toggle('on',b===t)); const k=t.getAttribute('data-tm-tab'); document.getElementById('tm-timer').style.display=k==='timer'?'':'none'; document.getElementById('tm-random').style.display=k==='random'?'':'none'; if(k==='random') renderRandom(); return; }
+    const md=e.target.closest('[data-tm-mode]'); if(md){S.mode=md.getAttribute('data-tm-mode');save();renderTimer();return;}
+    const adj=e.target.closest('[data-tm-adj]'); if(adj){
+      const [k,f]=adj.getAttribute('data-tm-adj').split('.'); const d=+adj.getAttribute('data-d'), mn=+adj.getAttribute('data-min'), mx=+adj.getAttribute('data-max');
+      S[k][f]=Math.min(mx,Math.max(mn,(S[k][f]||0)+d)); save(); renderTimer(); return; }
+    const pr=e.target.closest('[data-tm-prep]'); if(pr){S.prep=+pr.getAttribute('data-tm-prep');save();renderTimer();return;}
+    if(e.target.closest('[data-tm-start]')){ startRun(S.mode,S[S.mode],null); return; }
+    const rz=e.target.closest('[data-rz]'); if(rz){ const k=rz.getAttribute('data-rz'), val=rz.getAttribute('data-v'); RZ.q[k]=k==='time'?+val:val; RZ.last=null; renderRandom(); return; }
+    if(e.target.closest('[data-rz-roll]')){ roll(); return; }
+    if(e.target.closest('[data-rz-timer]')&&RZ.last){ const w=RZ.last, tf=timerFor(w); register(w); startRun(tf.m,tf.c,{logId:w.id,text:w.txt}); return; }
+    if(e.target.closest('[data-rz-log]')&&RZ.last){ register(RZ.last); if(window.CFLog) window.CFLog.openModal(RZ.last.id); return; }
+  });
+  v.addEventListener('change',e=>{ if(e.target.id==='rz-solo'){RZ.q.solo=e.target.checked;RZ.last=null;renderRandom();} });
+  renderTimer();
+}
+window.CFTimer={init,render:renderTimer,startRun,candidates,buildPool,timerFor,Wake};
+})();
+/* ==================== FIN VUE TIMER ==================== */
+
 /* ---- bascule d'onglets ---- */
-const VIEWS=['prog','recov','journal','perf','hyrox'];
+const VIEWS=['prog','recov','journal','perf','hyrox','timer'];
 const LS_UI='souhail_cf_ui_v1';
 function switchView(v,silent){
   VIEWS.forEach(k=>{
@@ -3076,6 +3492,7 @@ rvRender();
 if(window.initJournalControls) window.initJournalControls();
 if(window.CFPerf) window.CFPerf.init();
 if(window.CFHyrox) window.CFHyrox.init();
+if(window.CFTimer) window.CFTimer.init();
 
 /* on rouvre sur le dernier onglet consulte ; la semaine, elle, repart sur aujourd'hui */
 try{
