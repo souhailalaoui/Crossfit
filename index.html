@@ -779,6 +779,29 @@ button{-webkit-tap-highlight-color:transparent}
   .tm-cfg2 .tm-pm{height:36px}
   .tm-start{margin-top:10px}
 }
+/* réglages : curseur + boutons d'appoint ; pas de zoom au double tap */
+html{touch-action:manipulation}
+button,input,a,select{touch-action:manipulation}
+.tm-cfg2 .tm-step{flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px}
+.tm-step-top{display:flex;justify-content:space-between;align-items:baseline}
+.tm-cfg2 .tm-val{font-size:26px}
+.tm-cfg2 .tm-step-c{display:flex;align-items:center;gap:10px}
+.tm-cfg2 .tm-pm{width:44px;height:36px;flex-shrink:0}
+.tm-range{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:36px;background:transparent;margin:0;touch-action:pan-y}
+.tm-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent) 0 var(--p),rgba(255,255,255,.12) var(--p) 100%)}
+.tm-range::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.tm-range::-moz-range-progress{height:8px;border-radius:4px;background:var(--accent)}
+.tm-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#F4F6F2;border:3px solid var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tm-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#F4F6F2;border:3px solid var(--accent)}
+.tm-range:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+@media (max-height:760px){.tm-cfg2 .tm-step{padding:6px 10px;gap:2px}.tm-cfg2 .tm-val{font-size:22px}.tm-tile{height:78px}.tm-tile-s{display:none}}
+.tm-cfg2 .tm-step{flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+.tm-step-top{flex-direction:column;align-items:flex-start;justify-content:center;width:76px;flex-shrink:0;gap:0}
+.tm-cfg2 .tm-step-l{font-size:10px}
+.tm-cfg2 .tm-val{font-size:22px;line-height:1.1;white-space:nowrap}
+.tm-cfg2 .tm-step-c{flex:1;min-width:0;gap:8px}
+.tm-cfg2 .tm-pm{width:40px;height:40px;border-radius:20px}
+@media (max-height:760px){.tm-cfg2 .tm-step{padding:4px 8px}.tm-cfg2 .tm-val{font-size:20px}.tm-cfg2 .tm-pm{width:38px;height:36px}}
 
 /* ===== ZONES SURES IPHONE (encoche, Dynamic Island, barre d'accueil) ===== */
 /* bandeau opaque sous l'heure et la batterie : rien ne passe dessous */
@@ -3392,11 +3415,25 @@ function totalSecs(m){
   if(m==='emom') return c.every*c.rounds;
   if(m==='tabata') return c.rounds*c.work+(c.rounds-1)*c.rest;
 }
-function stepper(key,field,label,val,unit,step,min,max,fmt){
-  return '<div class="tm-step"><div class="tm-step-l">'+label+'</div>'
-    +'<div class="tm-val">'+(fmt?fmt(val):val)+(unit?'<small>'+unit+'</small>':'')+'</div>'
-    +'<div class="tm-step-c"><button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="-'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="'+label+' moins">&minus;</button>'
-    +'<button class="tm-pm" data-tm-adj="'+key+'.'+field+'" data-d="'+step+'" data-min="'+min+'" data-max="'+max+'" aria-label="'+label+' plus">+</button></div></div>';
+/* réglage : curseur pour aller vite, boutons pour l'appoint */
+const FIELD={
+  'amrap.min':{l:'Durée',min:1,max:60,step:1,fmt:v=>v,unit:v=>'min'},
+  'fortime.cap':{l:'Temps limite',min:0,max:60,step:1,fmt:v=>v||'Aucun',unit:v=>v?'min':''},
+  'emom.every':{l:'Toutes les',min:15,max:300,step:15,fmt:mmss,unit:()=>''},
+  'emom.rounds':{l:'Tours',min:1,max:40,step:1,fmt:v=>v,unit:()=>''},
+  'tabata.rounds':{l:'Tours',min:1,max:30,step:1,fmt:v=>v,unit:()=>''},
+  'tabata.work':{l:'Travail',min:5,max:120,step:5,fmt:mmss,unit:()=>''},
+  'tabata.rest':{l:'Récup',min:0,max:120,step:5,fmt:mmss,unit:()=>''}
+};
+function valHTML(id,v){const F=FIELD[id],u=F.unit(v);return F.fmt(v)+(u?'<small>'+u+'</small>':'');}
+function pct(id,v){const F=FIELD[id];return Math.round((Math.min(F.max,Math.max(F.min,v))-F.min)/(F.max-F.min)*100);}
+function stepper(key,field){
+  const id=key+'.'+field, F=FIELD[id], v=S[key][field];
+  return '<div class="tm-step" style="--p:'+pct(id,v)+'%">'
+    +'<div class="tm-step-top"><span class="tm-step-l">'+F.l+'</span><span class="tm-val">'+valHTML(id,v)+'</span></div>'
+    +'<div class="tm-step-c"><button class="tm-pm" data-tm-adj="'+id+'" data-d="-'+F.step+'" data-min="'+F.min+'" data-max="'+F.max+'" aria-label="'+F.l+' moins">&minus;</button>'
+    +'<input type="range" class="tm-range" data-tm-range="'+id+'" min="'+F.min+'" max="'+F.max+'" step="'+F.step+'" value="'+v+'" aria-label="'+F.l+'">'
+    +'<button class="tm-pm" data-tm-adj="'+id+'" data-d="'+F.step+'" data-min="'+F.min+'" data-max="'+F.max+'" aria-label="'+F.l+' plus">+</button></div></div>';
 }
 function tileViz(k){
   const c=MODES[k].c;
@@ -3416,11 +3453,11 @@ function renderTimer(){
   const box=document.getElementById('tm-timer'); if(!box) return;
   const m=S.mode, M=MODES[m], c=S[m];
   let cfg='';
-  if(m==='amrap') cfg=stepper('amrap','min','Durée',c.min,'min',1,1,90);
-  if(m==='fortime') cfg=stepper('fortime','cap','Temps limite',c.cap,c.cap?'min':'',1,0,120,v=>v||'Aucun');
-  if(m==='emom') cfg=stepper('emom','every','Toutes les',c.every,'',15,15,600,mmss)+stepper('emom','rounds','Tours',c.rounds,'',1,1,60);
-  if(m==='tabata') cfg=stepper('tabata','rounds','Tours',c.rounds,'',1,1,50)+stepper('tabata','work','Travail',c.work,'',5,5,600,mmss)+stepper('tabata','rest','Récup',c.rest,'',5,0,600,mmss);
-  const n=m==='tabata'?3:(m==='emom'?2:1);
+  if(m==='amrap') cfg=stepper('amrap','min');
+  if(m==='fortime') cfg=stepper('fortime','cap');
+  if(m==='emom') cfg=stepper('emom','every')+stepper('emom','rounds');
+  if(m==='tabata') cfg=stepper('tabata','rounds')+stepper('tabata','work')+stepper('tabata','rest');
+  const n=1;
   const tot=totalSecs(m);
   box.innerHTML='<div class="tm-tiles">'+Object.keys(MODES).map(k=>{const X=MODES[k];return '<button class="tm-tile'+(k===m?' on':'')+'" data-tm-mode="'+k+'" aria-pressed="'+(k===m)+'" style="--mc:'+X.c+';--g1:'+X.g1+';--g2:'+X.g2+';--tc:'+X.t+'">'
       +'<span class="tm-tile-h"><b>'+X.n+'</b><em>'+E(tileVal(k))+'</em></span>'+tileViz(k)+'<span class="tm-tile-s">'+E(X.sub)+'</span></button>';}).join('')+'</div>'
@@ -3731,7 +3768,15 @@ function init(){
     if(e.target.closest('[data-rz-timer]')&&RZ.last){ const w=RZ.last, tf=timerFor(w); register(w); startRun(tf.m,tf.c,{logId:w.id,text:w.txt}); return; }
     if(e.target.closest('[data-rz-log]')&&RZ.last){ register(RZ.last); if(window.CFLog) window.CFLog.openModal(RZ.last.id); return; }
   });
-  v.addEventListener('change',e=>{ if(e.target.id==='rz-solo'){RZ.q.solo=e.target.checked;RZ.last=null;RZ.opts=null;renderRandom();} });
+  v.addEventListener('input',e=>{
+    const r=e.target.closest('[data-tm-range]'); if(!r) return;
+    const id=r.getAttribute('data-tm-range'), [k,f]=id.split('.'), val=+r.value;
+    S[k][f]=val;
+    const st=r.closest('.tm-step'); if(st){ st.style.setProperty('--p',pct(id,val)+'%'); const vv=st.querySelector('.tm-val'); if(vv) vv.innerHTML=valHTML(id,val); }
+    const tile=v.querySelector('[data-tm-mode="'+k+'"] .tm-tile-h em'); if(tile) tile.textContent=tileVal(k);
+    const sm=v.querySelector('.tm-start-t small'); if(sm){ const tot=totalSecs(k); sm.textContent=MODES[k].n+' · '+(tot?mmss2(tot)+' au total':'sans limite'); }
+  });
+  v.addEventListener('change',e=>{ if(e.target.closest&&e.target.closest('[data-tm-range]')){ save(); return; } if(e.target.id==='rz-solo'){RZ.q.solo=e.target.checked;RZ.last=null;RZ.opts=null;renderRandom();} });
   renderTimer();
 }
 window.CFTimer={showTab,init,render:renderTimer,startRun,candidates,buildPool,timerFor,Wake};
